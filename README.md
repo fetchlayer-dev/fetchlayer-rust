@@ -50,7 +50,7 @@ cargo add fetchlayer
 cargo add tokio --features full
 ```
 
-Needs Rust 1.85 or newer. TLS is rustls by default (`native-tls` is available as a feature).
+Needs Rust 1.88 or newer. TLS is rustls by default (`native-tls` is available as a feature).
 
 ## Get an API key
 

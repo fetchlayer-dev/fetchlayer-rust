@@ -16,7 +16,7 @@ cargo add fetchlayer
 cargo add tokio --features full
 cargo add futures-util   # only for the *_pages streams
 ```
-Rust 1.85 or newer. The client is async (Tokio). For synchronous code, enable the `blocking` feature and use `fetchlayer::blocking::Client`.
+Rust 1.88 or newer. The client is async (Tokio). For synchronous code, enable the `blocking` feature and use `fetchlayer::blocking::Client`.
 
 ## Auth
 - Read the key from the `FETCHLAYER_API_KEY` env var. Never hard-code it, never log it, and never ship it to a browser.

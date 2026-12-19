@@ -662,7 +662,7 @@ pub(crate) fn build_api_error(
     // Without an explicit flag, only gateway-style 5xx count as retryable. A 429
     // comes from the account's own quota or spend cap and is retried only when
     // the API says `retryable: true`.
-    let default_retryable = matches!(status.as_u16(), 502 | 503 | 504);
+    let default_retryable = matches!(status.as_u16(), 502..=504);
     ApiError {
         status: status.as_u16(),
         message: s("error")

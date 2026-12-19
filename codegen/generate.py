@@ -855,7 +855,7 @@ def write_docs(index: list[dict]) -> None:
         "",
         "## Install and auth",
         "",
-        "- `cargo add fetchlayer` and `cargo add tokio --features full` (Rust 1.85+).",
+        "- `cargo add fetchlayer` and `cargo add tokio --features full` (Rust 1.88+).",
         "- API key: https://fetchlayer.dev/signin (30 free requests, no card). Put it in the `FETCHLAYER_API_KEY` env var.",
         "- `let client = fetchlayer::Client::from_env()?;` sends `Authorization: Bearer <key>` to https://api.fetchlayer.dev.",
         "",

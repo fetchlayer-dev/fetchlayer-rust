@@ -2,7 +2,7 @@
 name = "fetchlayer"
 version = "0.1.0"
 edition = "2021"
-rust-version = "1.85"
+rust-version = "1.88"
 description = "Official Rust SDK for FetchLayer: typed, async access to public data from Reddit, X/Twitter, TikTok, Instagram, YouTube and 36 more platforms."
 license = "MIT"
 readme = "README.md"
