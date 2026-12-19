@@ -9,15 +9,18 @@
 </p>
 
 <p align="center">
-  <a href="https://crates.io/crates/fetchlayer"><img alt="crates.io" src="https://img.shields.io/crates/v/fetchlayer.svg"></a>
-  <a href="https://docs.rs/fetchlayer"><img alt="docs.rs" src="https://img.shields.io/docsrs/fetchlayer"></a>
-  <a href="https://github.com/fetchlayer-dev/fetchlayer-rust/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/fetchlayer-dev/fetchlayer-rust/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/fetchlayer-dev/fetchlayer-rust/blob/main/LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href="https://fetchlayer.dev/documentation"><img alt="docs" src="https://img.shields.io/badge/docs-fetchlayer.dev-111"></a>
-  <a href="https://fetchlayer.dev/documentation"><img alt="platforms" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fplatforms&amp;style=flat"></a>
-  <a href="https://fetchlayer.dev/"><img alt="requests today" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Frequests-today&amp;style=flat"></a>
-  <a href="https://fetchlayer.dev/mcp"><img alt="MCP tools" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fmcp-tools&amp;style=flat"></a>
-  <a href="https://status.fetchlayer.dev/"><img alt="uptime" src="https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&amp;label=uptime&amp;component=api"></a>
+<a href="https://fetchlayer.dev/"><img alt="requests today" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Frequests-today&amp;style=for-the-badge&amp;color=818cf8&amp;labelColor=111111"></a>&nbsp;
+<a href="https://status.fetchlayer.dev/"><img alt="uptime" src="https://status.fetchlayer.dev/badge/fetchlayer/uptime.svg?days=30&amp;label=uptime&amp;component=api"></a>&nbsp;
+<a href="https://fetchlayer.dev/mcp"><img alt="MCP tools" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fmcp-tools&amp;style=for-the-badge&amp;color=818cf8&amp;labelColor=111111"></a>&nbsp;
+<a href="https://fetchlayer.dev/documentation"><img alt="platforms" src="https://img.shields.io/endpoint?url=https%3A%2F%2Ffetchlayer.dev%2Fapi%2Fbadge%2Fplatforms&amp;style=for-the-badge&amp;color=818cf8&amp;labelColor=111111"></a>
+</p>
+
+<p align="center">
+<a href="https://crates.io/crates/fetchlayer"><img alt="crates.io" src="https://img.shields.io/crates/v/fetchlayer.svg"></a>&nbsp;
+<a href="https://github.com/fetchlayer-dev/fetchlayer-rust/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/fetchlayer-dev/fetchlayer-rust/actions/workflows/ci.yml/badge.svg"></a>&nbsp;
+<a href="https://github.com/fetchlayer-dev/fetchlayer-rust/blob/main/LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>&nbsp;
+<a href="https://fetchlayer.dev/documentation"><img alt="docs" src="https://img.shields.io/badge/docs-fetchlayer.dev-111"></a>&nbsp;
+<a href="https://docs.rs/fetchlayer"><img alt="docs.rs" src="https://img.shields.io/docsrs/fetchlayer"></a>
 </p>
 
 The official Rust SDK for [FetchLayer](https://fetchlayer.dev/), the public-data API for 41 platforms: Reddit, X/Twitter, TikTok, Instagram, YouTube, Threads, Bluesky, app stores, ad libraries, review sites, Shopify, Amazon, eBay, Google, Bing and DuckDuckGo search, and more. Every endpoint is a typed async method, and every response is a typed struct. FetchLayer is also available to AI agents as an [MCP server](https://fetchlayer.dev/mcp).
