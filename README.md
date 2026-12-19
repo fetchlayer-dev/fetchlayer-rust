@@ -1,7 +1,7 @@
 # FetchLayer Rust SDK
 
 <p align="center">
-<a href="https://fetchlayer.dev/documentation/integrations/ai-agents#sdks">
+<a href="https://fetchlayer.dev/documentation/integrations/ai-agents#sdk-rust">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/fetchlayer-rust/main/assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/fetchlayer-dev/fetchlayer-rust/main/assets/banner-light.svg">
