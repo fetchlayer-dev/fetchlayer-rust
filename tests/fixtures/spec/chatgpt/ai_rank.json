@@ -1,0 +1,119 @@
+{
+ "resultType": "ai-rank",
+ "provider": "chatgpt",
+ "notes": [],
+ "answersGenerated": 2,
+ "pagesScraped": 2,
+ "scrapedAt": "2026-09-16T02:22:36.665Z",
+ "prompt": "best reddit api alternatives",
+ "target": {
+  "name": "FetchLayer",
+  "aliases": [],
+  "domains": [
+   "fetchlayer.dev"
+  ]
+ },
+ "competitors": [
+  {
+   "name": "Apify",
+   "aliases": [],
+   "domains": []
+  }
+ ],
+ "runsRequested": 2,
+ "runs": [
+  {
+   "run": 1,
+   "rank": null,
+   "mentioned": false,
+   "citedAsSource": false,
+   "citationRank": null,
+   "method": "table",
+   "recommendations": [
+    {
+     "rank": 1,
+     "name": "Arctic Shift"
+    },
+    {
+     "rank": 2,
+     "name": "PullPush"
+    },
+    {
+     "rank": 3,
+     "name": "Managed Reddit REST APIs"
+    },
+    {
+     "rank": 4,
+     "name": "Apify Reddit scrapers"
+    },
+    {
+     "rank": 5,
+     "name": "Official Reddit API"
+    }
+   ],
+   "competitorRanks": [
+    {
+     "name": "Apify",
+     "rank": 4,
+     "mentioned": true
+    }
+   ],
+   "usedWebSearch": true,
+   "answeredAt": "2026-09-16T02:22:36.614Z",
+   "answer": null
+  },
+  {
+   "run": 2,
+   "rank": null,
+   "mentioned": false,
+   "citedAsSource": false,
+   "citationRank": null,
+   "method": "table",
+   "recommendations": [
+    {
+     "rank": 1,
+     "name": "Apify"
+    },
+    {
+     "rank": 2,
+     "name": "PRAW (Python Reddit API Wrapper)"
+    },
+    {
+     "rank": 3,
+     "name": "Pushshift Reddit Dataset"
+    }
+   ],
+   "competitorRanks": [
+    {
+     "name": "Apify",
+     "rank": 1,
+     "mentioned": true
+    }
+   ],
+   "usedWebSearch": true,
+   "answeredAt": "2026-09-16T02:22:20.565Z",
+   "answer": null
+  }
+ ],
+ "aggregate": {
+  "runs": 2,
+  "mentionRate": 0,
+  "averageRank": null,
+  "bestRank": null,
+  "worstRank": null,
+  "citationRate": 0,
+  "averageCitationRank": null
+ },
+ "competitorAggregates": [
+  {
+   "name": "Apify",
+   "runs": 2,
+   "mentionRate": 100,
+   "averageRank": 2.5,
+   "bestRank": 1,
+   "worstRank": 4,
+   "citationRate": 0,
+   "averageCitationRank": null
+  }
+ ]
+}

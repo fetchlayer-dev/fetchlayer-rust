@@ -1,0 +1,19 @@
+{
+ "requestedUrl": "https://bennyblanco.lnk.to/TeOlvido",
+ "scrapedAt": "2026-09-16T20:43:02.551Z",
+ "transport": "link-in-bio",
+ "notes": [],
+ "resultType": "unwrap-link",
+ "pagesFetched": 1,
+ "url": "https://bennyblanco.lnk.to/TeOlvido",
+ "destination": {
+  "url": "https://bennyblanco.lnk.to/TeOlvido",
+  "host": "bennyblanco.lnk.to",
+  "status": 200,
+  "hops": [],
+  "truncated": false,
+  "title": "benny blanco, Selena Gomez, Becky G - Te Olvido (La La)",
+  "shortened": true,
+  "unresolvedReason": null
+ }
+}

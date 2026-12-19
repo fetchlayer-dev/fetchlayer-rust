@@ -1,0 +1,51 @@
+{
+ "listingType": "twitter-user-replies",
+ "user": {
+  "id": "11348282",
+  "name": "NASA",
+  "handle": "NASA",
+  "followersCount": 92312272,
+  "verified": true
+ },
+ "itemCount": 1,
+ "nextCursor": "DAABCgABHVf6hGP__z8KAAIdV_ZnL5ag",
+ "tweets": [
+  {
+   "id": "2113776971603689874",
+   "conversationId": "2113776971603689874",
+   "createdAt": "Fri Oct 23 23:37:56 +0000 2026",
+   "text": "We are not slowing down. 🚀 Our Artemis II crew is training for their trip around the Moon.",
+   "lang": "en",
+   "source": null,
+   "inReplyToStatusId": null,
+   "inReplyToUserId": null,
+   "url": "https://x.com/NASA/status/2113776971603689874",
+   "author": {
+    "id": "11348282",
+    "name": "NASA",
+    "handle": "NASA",
+    "description": "Making the seemingly impossible, possible. ✨",
+    "followersCount": 92312272,
+    "followingCount": 115,
+    "verified": true
+   },
+   "counts": {
+    "replies": 339,
+    "reposts": 970,
+    "likes": 7439,
+    "quotes": 83,
+    "bookmarks": 341,
+    "views": 1273965
+   },
+   "media": [
+    {
+     "type": "video",
+     "mediaUrl": "https://pbs.twimg.com/media/HVWk812WIAAg_hz.jpg",
+     "expandedUrl": "https://x.com/NASA/status/2113776971603689874/video/1"
+    }
+   ]
+  }
+ ],
+ "scrapedAt": "2026-10-25T19:08:43.990Z",
+ "transport": "twitter"
+}

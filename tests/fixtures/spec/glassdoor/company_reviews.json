@@ -1,0 +1,30 @@
+{
+ "employerId": "671932",
+ "companyName": "Stripe",
+ "reviewCount": 30,
+ "totalReviewCount": 1284,
+ "totalPages": 129,
+ "pagesScraped": 3,
+ "pagesRequested": 3,
+ "hasNextPage": true,
+ "nextCursor": "eyJwYWdlIjo0fQ==",
+ "reviews": [
+  {
+   "reviewId": "78451203",
+   "summary": "Great engineers, heavy pace",
+   "pros": "Exceptional colleagues and genuinely interesting infrastructure problems.",
+   "cons": "Scope changes often and the on-call rotation is demanding.",
+   "ratingOverall": 4,
+   "jobTitle": "Software Engineer",
+   "location": "Dublin, Ireland",
+   "employmentStatus": "REGULAR",
+   "isCurrentJob": true,
+   "reviewedAt": "2026-08-30",
+   "helpfulCount": 12,
+   "employerResponses": []
+  }
+ ],
+ "notes": [
+  "Sorting was applied to the 30 reviews collected in this response, not across all 1284 reviews."
+ ]
+}

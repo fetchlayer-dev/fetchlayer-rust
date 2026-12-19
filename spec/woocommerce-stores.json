@@ -1,0 +1,3211 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "WooCommerce Store API",
+  "version": "1.0.0",
+  "description": "Any WooCommerce storefront read as structured JSON: detection, store details, products with prices and stock, one product in full, the category tree, and customer reviews from native WooCommerce reviews or the store’s review app."
+ },
+ "servers": [
+  {
+   "url": "https://api.fetchlayer.dev/woocommerce-stores"
+  }
+ ],
+ "security": [
+  {
+   "BearerAuth": []
+  }
+ ],
+ "components": {
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "description": "Every error, on every route. Branch on code and retryable rather than on the text; on a 5xx the text is generic. MCP tool errors carry the same fields in structuredContent, and as a JSON text block.",
+    "properties": {
+     "error": {
+      "type": "string",
+      "description": "What went wrong, in words. For a 400, what to change."
+     },
+     "status": {
+      "type": "integer",
+      "description": "The HTTP status, repeated in the body."
+     },
+     "code": {
+      "type": "string",
+      "description": "The kind of error, stable: invalid_input, unauthorized, insufficient_credits, forbidden, not_found, expired, quota_exceeded, spend_cap_reached, cancelled, time_limit, temporarily_unavailable, posts_unavailable, account_restricted, search_limited, accounts_unavailable, search_unavailable, results_not_ready, follow_up_not_sent, store_unreachable, upstream_error, target_blocked, target_error, internal_error, tool_error. A platform may add its own; more may be added. Treat a code you do not recognise by its retryable flag."
+     },
+     "retryable": {
+      "type": "boolean",
+      "description": "Whether asking again can succeed."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "This request’s id, the same as the X-Request-Id header every response carries. Quote it when reporting a problem."
+     },
+     "missing": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "With invalid_input when the request's parameters are refused before the request runs: the parameters that were missing. Always present on those errors, empty when nothing was missing."
+     }
+    },
+    "required": [
+     "error",
+     "code",
+     "retryable",
+     "requestId"
+    ]
+   }
+  },
+  "securitySchemes": {
+   "BearerAuth": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "API Key",
+    "description": "Send your FetchLayer key as Authorization: Bearer ss-your-key."
+   }
+  }
+ },
+ "paths": {
+  "/detect-store": {
+   "post": {
+    "operationId": "detect-store",
+    "tags": [
+     "Store"
+    ],
+    "summary": "Check a domain runs WooCommerce",
+    "description": "Confirm a domain is a WooCommerce store and find the real storefront behind it, before anything else spends a request on it. Returns a verdict with a confidence level, the individual signals that were checked and which of them matched, and every published data source that answered — most complete first. Run it once per new domain; the dataSource it reports is the one every later call will use.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "store": {
+          "type": "string",
+          "description": "Store domain, for example example.com, or any URL on the store. 3–255 characters."
+         },
+         "timeoutMs": {
+          "type": "integer",
+          "description": "Per-request time limit in milliseconds (max 600000)."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "store"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "store": "weber.co.za"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "requestedUrl": {
+           "type": "string",
+           "description": "The store this result corresponds to."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "ISO 8601 timestamp of the read."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats about this particular result — a truncated walk, an upstream limit, a field this store does not publish. Read it: a short result set is usually explained here rather than by an error."
+          },
+          "store": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "The resolved store: canonical domain and the store's own base URL."
+          },
+          "detection": {
+           "type": "object",
+           "properties": {
+            "isWooCommerce": {
+             "type": "boolean",
+             "description": "Whether the domain runs WooCommerce."
+            },
+            "confidence": {
+             "type": "string",
+             "description": "high when the store publishes product data or identifies WooCommerce outright, medium on weaker storefront signals alone, none when nothing matched."
+            },
+            "evidence": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "additionalProperties": true
+             },
+             "description": "One row per signal checked: what was looked for, whether it was found, and what matched."
+            },
+            "dataSource": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "The most complete source available, or null when none is. This is what a products call will read from."
+            },
+            "availableDataSources": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "Every source that answered, most complete first."
+            },
+            "storeVersion": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "Null unless the store publishes it, and many do not."
+            },
+            "platformVersion": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "The underlying platform version, where the store publishes it."
+            }
+           },
+           "additionalProperties": true
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "store": {
+            "domain": "weber.co.za",
+            "url": "https://weber.co.za"
+           },
+           "detection": {
+            "isWooCommerce": true,
+            "confidence": "high",
+            "dataSource": "catalog-api",
+            "availableDataSources": [
+             "catalog-api",
+             "content-api",
+             "product-pages"
+            ],
+            "evidence": [
+             {
+              "signal": "published-catalog",
+              "found": true,
+              "detail": "331 products published"
+             }
+            ]
+           },
+           "notes": []
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/store-profile": {
+   "post": {
+    "operationId": "store-profile",
+    "tags": [
+     "Store"
+    ],
+    "summary": "Get a store's details",
+    "description": "Read a WooCommerce store's own details: its name and description, the currency and symbol it prices in, its locale, its logo, the social profiles the storefront advertises, and the product and category counts it reports. The cheapest way to qualify a store before pulling its catalog.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "store": {
+          "type": "string",
+          "description": "Store domain, for example example.com, or any URL on the store. 3–255 characters."
+         },
+         "dataSource": {
+          "type": "string",
+          "description": "Pin the read to one published source: catalog-api, content-api or product-pages. catalog-api carries every field, content-api carries no prices, SKUs or stock, and product-pages carries no attributes or variations and is far more expensive to read.",
+          "example": "the most complete source the store offers"
+         },
+         "timeoutMs": {
+          "type": "integer",
+          "description": "Per-request time limit in milliseconds (max 600000)."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "store"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "store": "weber.co.za"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "requestedUrl": {
+           "type": "string",
+           "description": "The store this result corresponds to."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "ISO 8601 timestamp of the read."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats about this particular result — a truncated walk, an upstream limit, a field this store does not publish. Read it: a short result set is usually explained here rather than by an error."
+          },
+          "store": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "The resolved store: canonical domain and the store's own base URL."
+          },
+          "profile": {
+           "type": "object",
+           "properties": {
+            "name": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "The store name."
+            },
+            "description": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "The tagline or description the storefront publishes."
+            },
+            "currency": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "ISO 4217 code, for example USD."
+            },
+            "currencySymbol": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "The symbol the store displays prices with."
+            },
+            "locale": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "The storefront's locale."
+            },
+            "productCount": {
+             "type": [
+              "number",
+              "null"
+             ],
+             "description": "Products the store reports holding."
+            },
+            "categoryCount": {
+             "type": [
+              "number",
+              "null"
+             ],
+             "description": "Categories the store reports holding."
+            },
+            "logoUrl": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "The store logo."
+            },
+            "socialLinks": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "Social profile URLs the storefront advertises."
+            },
+            "storeVersion": {
+             "type": [
+              "string",
+              "null"
+             ],
+             "description": "Null unless the store publishes it."
+            },
+            "dataSource": {
+             "type": "string",
+             "description": "Which published source this profile came from."
+            }
+           },
+           "additionalProperties": true
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "profile": {
+            "name": "Weber South Africa",
+            "currency": "ZAR",
+            "currencySymbol": "R",
+            "locale": "en-US",
+            "productCount": 331,
+            "categoryCount": 48,
+            "socialLinks": [
+             "https://www.youtube.com/watch"
+            ],
+            "dataSource": "catalog-api"
+           },
+           "notes": []
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/products": {
+   "post": {
+    "operationId": "products",
+    "tags": [
+     "Catalog"
+    ],
+    "summary": "List a store's products",
+    "description": "List a WooCommerce store's products with prices, sale prices, stock, SKUs, categories, tags, brands, attributes, variations and image URLs. Filter by search text, category, tag, price range, on sale and in stock, and order by date, price, popularity, rating, title or the store's own menu order. Read the response's dataSource: on a store with no published catalog the records are read from rendered product pages, which is dramatically more expensive per product, and limit becomes a hard request budget rather than a target.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "store": {
+          "type": "string",
+          "description": "Store domain, for example example.com, or any URL on the store. 3–255 characters."
+         },
+         "dataSource": {
+          "type": "string",
+          "description": "Pin the read to one published source: catalog-api, content-api or product-pages. catalog-api carries every field, content-api carries no prices, SKUs or stock, and product-pages carries no attributes or variations and is far more expensive to read.",
+          "example": "the most complete source the store offers"
+         },
+         "limit": {
+          "type": "integer",
+          "description": "Maximum products returned (max 250), or -1 for everything available. On a store with no published catalog this is a budget, not a target — every product is a page fetch.",
+          "example": "30"
+         },
+         "search": {
+          "type": "string",
+          "description": "Only products matching this text."
+         },
+         "category": {
+          "type": "string",
+          "description": "Only products in this category, by slug or id."
+         },
+         "tag": {
+          "type": "string",
+          "description": "Only products with this tag, by slug or id."
+         },
+         "minPrice": {
+          "type": "string",
+          "description": "Only products at or above this price, in the store's own currency. A decimal string, for example 19.99."
+         },
+         "maxPrice": {
+          "type": "string",
+          "description": "Only products at or below this price, in the store's own currency."
+         },
+         "onSale": {
+          "type": "boolean",
+          "description": "Only products the store has discounted."
+         },
+         "inStock": {
+          "type": "boolean",
+          "description": "Only products the store reports as in stock."
+         },
+         "orderBy": {
+          "type": "string",
+          "description": "date, price, popularity, rating, title or menu_order. Follows the store's own order by default."
+         },
+         "orderDirection": {
+          "type": "string",
+          "description": "asc or desc."
+         },
+         "pages": {
+          "type": "integer",
+          "description": "Pages of results to collect in one request (max 100), or -1 for the maximum allowed. Each page walked counts as one request."
+         },
+         "cursor": {
+          "type": "string",
+          "description": "Resume from a previous response's nextCursor."
+         },
+         "delayMs": {
+          "type": "integer",
+          "description": "Milliseconds to wait between requests to the store (max 30000). Use it on a store you are walking deeply."
+         },
+         "timeoutMs": {
+          "type": "integer",
+          "description": "Per-request time limit in milliseconds (max 600000). Worth raising on a store with no published catalog."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "store"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "store": "weber.co.za",
+          "category": "braai",
+          "orderBy": "price",
+          "orderDirection": "asc",
+          "limit": 50
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "requestedUrl": {
+           "type": "string",
+           "description": "The store this result corresponds to."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "ISO 8601 timestamp of the read."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats about this particular result — a truncated walk, an upstream limit, a field this store does not publish. Read it: a short result set is usually explained here rather than by an error."
+          },
+          "store": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "The resolved store: canonical domain and the store's own base URL."
+          },
+          "dataSource": {
+           "type": "string",
+           "description": "catalog-api, content-api or product-pages — the source these products were read from, and the single biggest factor in what the call cost."
+          },
+          "filters": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "The filters this call actually ran with, after defaults were resolved."
+          },
+          "products": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+             "id": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "description": "The store's own product id, where it publishes one."
+             },
+             "name": {
+              "type": "string",
+              "description": "Product title."
+             },
+             "slug": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "URL slug — pass it to /product-detail as product."
+             },
+             "permalink": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "The product page on the store."
+             },
+             "type": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "simple, variable, grouped, external or variation, as the store reports it."
+             },
+             "sku": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "Stock keeping unit. Absent on the content-api source."
+             },
+             "description": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "Plain text, markup removed."
+             },
+             "shortDescription": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "The store's own summary line, where it publishes one."
+             },
+             "prices": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "currency, currencySymbol, price, regularPrice, salePrice, onSale, priceRangeMin and priceRangeMax. Amounts are exact decimal strings in the store's own currency, never floats."
+             },
+             "stockStatus": {
+              "type": "string",
+              "description": "in-stock, out-of-stock, on-backorder or unknown."
+             },
+             "stockQuantity": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "description": "Set only where the store publishes a number rather than a status."
+             },
+             "averageRating": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "description": "The rating the store displays."
+             },
+             "reviewCount": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "description": "How many reviews the store reports. Read the reviews themselves with /product-reviews."
+             },
+             "categories": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              },
+              "description": "Categories on the product: id, name, slug and URL."
+             },
+             "tags": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              },
+              "description": "Tags on the product."
+             },
+             "brands": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              },
+              "description": "Brands on the product, where the store uses them."
+             },
+             "attributes": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              },
+              "description": "Attribute name, the store's key, its terms, and whether variations differ by it. Absent on the product-pages source."
+             },
+             "variations": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              },
+              "description": "Each variation with its own id, SKU, option values, prices, permalink and stock status. Absent on the product-pages source."
+             },
+             "images": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              },
+              "description": "url, thumbnailUrl, alt, title and a downloadUrl that streams the file through GET /media. Image bytes are never fetched while reading a catalog."
+             },
+             "weight": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "Shipping weight, as the store reports it."
+             },
+             "dimensions": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "length, width and height, as the store reports them."
+             },
+             "dateCreated": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "When the product was published."
+             },
+             "dateModified": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "When the product last changed — the field to diff for catalog monitoring."
+             },
+             "source": {
+              "type": "string",
+              "description": "Which published source this record came from: catalog-api, content-api or product-pages. It tells you which fields to trust and what the read cost."
+             }
+            }
+           },
+           "description": "The matching products."
+          },
+          "productCount": {
+           "type": "number",
+           "description": "Products in this response."
+          },
+          "totalProducts": {
+           "type": [
+            "number",
+            "null"
+           ],
+           "description": "The total the store reports for these filters, where it reports one."
+          },
+          "pagesScraped": {
+           "type": "number",
+           "description": "Pages actually collected. Each page counts as one request against your plan."
+          },
+          "nextCursor": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Pass back as cursor to continue, or null when the listing is exhausted."
+          },
+          "hasNextPage": {
+           "type": "boolean",
+           "description": "Whether more results are available beyond this response."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "dataSource": "catalog-api",
+           "productCount": 50,
+           "totalProducts": 331,
+           "pagesScraped": 1,
+           "hasNextPage": true,
+           "products": [
+            {
+             "id": 1459,
+             "name": "Briquettes 2Kg ZA",
+             "slug": "briquettes-2kg-za",
+             "sku": "18135",
+             "prices": {
+              "currency": "ZAR",
+              "price": "49.00",
+              "regularPrice": "49.00",
+              "salePrice": null,
+              "onSale": false
+             },
+             "stockStatus": "out-of-stock",
+             "source": "catalog-api"
+            }
+           ],
+           "notes": []
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/product-detail": {
+   "post": {
+    "operationId": "product-detail",
+    "tags": [
+     "Catalog"
+    ],
+    "summary": "Get one product in full",
+    "description": "Read one product completely: full description, prices and sale prices, SKU, stock status and quantity, rating and review count, categories, tags and brands, every attribute, every variation with its own price, SKU and stock, all image URLs, weight and dimensions, and the products the store lists as related. Takes a product id, a slug, or the product's URL on the store.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "store": {
+          "type": "string",
+          "description": "Store domain, for example example.com, or any URL on the store. 3–255 characters."
+         },
+         "product": {
+          "type": "string",
+          "description": "Product id, slug, or the product's URL on the store."
+         },
+         "dataSource": {
+          "type": "string",
+          "description": "Pin the read to one published source: catalog-api, content-api or product-pages. catalog-api carries every field, content-api carries no prices, SKUs or stock, and product-pages carries no attributes or variations and is far more expensive to read.",
+          "example": "the most complete source the store offers"
+         },
+         "includeVariations": {
+          "type": "boolean",
+          "description": "Also resolve each variation's own price, SKU and stock.",
+          "example": "true"
+         },
+         "timeoutMs": {
+          "type": "integer",
+          "description": "Per-request time limit in milliseconds (max 600000)."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "store",
+         "product"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "store": "weber.co.za",
+          "product": "master-touch-57cm-slate-26",
+          "includeVariations": true
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "requestedUrl": {
+           "type": "string",
+           "description": "The store this result corresponds to."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "ISO 8601 timestamp of the read."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats about this particular result — a truncated walk, an upstream limit, a field this store does not publish. Read it: a short result set is usually explained here rather than by an error."
+          },
+          "store": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "The resolved store: canonical domain and the store's own base URL."
+          },
+          "dataSource": {
+           "type": "string",
+           "description": "Which published source this product was read from."
+          },
+          "product": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "The full product record — the same shape as a row in /products, with variations and attributes resolved.",
+           "properties": {
+            "variations": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "additionalProperties": true
+             },
+             "description": "Each variation's id, SKU, option values, prices, permalink and stock status."
+            },
+            "attributes": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "additionalProperties": true
+             },
+             "description": "Attribute name, key, terms, and whether variations differ by it."
+            },
+            "images": {
+             "type": "array",
+             "items": {
+              "type": "object",
+              "additionalProperties": true
+             },
+             "description": "Every image on the product, each with a downloadUrl that streams the file through GET /media."
+            }
+           }
+          },
+          "relatedProductIds": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "description": "Products the store lists as related, where it publishes any."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "dataSource": "catalog-api",
+           "product": {
+            "id": 12185,
+            "name": "Master Touch 57cm Slate’ 26",
+            "type": "simple",
+            "sku": "1502204",
+            "prices": {
+             "currency": "ZAR",
+             "price": "7999.00",
+             "regularPrice": "7999.00",
+             "salePrice": null,
+             "onSale": false
+            },
+            "variations": []
+           },
+           "relatedProductIds": [
+            12185
+           ],
+           "notes": []
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/categories": {
+   "post": {
+    "operationId": "categories",
+    "tags": [
+     "Catalog"
+    ],
+    "summary": "List a store's categories",
+    "description": "Read a WooCommerce store's category tree: each category's name, slug, URL, description, parent, image and the number of products the store reports in it. Cheap on every data source, so it is the usual way to map a catalog before deciding which slices of it are worth pulling as products.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "store": {
+          "type": "string",
+          "description": "Store domain, for example example.com, or any URL on the store. 3–255 characters."
+         },
+         "dataSource": {
+          "type": "string",
+          "description": "Pin the read to one published source: catalog-api, content-api or product-pages. catalog-api carries every field, content-api carries no prices, SKUs or stock, and product-pages carries no attributes or variations and is far more expensive to read.",
+          "example": "the most complete source the store offers"
+         },
+         "limit": {
+          "type": "integer",
+          "description": "Maximum categories returned (max 500), or -1 for everything available.",
+          "example": "30"
+         },
+         "slug": {
+          "type": "string",
+          "description": "Only the category with this slug."
+         },
+         "parent": {
+          "type": "string",
+          "description": "Only categories directly under this one, by slug or id."
+         },
+         "includeEmpty": {
+          "type": "boolean",
+          "description": "Include categories holding no products.",
+          "example": "false"
+         },
+         "pages": {
+          "type": "integer",
+          "description": "Pages of results to collect in one request (max 100), or -1 for the maximum allowed. Each page walked counts as one request."
+         },
+         "cursor": {
+          "type": "string",
+          "description": "Resume from a previous response's nextCursor."
+         },
+         "delayMs": {
+          "type": "integer",
+          "description": "Milliseconds to wait between requests to the store (max 30000). Use it on a store you are walking deeply."
+         },
+         "timeoutMs": {
+          "type": "integer",
+          "description": "Per-request time limit in milliseconds (max 600000)."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "store"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "store": "weber.co.za",
+          "includeEmpty": false,
+          "limit": 100
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "requestedUrl": {
+           "type": "string",
+           "description": "The store this result corresponds to."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "ISO 8601 timestamp of the read."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats about this particular result — a truncated walk, an upstream limit, a field this store does not publish. Read it: a short result set is usually explained here rather than by an error."
+          },
+          "store": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "The resolved store: canonical domain and the store's own base URL."
+          },
+          "dataSource": {
+           "type": "string",
+           "description": "Which published source these categories were read from."
+          },
+          "categories": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+             "id": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "description": "The store's own category id."
+             },
+             "name": {
+              "type": "string",
+              "description": "Category name."
+             },
+             "slug": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "Pass it to /products as category."
+             },
+             "parentId": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "description": "Parent category id — walk it to rebuild the tree."
+             },
+             "productCount": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "description": "Products in the category, as the store reports it."
+             },
+             "imageUrl": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "Category image, where the store sets one."
+             }
+            }
+           },
+           "description": "The matching categories."
+          },
+          "categoryCount": {
+           "type": "number",
+           "description": "Categories in this response."
+          },
+          "totalCategories": {
+           "type": [
+            "number",
+            "null"
+           ],
+           "description": "The total the store reports, where it reports one."
+          },
+          "nextCursor": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Pass back as cursor to continue, or null when the listing is exhausted."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "dataSource": "catalog-api",
+           "categoryCount": 48,
+           "totalCategories": 48,
+           "categories": [
+            {
+             "id": 152,
+             "name": "Baskets",
+             "slug": "baskets",
+             "parentId": 27,
+             "productCount": 3
+            }
+           ],
+           "notes": []
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/review-providers": {
+   "post": {
+    "operationId": "review-providers",
+    "tags": [
+     "Reviews"
+    ],
+    "summary": "Find where a store's reviews come from",
+    "description": "Report where a WooCommerce store's reviews come from: its native WooCommerce reviews, or one of the supported review apps (CusRev, Judge.me, Yotpo, Stamped and REVIEWS.io), with where each was detected and whether it serves store-wide reviews, product reviews or both. Run it before /product-reviews or /store-reviews when you are not sure a store has reviews at all. When the store's pages cannot be read, notes says so, because an app shown only on those pages may be missing from the list.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "store": {
+          "type": "string",
+          "description": "Store domain, for example example.com, or any URL on the store. 3–255 characters."
+         },
+         "format": {
+          "type": "string",
+          "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+          "example": "json"
+         },
+         "timeoutMs": {
+          "type": "integer",
+          "description": "Per-request time limit in milliseconds (max 600000)."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "store"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "store": "godinguitars.com"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "requestedUrl": {
+           "type": "string",
+           "description": "The store this result corresponds to."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "ISO 8601 timestamp of the read."
+          },
+          "store": {
+           "type": "string",
+           "description": "The store domain that was checked."
+          },
+          "providers": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+             "provider": {
+              "type": "string",
+              "description": "woocommerce, cusrev, judgeme, yotpo, stamped or reviewsio."
+             },
+             "detectedFrom": {
+              "type": "string",
+              "description": "Where the source was found, for example published reviews."
+             },
+             "storeLevel": {
+              "type": "boolean",
+              "description": "Whether /store-reviews can read this source."
+             },
+             "productLevel": {
+              "type": "boolean",
+              "description": "Whether /product-reviews can read this source."
+             }
+            }
+           },
+           "description": "Each review source found on the store. Empty when it uses none of them."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats, such as the store's pages being unreadable so an app may be missing."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "requestedUrl": "https://godinguitars.com",
+           "resultType": "review-providers",
+           "store": "godinguitars.com",
+           "providers": [
+            {
+             "provider": "woocommerce",
+             "detectedFrom": "published reviews",
+             "storeLevel": true,
+             "productLevel": true
+            }
+           ],
+           "notes": []
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/product-reviews": {
+   "post": {
+    "operationId": "product-reviews",
+    "tags": [
+     "Reviews"
+    ],
+    "summary": "Get a product's reviews",
+    "description": "Read one product's customer reviews from the store's review source: the average rating, review count and star distribution, then each review with its rating, title, text, author, verified-buyer flag, country, date, photos and videos, the merchant's reply and helpful votes. Filter to one star rating, sort, and page with a cursor. Sources publish different fields, and anything a source leaves out comes back null: native WooCommerce reviews have no star filter, helpful votes or distribution, and CusRev has no distribution and sorts only by newest or helpful. Judge.me ended WooCommerce support in October 2025, so treat Judge.me results as best-effort. A missing product is a 404, and so is a product nobody has reviews for.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "store": {
+          "type": "string",
+          "description": "Store domain, for example example.com, or any URL on the store. 3–255 characters."
+         },
+         "product": {
+          "type": "string",
+          "description": "The product's slug, its URL, or its numeric id."
+         },
+         "provider": {
+          "type": "string",
+          "description": "woocommerce (the store's native reviews), cusrev, judgeme, yotpo, stamped or reviewsio. Omit to use whichever source the store has. Naming one the store does not use is a 404, and so is naming woocommerce on a store whose native reviews are not published. Naming an app it uses that has no reviews is a 200 with an empty list and a note."
+         },
+         "rating": {
+          "type": "integer",
+          "description": "Only reviews with this star rating, 1 to 5. Not supported for native WooCommerce reviews."
+         },
+         "limit": {
+          "type": "integer",
+          "description": "Maximum reviews returned (max 500).",
+          "example": "20"
+         },
+         "cursor": {
+          "type": "string",
+          "description": "Resume from a previous response's nextCursor. Send the same other parameters with it: a cursor replayed with different ones is a 400."
+         },
+         "sort": {
+          "type": "string",
+          "description": "newest, highest, lowest or helpful. CusRev supports only newest and helpful.",
+          "example": "newest"
+         },
+         "format": {
+          "type": "string",
+          "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+          "example": "json"
+         },
+         "timeoutMs": {
+          "type": "integer",
+          "description": "Per-request time limit in milliseconds (max 600000)."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "store",
+         "product"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "store": "theveritasfarms.com",
+          "product": "2216",
+          "limit": 20
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "product": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "The product the reviews belong to: id, handle (the product slug), title and url."
+          },
+          "requestedUrl": {
+           "type": "string",
+           "description": "The store this result corresponds to."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "ISO 8601 timestamp of the read."
+          },
+          "transport": {
+           "type": "string",
+           "description": "The data source: always the platform id, \"woocommerce-stores\"."
+          },
+          "store": {
+           "type": "string",
+           "description": "The store domain the reviews were read for."
+          },
+          "provider": {
+           "type": "string",
+           "description": "The review source that answered: woocommerce, cusrev, judgeme, yotpo, stamped or reviewsio."
+          },
+          "summary": {
+           "type": "object",
+           "properties": {
+            "averageRating": {
+             "type": [
+              "number",
+              "null"
+             ],
+             "description": "Average star rating, or null when the source does not publish one."
+            },
+            "reviewCount": {
+             "type": [
+              "number",
+              "null"
+             ],
+             "description": "Total reviews the source reports, not just the ones in this response."
+            },
+            "ratingDistribution": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "additionalProperties": true,
+             "description": "Review count per star, keyed \"1\" to \"5\". Null for native WooCommerce reviews and CusRev, which do not publish one."
+            }
+           },
+           "additionalProperties": true
+          },
+          "reviews": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+             "id": {
+              "type": "string",
+              "description": "The review's id on its source."
+             },
+             "rating": {
+              "type": "number",
+              "description": "Star rating, 1 to 5."
+             },
+             "title": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "Review headline, where the source has one."
+             },
+             "body": {
+              "type": "string",
+              "description": "Review text. Can be empty for a rating-only review."
+             },
+             "author": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "name, verified (a confirmed buyer) and country, each null when the source does not say."
+             },
+             "createdAt": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "When the review was written, as an ISO timestamp."
+             },
+             "product": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "The product the review was left on: id, handle (the product slug) and title. Null on a review of the store itself."
+             },
+             "media": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              },
+              "description": "Customer photos and videos, each with type and url."
+             },
+             "reply": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "The merchant's public reply: body and createdAt."
+             },
+             "helpful": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "Helpful votes as up and down. Null where the source has no votes, including native WooCommerce reviews."
+             },
+             "sourceUrl": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "The page the review appears on."
+             }
+            }
+           },
+           "description": "The reviews, in the requested sort order."
+          },
+          "nextCursor": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Pass back as cursor to continue, or null when there are no more reviews."
+          },
+          "pagesScraped": {
+           "type": "number",
+           "description": "Pages of reviews returned: the review count divided by the page size the source uses, rounded up, minimum 1. Rating-breakdown lookups, detection probes, storefront page reads and retries are not counted. Each page counts as one request against your plan."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats about this result, such as a named app that has no reviews. Read it before treating a result as complete."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "requestedUrl": "https://theveritasfarms.com",
+           "resultType": "product-reviews",
+           "store": "theveritasfarms.com",
+           "product": {
+            "id": "2216",
+            "handle": "cbd-drops",
+            "title": "Full Spectrum CBD Oil for Calm",
+            "url": "https://theveritasfarms.com/product/cbd-drops"
+           },
+           "provider": "yotpo",
+           "summary": {
+            "averageRating": 4.62,
+            "reviewCount": 218,
+            "ratingDistribution": {
+             "1": 9,
+             "2": 5,
+             "3": 6,
+             "4": 19,
+             "5": 179
+            }
+           },
+           "reviews": [
+            {
+             "id": "873951175",
+             "provider": "yotpo",
+             "rating": 5,
+             "title": "Cbd tincture",
+             "body": "Great stuff! I can get out of bed in the morning and not have pains.",
+             "author": {
+              "name": "Trudy G.",
+              "verified": true,
+              "country": "US"
+             },
+             "createdAt": "2026-07-25T22:56:44.000Z",
+             "product": {
+              "id": "2216",
+              "handle": "cbd-drops",
+              "title": "Full Spectrum CBD Oil for Calm"
+             },
+             "media": [],
+             "reply": null,
+             "helpful": {
+              "up": 0,
+              "down": 0
+             },
+             "sourceUrl": "https://theveritasfarms.com/product/cbd-drops"
+            }
+           ],
+           "nextCursor": "eyJ2IjoxLCJwIjoieW90cG8i",
+           "pagesScraped": 1,
+           "notes": []
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/store-reviews": {
+   "post": {
+    "operationId": "store-reviews",
+    "tags": [
+     "Reviews"
+    ],
+    "summary": "Get a store's reviews",
+    "description": "Read a store's reviews across every product from its review source, newest first by default: a store-wide average rating, review count and star distribution, then each review in the same shape /product-reviews returns, carrying the product it was left on when known. REVIEWS.io and CusRev also mix in reviews of the store itself, which carry a null product; the Yotpo, Stamped and Judge.me feeds are product reviews only. A store using none of the supported sources is a 404, and so is one whose sources have no reviews.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "store": {
+          "type": "string",
+          "description": "Store domain, for example example.com, or any URL on the store. 3–255 characters."
+         },
+         "provider": {
+          "type": "string",
+          "description": "woocommerce (the store's native reviews), cusrev, judgeme, yotpo, stamped or reviewsio. Omit to use whichever source the store has. Naming one the store does not use is a 404, and so is naming woocommerce on a store whose native reviews are not published. Naming an app it uses that has no reviews is a 200 with an empty list and a note."
+         },
+         "limit": {
+          "type": "integer",
+          "description": "Maximum reviews returned (max 500).",
+          "example": "20"
+         },
+         "cursor": {
+          "type": "string",
+          "description": "Resume from a previous response's nextCursor. Send the same other parameters with it: a cursor replayed with different ones is a 400."
+         },
+         "sort": {
+          "type": "string",
+          "description": "newest, highest, lowest or helpful. CusRev supports only newest and helpful.",
+          "example": "newest"
+         },
+         "format": {
+          "type": "string",
+          "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+          "example": "json"
+         },
+         "timeoutMs": {
+          "type": "integer",
+          "description": "Per-request time limit in milliseconds (max 600000)."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "store"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "store": "otimos.co.uk",
+          "limit": 20
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "requestedUrl": {
+           "type": "string",
+           "description": "The store this result corresponds to."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "ISO 8601 timestamp of the read."
+          },
+          "transport": {
+           "type": "string",
+           "description": "The data source: always the platform id, \"woocommerce-stores\"."
+          },
+          "store": {
+           "type": "string",
+           "description": "The store domain the reviews were read for."
+          },
+          "provider": {
+           "type": "string",
+           "description": "The review source that answered: woocommerce, cusrev, judgeme, yotpo, stamped or reviewsio."
+          },
+          "summary": {
+           "type": "object",
+           "properties": {
+            "averageRating": {
+             "type": [
+              "number",
+              "null"
+             ],
+             "description": "Average star rating, or null when the source does not publish one."
+            },
+            "reviewCount": {
+             "type": [
+              "number",
+              "null"
+             ],
+             "description": "Total reviews the source reports, not just the ones in this response."
+            },
+            "ratingDistribution": {
+             "type": [
+              "object",
+              "null"
+             ],
+             "additionalProperties": true,
+             "description": "Review count per star, keyed \"1\" to \"5\". Null for native WooCommerce reviews and CusRev, which do not publish one."
+            }
+           },
+           "additionalProperties": true
+          },
+          "reviews": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+             "id": {
+              "type": "string",
+              "description": "The review's id on its source."
+             },
+             "rating": {
+              "type": "number",
+              "description": "Star rating, 1 to 5."
+             },
+             "title": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "Review headline, where the source has one."
+             },
+             "body": {
+              "type": "string",
+              "description": "Review text. Can be empty for a rating-only review."
+             },
+             "author": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "name, verified (a confirmed buyer) and country, each null when the source does not say."
+             },
+             "createdAt": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "When the review was written, as an ISO timestamp."
+             },
+             "product": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "The product the review was left on: id, handle (the product slug) and title. Null on a review of the store itself."
+             },
+             "media": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              },
+              "description": "Customer photos and videos, each with type and url."
+             },
+             "reply": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "The merchant's public reply: body and createdAt."
+             },
+             "helpful": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "Helpful votes as up and down. Null where the source has no votes, including native WooCommerce reviews."
+             },
+             "sourceUrl": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "The page the review appears on."
+             }
+            }
+           },
+           "description": "The reviews, in the requested sort order."
+          },
+          "nextCursor": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Pass back as cursor to continue, or null when there are no more reviews."
+          },
+          "pagesScraped": {
+           "type": "number",
+           "description": "Pages of reviews returned: the review count divided by the page size the source uses, rounded up, minimum 1. Rating-breakdown lookups, detection probes, storefront page reads and retries are not counted. Each page counts as one request against your plan."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats about this result, such as a named app that has no reviews. Read it before treating a result as complete."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "requestedUrl": "https://otimos.co.uk",
+           "resultType": "store-reviews",
+           "store": "otimos.co.uk",
+           "provider": "reviewsio",
+           "summary": {
+            "averageRating": 4.86,
+            "reviewCount": 588,
+            "ratingDistribution": {
+             "1": 4,
+             "2": 1,
+             "3": 11,
+             "4": 40,
+             "5": 530
+            }
+           },
+           "reviews": [
+            {
+             "id": "store_review-30914521",
+             "provider": "reviewsio",
+             "rating": 5,
+             "title": null,
+             "body": "Pillow is easy to use and small enough to throw in the bag. Used it for a 10 day hike In greenland and it worked well and wasn't too heavy at 155g.",
+             "author": {
+              "name": "Vicki Guy",
+              "verified": true,
+              "country": null
+             },
+             "createdAt": "2026-09-12T23:48:43.000Z",
+             "product": null,
+             "media": [],
+             "reply": null,
+             "helpful": {
+              "up": 0,
+              "down": null
+             },
+             "sourceUrl": null
+            }
+           ],
+           "nextCursor": "eyJ2IjoxLCJwIjoicmV2aWV3c2lvIg",
+           "pagesScraped": 1,
+           "notes": []
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/media": {
+   "get": {
+    "operationId": "media",
+    "tags": [
+     "Media"
+    ],
+    "summary": "Download a product image",
+    "description": "Stream a product image's actual bytes, using the store and url from an image returned by /products or /product-detail. The URL must belong to that store. Every image carries a downloadUrl that already contains both parameters — use it verbatim. HTTP Range requests are supported. This is a GET with query parameters, not a JSON POST, and it bills as one request. Image bytes are never fetched while reading a catalog, so this is the only route that moves them.",
+    "parameters": [
+     {
+      "name": "store",
+      "in": "query",
+      "required": true,
+      "description": "The store the image belongs to. Passed as a query parameter.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "url",
+      "in": "query",
+      "required": true,
+      "description": "Image URL, exactly as returned on a product. Must belong to that store. Passed as a query parameter.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "filename",
+      "in": "query",
+      "required": false,
+      "description": "Content-Disposition filename to serve the file as (max 200 characters).",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "Range",
+      "in": "header",
+      "required": false,
+      "description": "Standard HTTP Range request header, for example bytes=0-65535. Sent as a header, not a query parameter.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/octet-stream": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/resolve-url": {
+   "post": {
+    "operationId": "resolve-url",
+    "tags": [
+     "Utility"
+    ],
+    "summary": "Parse a store URL",
+    "description": "Turn any store, product or category URL into the structured input the other endpoints take — the domain, the store base URL, and the product slug, product id or category slug it encodes, plus what kind of page it points at. Use it when a URL is all you have. Parsing a URL does not consume a credit.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "url": {
+          "type": "string",
+          "description": "Any store, product or category URL, to be parsed into structured input."
+         },
+         "timeoutMs": {
+          "type": "integer",
+          "description": "Per-request time limit in milliseconds (max 600000)."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "url"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "url": "https://www.weber.co.za/product/master-touch-57cm-slate-26/"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "kind": {
+           "type": "string",
+           "description": "What the URL points at: store, product, category or unknown."
+          },
+          "domain": {
+           "type": "string",
+           "description": "Canonical hostname — pass it as store."
+          },
+          "storeUrl": {
+           "type": "string",
+           "description": "The store's own base URL."
+          },
+          "productSlug": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Present when kind is product."
+          },
+          "productId": {
+           "type": [
+            "number",
+            "null"
+           ],
+           "description": "Present when the URL carries one."
+          },
+          "categorySlug": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Present when kind is category."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "kind": "product",
+           "domain": "www.weber.co.za",
+           "storeUrl": "https://www.weber.co.za",
+           "productSlug": "master-touch-57cm-slate-26",
+           "productId": null,
+           "categorySlug": null
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  }
+ }
+}

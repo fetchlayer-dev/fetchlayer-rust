@@ -1,0 +1,24 @@
+{
+ "appId": "com.spotify.music",
+ "reviews": [
+  {
+   "reviewId": "review-id",
+   "rating": 5,
+   "reviewer": "Example user",
+   "date": "2026-08-18",
+   "body": "Great app",
+   "timestamp": 1787047200,
+   "language": "en"
+  }
+ ],
+ "reviewCount": 1,
+ "pagesRequested": 1,
+ "scrapedAt": "2026-08-18T10:00:01.000Z",
+ "analysis": {
+  "totalReviews": 1,
+  "averageRating": 5,
+  "ratingDistribution": {
+   "5": 1
+  }
+ }
+}

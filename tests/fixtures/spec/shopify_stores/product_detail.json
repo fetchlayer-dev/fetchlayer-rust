@@ -1,0 +1,20 @@
+{
+ "resultType": "product-detail",
+ "domain": "allbirds.com",
+ "handle": "mens-tree-runner-nz-natural-white",
+ "product": {
+  "title": "Men's Tree Runner NZ - Natural White (Natural White Sole)",
+  "priceMin": "100.00",
+  "currency": "USD",
+  "variantCount": 14,
+  "variants": [
+   {
+    "sku": "A11914M080",
+    "price": "100.00",
+    "available": false,
+    "inventoryQuantity": -14
+   }
+  ]
+ },
+ "notes": []
+}

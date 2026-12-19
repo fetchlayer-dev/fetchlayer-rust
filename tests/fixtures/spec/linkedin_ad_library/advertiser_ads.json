@@ -1,0 +1,13 @@
+{
+ "advertiser": "adobe",
+ "matchedAdvertisers": [
+  "Adobe",
+  "Adobe Acrobat",
+  "Adobe for Business"
+ ],
+ "adCount": 24,
+ "pagesScraped": 1,
+ "hasNextPage": true,
+ "notes": [],
+ "ads": []
+}

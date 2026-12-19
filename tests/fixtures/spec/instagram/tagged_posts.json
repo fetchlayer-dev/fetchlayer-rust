@@ -1,0 +1,208 @@
+{
+ "transport": "instagram",
+ "notes": [
+  "Posts are in Instagram's order for the account's tagged tab, most recently tagged first; createdAt is when each post was published, so dates are not strictly in order.",
+  "repostCount, shareCount and saveCount are empty unless \"reposts\", \"shares\" or \"saves\" is listed in include.",
+  "More results are available. Continue with nextCursor."
+ ],
+ "pagesFetched": 1,
+ "posts": [
+  {
+   "id": "3976079382136818132",
+   "shortcode": "Dct3yHDBQnU",
+   "url": "https://www.instagram.com/reel/Dct3yHDBQnU/",
+   "kind": "video",
+   "productType": "clips",
+   "caption": "Still on cloud 9 from this weekend 🚀✨\n\n📁 Astrophysics aerospace rocket launch exoplanets",
+   "createdAt": "2026-08-31T19:49:23.000Z",
+   "likeCount": null,
+   "commentCount": 8,
+   "instagramCommentCount": null,
+   "facebookCommentCount": null,
+   "commentCountUnavailableReason": null,
+   "playCount": 5212,
+   "videoDuration": 10.842,
+   "shareCount": 8,
+   "repostCount": 8,
+   "saveCount": null,
+   "countsHidden": true,
+   "width": 1080,
+   "height": 1920,
+   "altText": null,
+   "thumbnailUrl": "https://scontent-ord5-2.cdninstagram.com/v/t15.5256-10/790267487_10983…",
+   "assets": [
+    {
+     "kind": "video",
+     "url": "https://scontent-ord5-2.cdninstagram.com/o1/v/t16/f2/m84/AQNc72oKl0WoO…",
+     "width": 720,
+     "height": 1280,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=…"
+    },
+    {
+     "kind": "image",
+     "url": "https://scontent-ord5-2.cdninstagram.com/v/t15.5256-10/790267487_10983…",
+     "width": 360,
+     "height": 639,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=…"
+    }
+   ],
+   "carousel": [],
+   "author": {
+    "id": "1054403238",
+    "username": "exoplanet_emma",
+    "fullName": "Dr. Emma",
+    "profilePicUrl": "https://scontent-ord5-1.cdninstagram.com/v/t51.2885-19/343267148_53856…",
+    "verified": true,
+    "privateAccount": false,
+    "profileUrl": "https://www.instagram.com/exoplanet_emma/"
+   },
+   "coauthors": [],
+   "taggedUsers": [
+    {
+     "username": "nasa",
+     "fullName": "NASA",
+     "id": "528817151"
+    },
+    {
+     "username": "cocobellycakes",
+     "fullName": "Huiwen",
+     "id": "1660562186"
+    }
+   ],
+   "location": null,
+   "hashtags": [],
+   "mentions": [],
+   "topics": [],
+   "hasAudio": true,
+   "audio": {
+    "type": "original_sounds",
+    "originalSoundTitle": "Akshay_Edits",
+    "artistUsername": "techie.playzz",
+    "durationMs": 20248,
+    "audioAssetId": "1455782958355315",
+    "canonicalId": "18314264575122241",
+    "songTitle": null,
+    "songArtist": null,
+    "isExplicit": null,
+    "audioClusterId": null
+   },
+   "fullId": "3976079382136818132_1054403238",
+   "videoDownloadUrl": "https://api.fetchlayer.dev/instagram/media?url=https%3A%2F%2Fscontent-…",
+   "thumbnailDownloadUrl": "https://api.fetchlayer.dev/instagram/media?url=https%3A%2F%2Fscontent-…",
+   "brandedContent": {
+    "isPaidPartnership": false,
+    "paidPartnershipStatus": "not-published",
+    "coauthorsStatus": "not-published",
+    "taggedUsersStatus": "found",
+    "captionTagsStatus": "not-published"
+   },
+   "fieldsFrom": "listing_full",
+   "missingFields": []
+  },
+  {
+   "id": "3865294780570337730",
+   "shortcode": "DWkSR-sEQHC",
+   "url": "https://www.instagram.com/reel/DWkSR-sEQHC/",
+   "kind": "video",
+   "productType": "clips",
+   "caption": "Crawling at a whopping 1.0 MPH! \n\nMy favorite facts that I forgot to put in:\n1. This thing is so heavy it crushes the rocks below it. The…",
+   "createdAt": "2026-03-31T23:21:39.000Z",
+   "likeCount": 12899,
+   "commentCount": 73,
+   "instagramCommentCount": null,
+   "facebookCommentCount": null,
+   "commentCountUnavailableReason": null,
+   "playCount": 231208,
+   "videoDuration": 38.638,
+   "shareCount": 1060,
+   "repostCount": 187,
+   "saveCount": null,
+   "countsHidden": false,
+   "width": 1080,
+   "height": 1920,
+   "altText": null,
+   "thumbnailUrl": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/658079319_1856…",
+   "assets": [
+    {
+     "kind": "video",
+     "url": "https://scontent-ord5-2.cdninstagram.com/o1/v/t2/f2/m86/AQMKhGaCI1uNed…",
+     "width": 720,
+     "height": 1280,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=…"
+    },
+    {
+     "kind": "image",
+     "url": "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/658079319_1856…",
+     "width": 360,
+     "height": 640,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=…"
+    }
+   ],
+   "carousel": [],
+   "author": {
+    "id": "292846644",
+    "username": "abbysienak",
+    "fullName": "Abby Siena K",
+    "profilePicUrl": "https://scontent-ord5-1.cdninstagram.com/v/t51.2885-19/301493736_18756…",
+    "verified": false,
+    "privateAccount": false,
+    "profileUrl": "https://www.instagram.com/abbysienak/"
+   },
+   "coauthors": [],
+   "taggedUsers": [
+    {
+     "username": "nasa",
+     "fullName": "NASA",
+     "id": "528817151"
+    }
+   ],
+   "location": null,
+   "hashtags": [
+    "nasa",
+    "nasasocial",
+    "engineeringstudent",
+    "spacenews",
+    "aerospace"
+   ],
+   "mentions": [
+    "nasa"
+   ],
+   "topics": [],
+   "hasAudio": true,
+   "audio": {
+    "type": "licensed_music",
+    "originalSoundTitle": null,
+    "artistUsername": null,
+    "durationMs": null,
+    "audioAssetId": null,
+    "canonicalId": "18344291854100647",
+    "songTitle": "Golden Hour",
+    "songArtist": "ddp, Ruck P",
+    "isExplicit": false,
+    "audioClusterId": "3751023451785647"
+   },
+   "fullId": "3865294780570337730_292846644",
+   "videoDownloadUrl": "https://api.fetchlayer.dev/instagram/media?url=https%3A%2F%2Fscontent-…",
+   "thumbnailDownloadUrl": "https://api.fetchlayer.dev/instagram/media?url=https%3A%2F%2Fscontent-…",
+   "brandedContent": {
+    "isPaidPartnership": false,
+    "paidPartnershipStatus": "not-published",
+    "coauthorsStatus": "not-published",
+    "taggedUsersStatus": "found",
+    "captionTagsStatus": "found"
+   },
+   "fieldsFrom": "listing_full",
+   "missingFields": []
+  }
+ ],
+ "postCount": 2,
+ "hasMore": true,
+ "nextCursor": "t:528817151:386529478057…",
+ "username": "nasa",
+ "userId": "528817151",
+ "taggedCount": 182,
+ "status": "ok",
+ "partialReasons": [],
+ "complete": true,
+ "stopReason": "page_limit"
+}

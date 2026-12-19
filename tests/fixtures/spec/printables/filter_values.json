@@ -1,0 +1,44 @@
+{
+ "resultType": "taxonomy",
+ "notes": [],
+ "categories": [
+  {
+   "id": "1",
+   "name": "Art & design",
+   "nameEn": "Art & design",
+   "level": 0,
+   "children": [
+    {
+     "id": "14",
+     "name": "Sculptures"
+    }
+   ]
+  }
+ ],
+ "licenses": [
+  {
+   "id": "7",
+   "name": "CC BY-NC-SA 4.0"
+  }
+ ],
+ "materials": [
+  {
+   "id": "1",
+   "name": "PLA"
+  }
+ ],
+ "printers": [
+  {
+   "id": "287",
+   "name": "Original Prusa MK4",
+   "family": "Original Prusa",
+   "isPrusa": true
+  }
+ ],
+ "modelingApps": [
+  {
+   "id": "3",
+   "name": "Fusion 360"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "transport": "bluesky",
+ "notes": [],
+ "excludedCount": 0,
+ "query": "news",
+ "userCount": 5,
+ "users": [
+  {
+   "did": "did:plc:example9",
+   "handle": "example9.bsky.social",
+   "displayName": "Example account 9",
+   "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:example/…@jpeg",
+   "url": "https://bsky.app/profile/example9.bsky.social",
+   "isVerified": true,
+   "labels": [],
+   "loggedOutVisibility": "public",
+   "createdAt": "2024-05-01T12:00:00.000Z",
+   "description": "Example bio."
+  }
+ ],
+ "nextCursor": "eyJ2IjoxLCJrIjoic2VhcmNoLXVzZXJzIiwi…",
+ "hasMore": true
+}

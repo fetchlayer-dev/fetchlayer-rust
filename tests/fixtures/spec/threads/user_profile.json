@@ -1,0 +1,26 @@
+{
+ "transport": "threads",
+ "notes": [],
+ "profile": {
+  "id": "63055343223",
+  "username": "zuck",
+  "fullName": "Mark Zuckerberg",
+  "isVerified": true,
+  "isPrivate": false,
+  "profilePicUrl": "https://scontent-lax3-2.cdninstagram.com/v/t51.82787-19/825322135_17989325280103224_1252773933700107…",
+  "url": "https://www.threads.com/@zuck",
+  "biography": "Mostly superintelligence and MMA takes",
+  "bioLinks": [],
+  "followerCount": 5782937,
+  "instagramFollowerCount": 17300148,
+  "instagramFollowingCount": 627,
+  "profilePicUrlHd": "https://scontent-lax3-2.cdninstagram.com/v/t51.82787-19/825322135_17989325280103224_1252773933700107…",
+  "topics": [
+   {
+    "name": "aithreads",
+    "id": "18399895213044171",
+    "url": "https://www.threads.com/search?q=aithreads&serp_type=tags&tag_id=18399895213044171"
+   }
+  ]
+ }
+}

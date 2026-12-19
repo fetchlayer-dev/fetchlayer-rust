@@ -1,0 +1,83 @@
+{
+ "resultType": "listing-details",
+ "requestedUrl": "https://www.ebay.com/itm/334140575100?_ul=US",
+ "transport": "ebay",
+ "notes": [],
+ "listing": {
+  "itemId": "334140575100",
+  "title": "Anker Nano Pro 20W USB C Charger PIQ 3.0 Fast Charging for iPhone 14 13 iPad Pro",
+  "url": "https://www.ebay.com/itm/334140575100",
+  "status": "active",
+  "buyingFormat": "fixed_price",
+  "acceptsOffers": false,
+  "price": {
+   "amount": 11.99,
+   "currency": "USD"
+  },
+  "listingPrice": {
+   "amount": 11.99,
+   "currency": "USD"
+  },
+  "originalPrice": null,
+  "availability": "in_stock",
+  "quantityAvailable": null,
+  "quantityText": "More than 10 available",
+  "soldCount": 1256,
+  "condition": "New",
+  "seller": {
+   "username": "ankerdirect",
+   "feedbackScore": 282091,
+   "positivePercent": 99.8,
+   "storeUrl": "https://www.ebay.com/str/ankerdirect"
+  },
+  "shipping": {
+   "cost": null,
+   "listingCost": null,
+   "free": true,
+   "service": "Standard Shipping",
+   "text": "Free Standard Shipping"
+  },
+  "location": "Ontario, California, United States",
+  "returns": "30 days returns. Buyer pays for return shipping.",
+  "auction": null,
+  "itemSpecifics": [
+   {
+    "name": "Items Included",
+    "value": "Anker Nano Pro Charger"
+   },
+   {
+    "name": "Material",
+    "value": "Plastic"
+   }
+  ],
+  "categories": [
+   {
+    "categoryId": "15032",
+    "name": "Cell Phones & Accessories"
+   },
+   {
+    "categoryId": "9394",
+    "name": "Cell Phone Accessories"
+   },
+   {
+    "categoryId": "123417",
+    "name": "Chargers & Cradles"
+   }
+  ],
+  "imageUrls": [
+   "https://i.ebayimg.com/images/g/n4AAAOSwsOthODVm/s-l1600.jpg"
+  ],
+  "brand": "Anker",
+  "mpn": "AKA2637",
+  "gtin": null,
+  "paymentMethods": [
+   "PayPal",
+   "Venmo",
+   "Google Pay",
+   "Visa",
+   "Master Card",
+   "Discover"
+  ],
+  "listedAt": "2021-09-08T04:09:32Z"
+ }
+}

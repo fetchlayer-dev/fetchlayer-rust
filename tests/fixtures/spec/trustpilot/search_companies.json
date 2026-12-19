@@ -1,0 +1,18 @@
+{
+ "resultType": "company-search",
+ "query": "meal kit delivery",
+ "companyCount": 10,
+ "totalMatchCount": 184,
+ "hasNextPage": true,
+ "notes": [],
+ "companies": [
+  {
+   "domain": "hellofresh.com",
+   "displayName": "HelloFresh",
+   "trustScore": 4.2,
+   "stars": 4,
+   "reviewCount": 97539,
+   "profileUrl": "https://www.trustpilot.com/review/hellofresh.com"
+  }
+ ]
+}

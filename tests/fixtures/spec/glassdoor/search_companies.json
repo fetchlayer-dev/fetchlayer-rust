@@ -1,0 +1,18 @@
+{
+ "query": "Stripe",
+ "companyCount": 2,
+ "companies": [
+  {
+   "employerId": "671932",
+   "name": "Stripe",
+   "glassdoorUrl": "https://www.glassdoor.com/Overview/Working-at-Stripe-EI_IE671932.11,17.htm",
+   "industry": "Financial Transaction Processing",
+   "headquarters": "South San Francisco, CA",
+   "companySize": "1001 to 5000 Employees",
+   "overallRating": 4.1,
+   "reviewCount": 1284,
+   "salaryCount": 3907
+  }
+ ],
+ "notes": []
+}

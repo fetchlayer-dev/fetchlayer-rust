@@ -1,0 +1,41 @@
+{
+ "resultType": "images",
+ "requestedUrl": "https://duckduckgo.com/?q=eiffel+tower&kl=us-en&kp=-1&ia=images&iax=images",
+ "scrapedAt": "2026-09-15T21:04:30.840Z",
+ "transport": "duckduckgo",
+ "notes": [],
+ "query": "eiffel tower",
+ "region": "us-en",
+ "safeSearch": "moderate",
+ "timeRange": "any",
+ "size": null,
+ "color": null,
+ "type": null,
+ "layout": null,
+ "license": null,
+ "images": [
+  {
+   "position": 1,
+   "title": "Eiffel Tower | History, Height, & Facts | Britannica",
+   "imageUrl": "https://cdn.britannica.com/54/75854-050-E27E66C0/Eiffel-Tower-Paris.jpg",
+   "thumbnailUrl": "https://tse3.mm.bing.net/th/id/OIP.Z97bkX40h0DN2g8WwHpqJwHaLO?r=0&pid=Api",
+   "width": 1056,
+   "height": 1600,
+   "sourcePageUrl": "https://www.britannica.com/topic/Eiffel-Tower-Paris-France",
+   "domain": "www.britannica.com"
+  },
+  {
+   "position": 2,
+   "title": "Eiffel Tower: Where is it Located",
+   "imageUrl": "https://cdn.britannica.com/52/245552-050-3D7334F9/Eiffel-Tower-Paris.jpg",
+   "thumbnailUrl": "https://tse4.mm.bing.net/th/id/OIP.54RmpGCUWV9JgeBRQFxVjAHaHo?r=0&pid=Api",
+   "width": 1551,
+   "height": 1600,
+   "sourcePageUrl": "https://letstalksport.co.uk/news/2025/11/28/eiffel-tower-where-is-it-located.html",
+   "domain": "letstalksport.co.uk"
+  }
+ ],
+ "imageCount": 50,
+ "pagesScraped": 1,
+ "hasMore": true
+}

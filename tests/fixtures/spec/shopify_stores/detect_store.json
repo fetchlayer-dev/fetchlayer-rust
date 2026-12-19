@@ -1,0 +1,25 @@
+{
+ "resultType": "store-detection",
+ "domain": "allbirds.com",
+ "storeUrl": "https://allbirds.com",
+ "isShopify": true,
+ "confidence": "confirmed",
+ "storeName": "Allbirds",
+ "currency": "USD",
+ "permanentDomain": "allbirds.myshopify.com",
+ "signals": [
+  {
+   "name": "platform-header",
+   "detected": true,
+   "detail": "Storefront served the Shopify platform header."
+  }
+ ],
+ "endpoints": [
+  {
+   "endpoint": "products",
+   "available": true,
+   "status": 200
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,96 @@
+{
+ "transport": "bluesky",
+ "notes": [],
+ "excludedCount": 0,
+ "feed": {
+  "uri": "at://did:plc:qrz3lhbyuxbeilrc6nekdqme/app.bsky.feed.generator/89f3020c5157",
+  "url": "https://bsky.app/profile/trending.bsky.app/feed/89f3020c5157"
+ },
+ "entryCount": 3,
+ "entries": [
+  {
+   "post": {
+    "uri": "at://did:plc:example10/app.bsky.feed.post/3lexample10",
+    "cid": "bafyreiexample",
+    "url": "https://bsky.app/profile/example10.bsky.social/post/3lexample10",
+    "author": {
+     "did": "did:plc:example10",
+     "handle": "example10.bsky.social",
+     "displayName": "Example account 10",
+     "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:example/…@jpeg",
+     "url": "https://bsky.app/profile/example10.bsky.social",
+     "isVerified": true,
+     "labels": [],
+     "loggedOutVisibility": "public",
+     "createdAt": "2024-05-01T12:00:00.000Z"
+    },
+    "text": "Example post text.",
+    "entities": [],
+    "tags": [],
+    "langs": [
+     "en"
+    ],
+    "createdAt": "2026-11-25T13:11:39.605Z",
+    "indexedAt": "2026-11-25T13:11:39.851Z",
+    "likeCount": 158,
+    "replyCount": 21,
+    "repostCount": 34,
+    "quoteCount": 5,
+    "bookmarkCount": 4,
+    "media": [],
+    "linkCard": null,
+    "quotedPost": {
+     "uri": "at://did:plc:example11/app.bsky.feed.post/3lexample11",
+     "cid": "bafyreiexample",
+     "url": "https://bsky.app/profile/example11.bsky.social/post/3lexample11",
+     "author": {
+      "did": "did:plc:example11",
+      "handle": "example11.bsky.social",
+      "displayName": "Example account 11",
+      "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:example/…@jpeg",
+      "url": "https://bsky.app/profile/example11.bsky.social",
+      "isVerified": true,
+      "labels": [],
+      "loggedOutVisibility": "public",
+      "createdAt": "2024-05-01T12:00:00.000Z"
+     },
+     "text": "Example post text.",
+     "entities": [],
+     "tags": [],
+     "langs": [
+      "en"
+     ],
+     "createdAt": "2026-11-25T02:35:01.863Z",
+     "indexedAt": "2026-11-25T02:35:02.947Z",
+     "likeCount": 1403,
+     "replyCount": 0,
+     "repostCount": 628,
+     "quoteCount": 330,
+     "bookmarkCount": null,
+     "media": [],
+     "linkCard": {
+      "url": "https://example.com/",
+      "title": "Example link",
+      "description": "Example description.",
+      "imageUrl": null
+     },
+     "quotedPost": null,
+     "quotedUnavailable": null,
+     "replyTo": null,
+     "labels": [],
+     "loggedOutVisibility": "public"
+    },
+    "quotedUnavailable": null,
+    "replyTo": null,
+    "labels": [],
+    "loggedOutVisibility": "public"
+   },
+   "repostedBy": null,
+   "repostedAt": null,
+   "parent": null,
+   "isPinned": false
+  }
+ ],
+ "nextCursor": "eyJ2IjoxLCJrIjoidG9waWMtcG9zdHMiLCJz…",
+ "hasMore": true
+}

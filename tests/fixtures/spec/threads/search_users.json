@@ -1,0 +1,20 @@
+{
+ "transport": "threads",
+ "notes": [
+  "Account search returns one page of the closest matches (about 10)."
+ ],
+ "query": "nasa",
+ "userCount": 3,
+ "users": [
+  {
+   "id": "28829152388",
+   "username": "nasa",
+   "fullName": "NASA",
+   "isVerified": true,
+   "isPrivate": null,
+   "profilePicUrl": "https://scontent-lax3-2.cdninstagram.com/v/t51.82787-19/669747085_18089786557960389_9220726220693516…",
+   "url": "https://www.threads.com/@nasa",
+   "isActiveOnThreads": true
+  }
+ ]
+}

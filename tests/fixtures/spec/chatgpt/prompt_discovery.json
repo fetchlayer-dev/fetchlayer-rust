@@ -1,0 +1,31 @@
+{
+ "resultType": "prompt-discovery",
+ "provider": "chatgpt",
+ "notes": [],
+ "answersGenerated": 3,
+ "pagesScraped": 3,
+ "scrapedAt": "2026-09-16T01:46:11.000Z",
+ "seed": "reddit api alternatives",
+ "promptsAsked": [
+  "reddit api alternatives",
+  "what are the best reddit api alternatives"
+ ],
+ "observedSearchQueries": [
+  {
+   "text": "Reddit API alternatives 2026 Reddit JSON API alternatives Arctic Shift PullPush Teddit Libreddit",
+   "source": "observed_search_query",
+   "fromPrompts": [
+    "reddit api alternatives"
+   ],
+   "occurrences": 1
+  }
+ ],
+ "suggestedPrompts": [
+  {
+   "text": "What are the best alternatives to the Reddit API?",
+   "source": "generated_prompt",
+   "fromPrompts": [],
+   "occurrences": 0
+  }
+ ]
+}

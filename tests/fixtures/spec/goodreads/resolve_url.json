@@ -1,0 +1,13 @@
+{
+ "transport": "goodreads",
+ "notes": [],
+ "input": "https://www.goodreads.com/book/show/5907.The_Hobbit",
+ "kind": "book",
+ "id": 5907,
+ "value": null,
+ "canonicalUrl": "https://www.goodreads.com/book/show/5907",
+ "tool": "goodreads_book_detail",
+ "arguments": {
+  "book": 5907
+ }
+}

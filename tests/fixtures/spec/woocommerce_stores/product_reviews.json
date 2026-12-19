@@ -1,0 +1,53 @@
+{
+ "requestedUrl": "https://theveritasfarms.com",
+ "resultType": "product-reviews",
+ "store": "theveritasfarms.com",
+ "product": {
+  "id": "2216",
+  "handle": "cbd-drops",
+  "title": "Full Spectrum CBD Oil for Calm",
+  "url": "https://theveritasfarms.com/product/cbd-drops"
+ },
+ "provider": "yotpo",
+ "summary": {
+  "averageRating": 4.62,
+  "reviewCount": 218,
+  "ratingDistribution": {
+   "1": 9,
+   "2": 5,
+   "3": 6,
+   "4": 19,
+   "5": 179
+  }
+ },
+ "reviews": [
+  {
+   "id": "873951175",
+   "provider": "yotpo",
+   "rating": 5,
+   "title": "Cbd tincture",
+   "body": "Great stuff! I can get out of bed in the morning and not have pains.",
+   "author": {
+    "name": "Trudy G.",
+    "verified": true,
+    "country": "US"
+   },
+   "createdAt": "2026-07-25T22:56:44.000Z",
+   "product": {
+    "id": "2216",
+    "handle": "cbd-drops",
+    "title": "Full Spectrum CBD Oil for Calm"
+   },
+   "media": [],
+   "reply": null,
+   "helpful": {
+    "up": 0,
+    "down": 0
+   },
+   "sourceUrl": "https://theveritasfarms.com/product/cbd-drops"
+  }
+ ],
+ "nextCursor": "eyJ2IjoxLCJwIjoieW90cG8i",
+ "pagesScraped": 1,
+ "notes": []
+}

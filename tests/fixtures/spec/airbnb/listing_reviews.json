@@ -1,0 +1,48 @@
+{
+ "transport": "airbnb",
+ "notes": [
+  "These are 10 of the 52 reviews the source reports for this listing.",
+  "More reviews are available. Continue with nextCursor."
+ ],
+ "pagesFetched": 1,
+ "listingId": "1695539435866678513",
+ "totalReviewCount": 52,
+ "reviewCount": 10,
+ "hasMore": true,
+ "nextCursor": "10",
+ "topics": [
+  {
+   "topic": "Cleanliness",
+   "count": 14
+  },
+  {
+   "topic": "Hospitality",
+   "count": 14
+  },
+  {
+   "topic": "Pool",
+   "count": 13
+  },
+  {
+   "topic": "Location",
+   "count": 12
+  }
+ ],
+ "reviews": [
+  {
+   "id": "1766530781113184592",
+   "rating": 4,
+   "text": "The hotel room was lovely and spotless and had a coffee machine and sink in the room which was great. The staff were really friendly and helpful. The only down side was the swimming pool was tiny, not as it looked in the photo. …",
+   "language": "en",
+   "translatedText": null,
+   "createdAt": "2026-09-03T08:21:19Z",
+   "reviewer": {
+    "id": "584964753",
+    "firstName": "Estelle",
+    "profilePictureUrl": "https://a0.muscache.com/im/pictures/user/User/original/0db2697f-2644-41b4-aa04-ac2edce9d6ae.jpeg",
+    "location": null
+   },
+   "hostResponse": null
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "advertiserCount": 2,
+ "advertisers": [
+  {
+   "advertiserId": "AR16735076323512287233",
+   "advertiserName": "Nike, Inc.",
+   "countryCode": "US",
+   "approximateAdCount": {
+    "min": 8000,
+    "max": 9000
+   }
+  },
+  {
+   "advertiserId": "AR17567291692413878273",
+   "advertiserName": "Nike Klara",
+   "countryCode": "US",
+   "approximateAdCount": {
+    "min": 11,
+    "max": 11
+   }
+  }
+ ],
+ "domains": [
+  "nike.com"
+ ],
+ "notes": []
+}

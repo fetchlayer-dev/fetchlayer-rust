@@ -1,0 +1,12 @@
+{
+ "store": "www.beardbrand.com",
+ "providers": [
+  {
+   "provider": "judgeme",
+   "detectedFrom": "product page",
+   "storeLevel": true,
+   "productLevel": true
+  }
+ ],
+ "notes": []
+}

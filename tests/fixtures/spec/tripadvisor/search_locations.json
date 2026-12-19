@@ -1,0 +1,16 @@
+{
+ "locationCount": 5,
+ "locations": [
+  {
+   "locationId": "307368",
+   "name": "Park Hyatt Tokyo",
+   "locationType": "hotel",
+   "parentHierarchy": "Shinjuku, Tokyo, Japan",
+   "city": "Tokyo",
+   "country": "Japan",
+   "rating": 4.5,
+   "reviewCount": 2184
+  }
+ ],
+ "notes": []
+}

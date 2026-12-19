@@ -1,0 +1,21 @@
+{
+ "topic": {
+  "slug": "developer-tools",
+  "name": "Developer Tools"
+ },
+ "productCount": 50,
+ "totalCount": 8421,
+ "hasNextPage": true,
+ "notes": [],
+ "products": [
+  {
+   "slug": "warp",
+   "name": "Warp",
+   "tagline": "The terminal reimagined",
+   "latestLaunch": {
+    "slug": "warp-3",
+    "launchedAt": "2026-09-08"
+   }
+  }
+ ]
+}

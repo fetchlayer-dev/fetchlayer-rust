@@ -1,0 +1,35 @@
+{
+ "adCount": 30,
+ "totalMatchCount": 412,
+ "pagesScraped": 1,
+ "hasNextPage": true,
+ "notes": [],
+ "ads": [
+  {
+   "adId": "1624146516",
+   "adLibraryUrl": "https://www.linkedin.com/ad-library/detail/1624146516",
+   "format": "SPONSORED_STATUS_UPDATE",
+   "formatLabel": "Single Image Ad",
+   "advertiser": {
+    "name": "Adobe for Business",
+    "profileUrl": "https://www.linkedin.com/company/3509272",
+    "profileType": "company"
+   },
+   "payer": "Adobe Inc.",
+   "creative": {
+    "headline": null,
+    "body": "200+ sessions, AI skills, certifications, and industry connections. Download the letter to make your case for MAX…",
+    "bodyTruncated": true,
+    "ctaTexts": [
+     "Learn more"
+    ]
+   },
+   "startDate": "2026-07-14",
+   "impressions": {
+    "totalLabel": "10k-50k",
+    "totalMin": 10000,
+    "totalMax": 50000
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "transport": "goodreads",
+ "notes": [],
+ "author": {
+  "id": 656983,
+  "name": "J.R.R. Tolkien",
+  "url": "https://www.goodreads.com/author/show/656983"
+ },
+ "sort": "popular",
+ "totalCount": null,
+ "bookCount": 30,
+ "books": [
+  {
+   "id": 5907,
+   "workId": 1540236,
+   "title": "The Hobbit, or There and Back Again",
+   "url": "https://www.goodreads.com/book/show/5907.The_Hobbit_or_There_and_Back_Again",
+   "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1546071216i/5907._SY75_.jpg",
+   "authors": [
+    {
+     "id": 656983,
+     "name": "J.R.R. Tolkien",
+     "url": "https://www.goodreads.com/author/show/656983.J_R_R_Tolkien"
+    }
+   ],
+   "rating": {
+    "average": 4.3,
+    "count": 4663452,
+    "reviewCount": null
+   },
+   "firstPublishedYear": 1937,
+   "editionsCount": 5
+  }
+ ],
+ "nextCursor": "2",
+ "hasNextPage": true,
+ "pagesScraped": 1
+}

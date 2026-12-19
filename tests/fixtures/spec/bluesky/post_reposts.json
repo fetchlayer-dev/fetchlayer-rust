@@ -1,0 +1,27 @@
+{
+ "transport": "bluesky",
+ "notes": [],
+ "excludedCount": 0,
+ "post": {
+  "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l",
+  "url": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+  "count": 9585
+ },
+ "userCount": 5,
+ "users": [
+  {
+   "did": "did:plc:example5",
+   "handle": "example5.bsky.social",
+   "displayName": "Example account 5",
+   "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:example/…@jpeg",
+   "url": "https://bsky.app/profile/example5.bsky.social",
+   "isVerified": false,
+   "labels": [],
+   "loggedOutVisibility": "public",
+   "createdAt": "2024-05-01T12:00:00.000Z",
+   "at": null
+  }
+ ],
+ "nextCursor": "eyJ2IjoxLCJrIjoicG9zdC1yZXBvc3RzIiwi…",
+ "hasMore": true
+}

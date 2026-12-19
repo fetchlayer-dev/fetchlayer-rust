@@ -1,0 +1,34 @@
+{
+ "id": "173viwj",
+ "title": "Example post",
+ "author": "reddituser",
+ "score": 1500,
+ "commentCount": 87,
+ "bodyText": "This is the post body...",
+ "permalink": "https://www.reddit.com/r/programming/comments/173viwj/example_post/",
+ "createdAt": "2026-08-13T03:00:00.000Z",
+ "comments": [
+  {
+   "id": "c1",
+   "author": "user1",
+   "bodyText": "Great post!",
+   "score": 42,
+   "depth": 0,
+   "parentId": "t3_173viwj",
+   "isSubmitter": false,
+   "children": []
+  }
+ ],
+ "moreComments": [
+  {
+   "parentId": "t1_c1",
+   "depth": 1,
+   "count": 12,
+   "expandToken": "m2.…"
+  }
+ ],
+ "commentCountFromTree": 1,
+ "commentPagesRequested": 1,
+ "commentPagesScraped": 1,
+ "transport": "reddit"
+}

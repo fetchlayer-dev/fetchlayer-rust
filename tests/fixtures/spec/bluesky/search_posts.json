@@ -1,0 +1,51 @@
+{
+ "transport": "bluesky",
+ "notes": [],
+ "excludedCount": 0,
+ "query": "bluesky",
+ "sort": "latest",
+ "postCount": 5,
+ "posts": [
+  {
+   "uri": "at://did:plc:example7/app.bsky.feed.post/3lexample7",
+   "cid": "bafyreiexample",
+   "url": "https://bsky.app/profile/example7.bsky.social/post/3lexample7",
+   "author": {
+    "did": "did:plc:example7",
+    "handle": "example7.bsky.social",
+    "displayName": "Example account 7",
+    "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:example/…@jpeg",
+    "url": "https://bsky.app/profile/example7.bsky.social",
+    "isVerified": false,
+    "labels": [],
+    "loggedOutVisibility": "public",
+    "createdAt": "2024-05-01T12:00:00.000Z"
+   },
+   "text": "Example post text.",
+   "entities": [],
+   "tags": [],
+   "langs": [],
+   "createdAt": "2026-11-25T15:57:29Z",
+   "indexedAt": "2026-11-25T15:57:30.043Z",
+   "likeCount": 0,
+   "replyCount": 0,
+   "repostCount": 0,
+   "quoteCount": 0,
+   "bookmarkCount": 0,
+   "media": [],
+   "linkCard": {
+    "url": "https://example.com/",
+    "title": "Example link",
+    "description": "Example description.",
+    "imageUrl": null
+   },
+   "quotedPost": null,
+   "quotedUnavailable": null,
+   "replyTo": null,
+   "labels": [],
+   "loggedOutVisibility": "public"
+  }
+ ],
+ "nextCursor": "eyJ2IjoxLCJrIjoic2VhcmNoLXBvc3RzIiwi…",
+ "hasMore": true
+}

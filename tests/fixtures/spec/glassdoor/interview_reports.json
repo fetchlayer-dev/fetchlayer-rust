@@ -1,0 +1,29 @@
+{
+ "employerId": "671932",
+ "companyName": "Stripe",
+ "interviewCount": 20,
+ "pagesScraped": 2,
+ "pagesRequested": 2,
+ "hasNextPage": true,
+ "nextCursor": "eyJwYWdlIjozfQ==",
+ "interviews": [
+  {
+   "interviewId": "5512094",
+   "jobTitle": "Backend Engineer",
+   "location": "Remote",
+   "difficulty": "DIFFICULT",
+   "experience": "POSITIVE",
+   "outcome": "ACCEPT_OFFER",
+   "source": "APPLIED_ONLINE",
+   "durationDays": 28,
+   "interviewedAt": "2026-06-11",
+   "questions": [
+    {
+     "question": "Design a rate limiter for an idempotent payments API.",
+     "answerCount": 4
+    }
+   ]
+  }
+ ],
+ "notes": []
+}

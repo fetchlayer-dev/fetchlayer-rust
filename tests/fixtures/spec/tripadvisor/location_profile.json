@@ -1,0 +1,33 @@
+{
+ "locationId": "307368",
+ "profile": {
+  "locationId": "307368",
+  "name": "Park Hyatt Tokyo",
+  "locationType": "hotel",
+  "rating": 4.5,
+  "reviewCount": 2184,
+  "ratingDistribution": {
+   "one": 22,
+   "two": 41,
+   "three": 158,
+   "four": 583,
+   "five": 1380
+  },
+  "ranking": {
+   "rank": 12,
+   "total": 1489,
+   "label": "#12 of 1,489 hotels in Tokyo"
+  },
+  "reviewCountsByLanguage": [
+   {
+    "language": "en",
+    "count": 1204
+   },
+   {
+    "language": "ja",
+    "count": 486
+   }
+  ]
+ },
+ "notes": []
+}

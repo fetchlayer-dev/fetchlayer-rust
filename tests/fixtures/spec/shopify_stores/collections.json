@@ -1,0 +1,15 @@
+{
+ "resultType": "collection-list",
+ "domain": "allbirds.com",
+ "collections": [],
+ "collectionCount": 0,
+ "collection": {
+  "handle": "mens",
+  "title": "Men's Shoes",
+  "productCount": 94
+ },
+ "productCount": 94,
+ "hasNextPage": false,
+ "nextCursor": null,
+ "notes": []
+}

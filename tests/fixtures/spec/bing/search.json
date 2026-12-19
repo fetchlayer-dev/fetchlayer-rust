@@ -1,0 +1,101 @@
+{
+ "resultType": "search",
+ "requestedUrl": "https://www.bing.com/search?q=open+source+crm&setlang=en&cc=US&mkt=en-US&adlt=moderate",
+ "scrapedAt": "2026-09-15T21:19:34.543Z",
+ "transport": "bing",
+ "notes": [],
+ "query": "open source crm",
+ "market": "en-US",
+ "country": "US",
+ "language": "en",
+ "safeSearch": "moderate",
+ "timeRange": "any",
+ "device": "desktop",
+ "results": [
+  {
+   "position": 1,
+   "page": 1,
+   "title": "Best Open Source CRM Software for 2026: Top 8 Picks Reviewed",
+   "url": "https://crm.org/crmland/open-source-crm",
+   "displayedUrl": "https://crm.org › crmland › open-source-crm",
+   "domain": "crm.org",
+   "siteName": "CRM.org",
+   "snippet": "An open source app means its source code is publicly available. This is the code that makes the program run. This source code may be modified and shared by users according to their needs. The idea is that, if any and all developers can tweak the pro…",
+   "date": null,
+   "deepLinks": []
+  },
+  {
+   "position": 2,
+   "page": 1,
+   "title": "9 Best Open Source CRMs Of 2026 – Forbes Advisor",
+   "url": "https://www.forbes.com/advisor/business/software/best-open-source-crm/",
+   "displayedUrl": "https://www.forbes.com › advisor › business › software › best-open-source-crm",
+   "domain": "www.forbes.com",
+   "siteName": "Forbes",
+   "snippet": "In this roundup, you’ll learn about the best open source CRM software options. We’ll discuss features, costs and what …",
+   "date": "Feb 9, 2026",
+   "deepLinks": []
+  },
+  {
+   "position": 3,
+   "page": 1,
+   "title": "Best Open Source CRM Software 2026 - SourceForge",
+   "url": "https://sourceforge.net/directory/crm/",
+   "displayedUrl": "https://sourceforge.net › directory › crm",
+   "domain": "sourceforge.net",
+   "siteName": "SourceForge",
+   "snippet": null,
+   "date": null,
+   "deepLinks": []
+  }
+ ],
+ "resultCount": 10,
+ "ads": [],
+ "answerBox": {
+  "type": "ai_overview",
+  "title": null,
+  "answer": "Open-source CRM software provides businesses with flexible, customizable, and cost-effective tools to manage customer relationships while retaining full control over data and workflows. …",
+  "sources": [
+   {
+    "url": "https://crm.org/crmland/open-source-crm",
+    "title": "Best Open Source CRM Software for 2026: Top 8 Picks Reviewed"
+   },
+   {
+    "url": "https://twenty.com/",
+    "title": "Twenty | #1 Open Source CRM"
+   }
+  ]
+ },
+ "knowledgePanel": null,
+ "relatedQuestions": [],
+ "relatedSearches": [
+  {
+   "query": "open source crm GitHub",
+   "url": "https://www.bing.com/search?q=open+source+crm+GitHub"
+  },
+  {
+   "query": "open source free crm",
+   "url": "https://www.bing.com/search?q=open+source+free+crm"
+  }
+ ],
+ "topStories": [],
+ "videos": [
+  {
+   "title": "5 Best Open Source CRM For Small Businesses and Startups in 2026",
+   "url": "https://www.youtube.com/watch?v=fi4w2W7i6Fo",
+   "publisher": "YouTube",
+   "channel": "CRM Central",
+   "duration": "6:33",
+   "age": "5 months ago",
+   "views": "10K views",
+   "thumbnailUrl": "https://th.bing.com/th/id/OM.qu1BtrIwAQOZuw_1782759008?pid=1.7"
+  }
+ ],
+ "totalResults": null,
+ "correctedQuery": null,
+ "endOfResults": false,
+ "pagesScraped": 1,
+ "pagesRequested": 2,
+ "nextCursor": "flc1.q3Vb8kXo2nR0tYpLzW4mHc7sJd…",
+ "hasNextPage": true
+}

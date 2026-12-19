@@ -1,0 +1,17 @@
+{
+ "requestedUrl": "https://bento.me/someone",
+ "scrapedAt": "2026-09-16T20:42:31.010Z",
+ "transport": "link-in-bio",
+ "notes": [
+  "Bento has closed and its addresses now redirect to Linktree; use the creator's Linktree page instead"
+ ],
+ "resultType": "detect-provider",
+ "pagesFetched": 0,
+ "input": "https://bento.me/someone",
+ "detection": {
+  "provider": "bento",
+  "providerName": "Bento",
+  "supported": false,
+  "handle": "someone"
+ }
+}

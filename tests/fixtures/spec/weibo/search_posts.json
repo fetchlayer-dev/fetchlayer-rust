@@ -1,0 +1,63 @@
+{
+ "transport": "weibo",
+ "skippedRecords": [],
+ "scrapedAt": "2026-10-15T15:24:51.572Z",
+ "notes": [
+  "Long posts are shortened in search results (textTruncated); post-detail returns the full text."
+ ],
+ "pagesFetched": 1,
+ "query": "华为",
+ "tab": "latest",
+ "since": "2026-10-01",
+ "until": null,
+ "newestFirst": true,
+ "posts": [
+  {
+   "id": "5354374692867529",
+   "shortId": "RmOx7c1Yt",
+   "url": "https://weibo.com/6420207784/RmOx7c1Yt",
+   "text": "深圳11月1日起，每天0时至24时，全市禁止机动车鸣喇叭，有效期5年 … #深圳11月1日起全域全天禁鸣喇叭#",
+   "textTruncated": false,
+   "createdAt": "2026-10-15T12:04:29.000Z",
+   "postedFrom": "广东",
+   "source": "搞笑幽默视频博主",
+   "author": {
+    "id": "6420207784",
+    "screenName": "1024专员",
+    "url": "https://weibo.com/u/6420207784",
+    "verified": true,
+    "verifiedReason": "搞笑幽默视频博主",
+    "followersCount": null,
+    "followersCountText": "172.8万"
+   },
+   "stats": {
+    "reposts": 33,
+    "comments": 234,
+    "likes": 400,
+    "reads": null
+   },
+   "roundedStats": [],
+   "topics": [
+    "深圳11月1日起全域全天禁鸣喇叭"
+   ],
+   "media": [
+    {
+     "kind": "image",
+     "url": "https://wx1.sinaimg.cn/mw2000/0070uxksgy1ii3aj0oaluj30wr1ii104.jpg",
+     "downloadUrl": "https://api.fetchlayer.dev/weibo/media?url=https%3A%2F%2Fwx1.sinaimg.cn%2Fmw2000%2F0070uxksgy1ii3aj0oaluj30wr1ii104.jpg",
+     "width": 1179,
+     "height": 1962,
+     "durationSeconds": null,
+     "coverUrl": null
+    }
+   ],
+   "editCount": null,
+   "isPinned": false,
+   "mediaTruncated": false,
+   "repostOf": null
+  }
+ ],
+ "postCount": 50,
+ "hasMore": true,
+ "nextCursor": "eyJ2IjoxLCJyIjoic2VhcmNoLXBvc3RzIiwi…"
+}

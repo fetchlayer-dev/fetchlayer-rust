@@ -1,0 +1,56 @@
+{
+ "marketplace": "com",
+ "mode": "fast",
+ "deliveryLocation": {
+  "postalCode": "10001",
+  "label": "New York 10001"
+ },
+ "requested": 3,
+ "succeeded": 3,
+ "items": [
+  {
+   "asin": "B09B8V1LZ3",
+   "url": "https://www.amazon.com/dp/B09B8V1LZ3",
+   "status": "ok",
+   "price": {
+    "amount": 79.99,
+    "currency": "USD",
+    "display": "$79.99"
+   },
+   "availability": null,
+   "seller": null,
+   "hasFeaturedOffer": true
+  },
+  {
+   "asin": "B00FLYWNYQ",
+   "url": "https://www.amazon.com/dp/B00FLYWNYQ",
+   "status": "ok",
+   "price": {
+    "amount": 109.99,
+    "currency": "USD",
+    "display": "$109.99"
+   },
+   "availability": null,
+   "seller": null,
+   "hasFeaturedOffer": true
+  },
+  {
+   "asin": "B07S98411N",
+   "url": "https://www.amazon.com/dp/B07S98411N",
+   "status": "ok",
+   "price": {
+    "amount": 89.99,
+    "currency": "USD",
+    "display": "$89.99"
+   },
+   "availability": null,
+   "seller": null,
+   "hasFeaturedOffer": true
+  }
+ ],
+ "notes": [
+  "Seller and stock status are not included for every product in fast mode; use mode \"full\" for them"
+ ],
+ "transport": "amazon",
+ "scrapedAt": "2026-09-12T22:08:04.231Z"
+}

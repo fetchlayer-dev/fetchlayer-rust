@@ -1,0 +1,11 @@
+{
+ "resultType": "resolve-url",
+ "url": "https://duckduckgo.com/?q=reddit+api&kl=uk-en&ia=web",
+ "kind": "search",
+ "query": "reddit api",
+ "region": "uk-en",
+ "safeSearch": null,
+ "timeRange": null,
+ "targetUrl": null,
+ "adDomain": null
+}

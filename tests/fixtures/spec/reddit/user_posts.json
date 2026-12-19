@@ -1,0 +1,24 @@
+{
+ "listingType": "user-posts",
+ "username": "spez",
+ "items": [
+  {
+   "id": "abc",
+   "title": "Announcing new features",
+   "subreddit": "reddit",
+   "score": 5000,
+   "commentCount": 800,
+   "permalink": "https://www.reddit.com/r/reddit/comments/abc/",
+   "createdAt": "2026-08-13T03:00:00.000Z",
+   "nsfw": false,
+   "spoiler": false,
+   "locked": false,
+   "stickied": false
+  }
+ ],
+ "itemCount": 1,
+ "nextPageUrl": "https://api.fetchlayer.dev/reddit/user-posts?after=t3_abc",
+ "pagesRequested": 1,
+ "pagesScraped": 1,
+ "transport": "reddit"
+}

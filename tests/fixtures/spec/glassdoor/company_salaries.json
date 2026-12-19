@@ -1,0 +1,30 @@
+{
+ "employerId": "671932",
+ "companyName": "Stripe",
+ "roleCount": 25,
+ "roles": [
+  {
+   "jobTitle": "Software Engineer",
+   "salaryCount": 412,
+   "currency": "USD",
+   "basePay": {
+    "p10": 148000,
+    "p25": 168000,
+    "p50": 192000,
+    "p75": 221000,
+    "p90": 254000
+   },
+   "totalPay": {
+    "p10": 182000,
+    "p25": 214000,
+    "p50": 253000,
+    "p75": 301000,
+    "p90": 358000
+   },
+   "mostRecentAt": "2026-08-28"
+  }
+ ],
+ "notes": [
+  "Salaries are read from the first page of the listing only; roles beyond it are not reachable."
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "entityType": "twitter-about-profile",
+ "profile": {
+  "id": "11348282",
+  "name": "NASA",
+  "handle": "NASA",
+  "followersCount": 92312272,
+  "verified": true
+ },
+ "aboutProfile": {
+  "accountBasedIn": null,
+  "locationAccurate": true,
+  "createdCountryAccurate": null,
+  "source": null,
+  "affiliateUsername": null,
+  "usernameChanges": {
+   "count": 0,
+   "lastChangedAtMsec": null
+  },
+  "learnMoreUrl": "https://help.x.com/managing-your-account/about-twitter-verified-accounts"
+ },
+ "scrapedAt": "2026-10-25T19:15:00.000Z",
+ "transport": "twitter"
+}

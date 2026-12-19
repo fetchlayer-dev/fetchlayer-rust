@@ -1,0 +1,32 @@
+{
+ "transport": "bluesky",
+ "notes": [],
+ "excludedCount": 0,
+ "user": {
+  "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+  "handle": "bsky.app",
+  "displayName": "Bluesky",
+  "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+  "url": "https://bsky.app/profile/bsky.app",
+  "isVerified": false,
+  "labels": [],
+  "loggedOutVisibility": "public",
+  "createdAt": "2023-04-12T04:53:57.057Z"
+ },
+ "userCount": 5,
+ "users": [
+  {
+   "did": "did:plc:example3",
+   "handle": "example3.bsky.social",
+   "displayName": "Example account 3",
+   "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:example/…@jpeg",
+   "url": "https://bsky.app/profile/example3.bsky.social",
+   "isVerified": true,
+   "labels": [],
+   "loggedOutVisibility": "public",
+   "createdAt": "2024-05-01T12:00:00.000Z"
+  }
+ ],
+ "nextCursor": "eyJ2IjoxLCJrIjoidXNlci1mb2xsb3dpbmci…",
+ "hasMore": true
+}

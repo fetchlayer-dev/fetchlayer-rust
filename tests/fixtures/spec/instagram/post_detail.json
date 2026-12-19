@@ -1,0 +1,90 @@
+{
+ "transport": "instagram",
+ "notes": [
+  "Instagram does not publish view counts for photos and carousels publicly, so playCount is empty.",
+  "Instagram does not show share or save counts for photos and carousels, so shareCount and saveCount are empty.",
+  "This response includes the first 12 comments, without reply counts; use post-comments to read them all with their reply counts."
+ ],
+ "pagesFetched": 1,
+ "post": {
+  "id": "3967213292204992434",
+  "shortcode": "DcOX3hWFiey",
+  "url": "https://www.instagram.com/p/DcOX3hWFiey/",
+  "kind": "image",
+  "productType": "feed",
+  "caption": "With your powers combined…\n\nThis colorful picture of the cosmos is the product of teamwork between our @NASAHubble, @NASAWebb, and @NASAChandraXray telescopes. …",
+  "createdAt": "2026-08-19T14:11:47.000Z",
+  "likeCount": 573281,
+  "commentCount": 4349,
+  "playCount": null,
+  "videoDuration": null,
+  "shareCount": null,
+  "repostCount": 14650,
+  "saveCount": null,
+  "countsHidden": false,
+  "width": 1280,
+  "height": 1129,
+  "altText": "Photo by NASA on August 19, 2026. May be an image of text.",
+  "thumbnailUrl": "https://scontent-dus1-1.cdninstagram.com/v/t51.82787-15/...",
+  "assets": [
+   {
+    "kind": "image",
+    "url": "https://scontent-dus1-1.cdninstagram.com/v/t51.82787-15/...",
+    "width": 1280,
+    "height": 1129,
+    "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=..."
+   }
+  ],
+  "carousel": [],
+  "author": {
+   "id": "528817151",
+   "username": "nasa",
+   "fullName": "NASA",
+   "profilePicUrl": "https://scontent-dus1-1.cdninstagram.com/v/t51.2885-19/...",
+   "verified": true,
+   "privateAccount": false,
+   "profileUrl": "https://www.instagram.com/nasa/"
+  },
+  "coauthors": [],
+  "taggedUsers": [],
+  "location": null,
+  "hashtags": [
+   "nasa",
+   "universe",
+   "nebula"
+  ],
+  "mentions": [
+   "nasahubble",
+   "nasawebb",
+   "nasachandraxray"
+  ],
+  "topics": [
+   "carina nebula",
+   "jwst",
+   "star birth",
+   "cosmic clouds",
+   "astronomy photography",
+   "interstellar dust"
+  ],
+  "hasAudio": null,
+  "fieldsFrom": "detail"
+ },
+ "comments": [
+  {
+   "id": "18041736590218845",
+   "text": "The colours in this one are unreal 🔭",
+   "createdAt": "2026-09-16T17:16:25.000Z",
+   "likeCount": 2,
+   "replyCount": null,
+   "author": {
+    "id": "61873402291",
+    "username": "example.stargazer",
+    "fullName": null,
+    "profilePicUrl": "https://scontent-dus1-1.cdninstagram.com/v/t51.82787-19/...",
+    "verified": false,
+    "privateAccount": null,
+    "profileUrl": "https://www.instagram.com/example.stargazer/"
+   }
+  }
+ ]
+}

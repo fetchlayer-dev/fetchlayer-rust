@@ -1,0 +1,66 @@
+{
+ "transport": "airbnb",
+ "notes": [
+  "Dates beyond the host's own booking window come back marked unavailable rather than omitted — a long unbroken run of closed nights near the end of this window usually means the window, not a closure."
+ ],
+ "pagesFetched": 1,
+ "listingId": "33579922",
+ "startDate": "2026-09-01",
+ "endDate": "2026-11-30",
+ "nights": [
+  {
+   "date": "2026-10-10",
+   "available": false,
+   "bookable": false,
+   "availableForCheckin": false,
+   "availableForCheckout": false,
+   "minNights": 2,
+   "maxNights": 1125
+  },
+  {
+   "date": "2026-10-11",
+   "available": true,
+   "bookable": true,
+   "availableForCheckin": true,
+   "availableForCheckout": false,
+   "minNights": 2,
+   "maxNights": 1125
+  },
+  {
+   "date": "2026-10-12",
+   "available": true,
+   "bookable": true,
+   "availableForCheckin": false,
+   "availableForCheckout": true,
+   "minNights": 2,
+   "maxNights": 1125
+  },
+  {
+   "date": "2026-10-13",
+   "available": false,
+   "bookable": false,
+   "availableForCheckin": false,
+   "availableForCheckout": true,
+   "minNights": 2,
+   "maxNights": 1125
+  },
+  {
+   "date": "2026-10-14",
+   "available": false,
+   "bookable": false,
+   "availableForCheckin": false,
+   "availableForCheckout": false,
+   "minNights": 2,
+   "maxNights": 1125
+  },
+  {
+   "date": "2026-10-15",
+   "available": true,
+   "bookable": true,
+   "availableForCheckin": true,
+   "availableForCheckout": false,
+   "minNights": 2,
+   "maxNights": 1125
+  }
+ ]
+}

@@ -1,0 +1,901 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Sesame · Web Unblocker API",
+  "version": "1.0.0",
+  "description": "Fetch or screenshot any public web page, including the ones that turn an ordinary request away. Send a URL, get the page back as HTML, visible text, Markdown or an image — and every response that returns a page reports what it cost and how long it took."
+ },
+ "servers": [
+  {
+   "url": "https://api.fetchlayer.dev/web-unblocker"
+  }
+ ],
+ "security": [
+  {
+   "BearerAuth": []
+  }
+ ],
+ "components": {
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "description": "Every error, on every route. Branch on code and retryable rather than on the text; on a 5xx the text is generic. MCP tool errors carry the same fields in structuredContent, and as a JSON text block.",
+    "properties": {
+     "error": {
+      "type": "string",
+      "description": "What went wrong, in words. For a 400, what to change."
+     },
+     "status": {
+      "type": "integer",
+      "description": "The HTTP status, repeated in the body."
+     },
+     "code": {
+      "type": "string",
+      "description": "The kind of error, stable: invalid_input, unauthorized, insufficient_credits, forbidden, not_found, expired, quota_exceeded, spend_cap_reached, cancelled, time_limit, temporarily_unavailable, posts_unavailable, account_restricted, search_limited, accounts_unavailable, search_unavailable, results_not_ready, follow_up_not_sent, store_unreachable, upstream_error, target_blocked, target_error, internal_error, tool_error. A platform may add its own; more may be added. Treat a code you do not recognise by its retryable flag."
+     },
+     "retryable": {
+      "type": "boolean",
+      "description": "Whether asking again can succeed."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "This request’s id, the same as the X-Request-Id header every response carries. Quote it when reporting a problem."
+     },
+     "missing": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "With invalid_input when the request's parameters are refused before the request runs: the parameters that were missing. Always present on those errors, empty when nothing was missing."
+     }
+    },
+    "required": [
+     "error",
+     "code",
+     "retryable",
+     "requestId"
+    ]
+   }
+  },
+  "securitySchemes": {
+   "BearerAuth": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "API Key",
+    "description": "Send your FetchLayer key as Authorization: Bearer ss-your-key."
+   }
+  }
+ },
+ "paths": {
+  "/fetch": {
+   "post": {
+    "operationId": "fetch",
+    "tags": [
+     "Pages"
+    ],
+    "summary": "Fetch a web page",
+    "description": "Fetch any public web page and get it back as readable content sized for a model, Markdown, visible text, HTML, its links or its metadata — including the pages an ordinary request comes back empty from, and the pages that turn an ordinary request away. A page is always served the cheapest way that works, and costs more only when an easier attempt has genuinely failed — so an easy page never subsidises a hard one. `pagesFetched` and `usage.billableUnits` report what this particular request actually cost, in credits. **From 1 credit, and most requests cost exactly that: a simple page, one that fills in its content after it loads or one that turns ordinary requests away is 1 credit. 5 credits applies only to the very hardest pages, rare in practice, and only when it was actually needed. You are charged at the level the page needed.** Set `maxEffort` to advanced and a request never costs more than 1 credit; a page that needs more comes back unsuccessful and is not charged. The whole request runs inside a 120-second budget. Work that cannot finish in what is left of that budget is **skipped and reported as skipped**, never started and cut off halfway — which would bill for work that produced nothing. A 404 returns immediately: the page is not there, and working harder cannot change that. A 503 means the page could not be read at all, and it is not billed. The hardest pages are also the slowest. In a large burst some will exhaust the 120-second budget and come back unread rather than wrong, so expect a slow tail and retry it rather than sizing every timeout for the worst case. Use `output: \"readable\"` when the page is going to a model: the page's main content as compact markdown in about 8000 tokens or fewer, where the HTML of the same page typically runs to 100,000 or more. On a page of results (jobs, products, reviews, search results) it keeps every result with its fields. Use `output: \"links\"` to map a page without reading it, `\"metadata\"` when the title, dates and structured data are all you need, and `\"markdown\"` when nothing on the page may be left out. To answer a question about a long page, pass `query`: only the sections about it come back. A cut answer carries `nextCursor`; send it back as `cursor` with the same url for the next part at 1 credit. A repeat of the same request within 5 minutes is answered at once from the copy read the first time, also at 1 credit; `maxAge` sets how old a copy you accept (up to 600 seconds), and `maxAge: 0` always reads the page fresh. Copies are kept for at most 10 minutes and only ever answer the account that read them. A cursor that is no longer held answers 410 `cursor_expired`, unbilled. `expectText` and `waitForSelector` are how you tell a real page from a block page — if what you asked for never appears, the request is reported unsuccessful rather than answered with the wrong content. Billing: From 1 credit, and most requests cost exactly that: a simple page, one that fills in its content after it loads or one that turns ordinary requests away is 1 credit. 5 credits applies only to the very hardest pages, rare in practice, and only when it was actually needed. You are charged at the level the page needed. The cost is on every response as `pagesFetched` and `usage.billableUnits`. A 503 is not billed.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "url": {
+          "type": "string",
+          "description": "The page to fetch. Must be an http or https address."
+         },
+         "render": {
+          "type": "string",
+          "description": "Whether to run the page in a browser: auto, always, never. auto only runs one when a direct read is not enough.",
+          "example": "auto"
+         },
+         "maxEffort": {
+          "type": "string",
+          "description": "Your ceiling on how hard this request may try, cheapest first: basic, standard, advanced, maximum. It sets a ceiling on cost rather than choosing a tier — the cheapest that works is always used regardless. Set it to basic when you would rather a page failed than cost more than the cheapest tier.",
+          "example": "maximum"
+         },
+         "country": {
+          "type": "string",
+          "description": "Two-letter country code to read the page as if from, when the page differs by country. A country uses the advanced effort level: with maxEffort \"standard\" the request runs at advanced, at the same credit price; with \"basic\", or with render \"never\", it is refused with a 400 at no charge."
+         },
+         "session": {
+          "type": "string",
+          "description": "An arbitrary label. Requests sharing a label are read over the same connection where possible, so a multi-step flow looks like one visitor."
+         },
+         "assets": {
+          "type": "string",
+          "description": "How much of the page to load: minimal, standard, full. minimal is the document only; standard loads what is needed to render, without images or video; full loads everything. Lower settings are faster and cheaper.",
+          "example": "standard"
+         },
+         "waitUntil": {
+          "type": "string",
+          "description": "When to consider the page ready: domcontentloaded, load, networkidle. Only applies when the page runs in a browser.",
+          "example": "domcontentloaded"
+         },
+         "waitForSelector": {
+          "type": "string",
+          "description": "A CSS selector to wait for before reading the page. If it never appears the request is reported unsuccessful rather than returning a partial page."
+         },
+         "waitMs": {
+          "type": "integer",
+          "description": "Extra time to let the page settle, in milliseconds, up to 15000."
+         },
+         "expectText": {
+          "type": "string",
+          "description": "Text that must appear on the page. If it does not, the request is reported unsuccessful rather than handing back the wrong page — a block page instead of the article you asked for."
+         },
+         "device": {
+          "type": "string",
+          "description": "Read the page as a desktop or mobile visitor.",
+          "example": "desktop"
+         },
+         "headers": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Request headers to send to the page, such as Accept-Language or Referer. Headers that could impersonate another caller are not forwarded, and any that are dropped are listed in notes."
+         },
+         "maxRedirects": {
+          "type": "integer",
+          "description": "Redirects to follow before giving up, up to 20. Every hop is re-validated against the same address rules as the first."
+         },
+         "timeoutMs": {
+          "type": "integer",
+          "description": "Your own time limit for the whole request, in milliseconds (at least 1000). The request ends inside it: steps that cannot finish in the time left are not started, and if none can, the answer is a 503 budget_exhausted you can retry, not billed. Set it a little under your HTTP client's timeout. It can only shorten a request, which takes 120 seconds at most. Left out, the request takes the time it needs."
+         },
+         "format": {
+          "type": "string",
+          "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+          "example": "json"
+         },
+         "output": {
+          "type": "string",
+          "description": "The form the page comes back in: html, text, markdown, readable, links, metadata. html is the page as rendered — lossless, and very large; text is visible text only; markdown is the whole page with the structure kept and the markup dropped; readable is the page's main content as compact markdown, about 8000 tokens unless maxTokens is set — the best choice for reading or answering questions; links is every link on the page, once each, in the links array; metadata is the title, description, canonical address, language, dates, author, site name, image and the page's structured data, in the metadata object. links and metadata leave content empty.",
+          "example": "html"
+         },
+         "maxBytes": {
+          "type": "integer",
+          "description": "Largest page to read, in bytes (1024 to 16777216). A larger page comes back cut short, with truncated true and a note saying so."
+         },
+         "maxTokens": {
+          "type": "integer",
+          "description": "Largest answer to return, in approximate model tokens (256 to 100000). Defaults to 8000 for readable, 2000 with a query, and no limit otherwise. Content is cut between paragraphs and ends with a line saying how much was shown and which sections were left out; for readable the link list counts towards the limit."
+         },
+         "links": {
+          "type": "string",
+          "description": "How readable output carries links: ref, inline, none. ref numbers them, [text][3], with each address listed once at the end; inline puts them next to their text; none drops them, the smallest answer.",
+          "example": "ref"
+         },
+         "onlyMainContent": {
+          "type": "boolean",
+          "description": "For readable output. true keeps the main content — the article, or every result on a page of results; false keeps the whole page without its menus, header and footer.",
+          "example": "true"
+         },
+         "includeSelectors": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "Up to 10 CSS selectors, 512 characters each. Only their matches are kept. Applies to readable, markdown, text and links; a selector that matches nothing is reported in notes and does not fail the request."
+         },
+         "excludeSelectors": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "Up to 10 CSS selectors, 512 characters each. Their matches are removed. Applies to readable, markdown, text and links; a selector that matches nothing is reported in notes and does not fail the request."
+         },
+         "query": {
+          "type": "string",
+          "description": "A question or keywords, up to 512 characters. For readable, markdown and text output, returns only the sections of the page about it, in page order, within maxTokens (2000 unless set). Much cheaper on a long page; notes names the sections returned."
+         },
+         "cursor": {
+          "type": "string",
+          "description": "Continue a cut answer: the nextCursor from the previous response, sent with the same url. Returns the next part of the same copy of the page at the minimum cost, 1 credit; the output form and options come from the cursor. A cursor works for at least 15 minutes. After that the request answers 410 with code cursor_expired and is not billed: fetch the page again. A cursor that is malformed is a 400."
+         },
+         "maxAge": {
+          "type": "integer",
+          "description": "Accept a saved copy up to this many seconds old, 0 to 600 (larger values count as 600). Omitted, a repeat of the same request within 5 minutes gets the copy. 0 always reads the page fresh. A saved copy answers at once at the minimum cost, 1 credit; cached, ageSeconds and fetchedAt say whether one was used and when the page was read. Copies are kept for at most 10 minutes. Not used with session.",
+          "example": "300 for a repeat"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "url"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "url": "https://news.ycombinator.com/",
+          "output": "readable"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "transport": {
+           "type": "string",
+           "description": "The data source: always the platform id, \"web-unblocker\"."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats you can act on: a page that carried no readable text, a body cut short at maxBytes or an answer cut to maxTokens, a selector that matched nothing, request headers that were not forwarded, an effort cap (maxEffort) that was applied, or that the answer came from a saved copy."
+          },
+          "pagesFetched": {
+           "type": "number",
+           "description": "What this request cost, in credits — the same number as usage.billableUnits, under the field name billing reads. It is a cost, not a page count. From 1 credit, and most requests cost exactly that: a simple page, one that fills in its content after it loads or one that turns ordinary requests away is 1 credit. 5 credits applies only to the very hardest pages, rare in practice, and only when it was actually needed. You are charged at the level the page needed. A 503 is not billed."
+          },
+          "url": {
+           "type": "string",
+           "description": "The address that was requested."
+          },
+          "finalUrl": {
+           "type": "string",
+           "description": "The address the request ended at, after redirects."
+          },
+          "status": {
+           "type": "number",
+           "description": "The HTTP status the page answered with."
+          },
+          "redirects": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           },
+           "description": "Redirects that were followed, in order."
+          },
+          "title": {
+           "type": "string",
+           "description": "The page title, when it has one."
+          },
+          "contentType": {
+           "type": "string",
+           "description": "The content type the page declared."
+          },
+          "content": {
+           "type": "string",
+           "description": "The page, in the form asked for by output. Empty for links and metadata, which carry their answer in links and metadata instead."
+          },
+          "contentFormat": {
+           "type": "string",
+           "description": "Which form content is in: html, text, markdown, readable, links, metadata."
+          },
+          "textLength": {
+           "type": "number",
+           "description": "Characters of visible text the page carried. 0 with a note is how a page that renders nothing announces itself."
+          },
+          "truncated": {
+           "type": "boolean",
+           "description": "True when the page exceeded maxBytes and was cut short, or when content was cut to maxTokens. notes says which."
+          },
+          "totalTokens": {
+           "type": "number",
+           "description": "Approximate size of the answer in model tokens before any maxTokens cut. An estimate, typically within 15% of what a model counts."
+          },
+          "shownTokens": {
+           "type": "number",
+           "description": "Approximate size of the answer in model tokens as returned, after any maxTokens cut. Equal to totalTokens when nothing was cut."
+          },
+          "cached": {
+           "type": "boolean",
+           "description": "True when the answer came from a saved copy (a repeat within 5 minutes, maxAge, or a cursor) rather than a fresh read. If you poll a page for changes, check cached or send maxAge: 0."
+          },
+          "ageSeconds": {
+           "type": "integer",
+           "description": "How old the page read is, in seconds: 0 for a fresh read, at most 600 for a saved copy."
+          },
+          "fetchedAt": {
+           "type": "string",
+           "description": "When the page was read, as an ISO 8601 time. Older than the request when cached is true."
+          },
+          "nextCursor": {
+           "type": "string",
+           "description": "Present when the answer was cut: pass it back as cursor, with the same url, for the next part."
+          },
+          "links": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           },
+           "description": "output links only: every link on the page, once each, as { text, url, section }."
+          },
+          "metadata": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "output metadata only: title, description, canonical address, language, dates, author, site name, image, and the structured data the page itself declares."
+          },
+          "usage": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "What the request cost, how long it took, and how much came back.",
+           "properties": {
+            "bytesTransferred": {
+             "type": "number",
+             "description": "Bytes transferred across every attempt. A lower bound when a browser was used, because some responses do not declare their length."
+            },
+            "totalMs": {
+             "type": "number",
+             "description": "Wall-clock time for the whole request, every attempt included."
+            },
+            "step": {
+             "type": "string",
+             "description": "The effort level that served the page — basic, standard, advanced or maximum, the same vocabulary as the maxEffort ceiling. This is what the charge is derived from, so a request that cost more than expected says which tier it landed in."
+            },
+            "billableUnits": {
+             "type": "number",
+             "description": "What this request cost, in credits. The same number as pagesFetched."
+            }
+           }
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "transport": "web-unblocker",
+           "notes": [],
+           "pagesFetched": 1,
+           "url": "https://news.ycombinator.com/",
+           "finalUrl": "https://news.ycombinator.com/",
+           "status": 200,
+           "redirects": [],
+           "contentType": "text/html; charset=utf-8",
+           "title": "Hacker News",
+           "content": "# Hacker News\nhttps://news.ycombinator.com/\n\n1. [Show HN: …][1] (412 points, 96 comments)\n…",
+           "contentFormat": "readable",
+           "textLength": 4112,
+           "truncated": false,
+           "totalTokens": 3681,
+           "shownTokens": 3681,
+           "usage": {
+            "step": "basic",
+            "bytesTransferred": 34156,
+            "totalMs": 588,
+            "billableUnits": 1
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "target_error: the target site’s own server failed, or it is down, unreachable or has a bad certificate. retryable says whether trying again can help. Not billed.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/screenshot": {
+   "post": {
+    "operationId": "screenshot",
+    "tags": [
+     "Pages"
+    ],
+    "summary": "Screenshot a web page",
+    "description": "Capture any public web page as a PNG or JPEG, either the visible area or the whole scrollable page. A screenshot starts at the standard level rather than basic, at 1 credit — everything above that is costed the same as a fetch. A page is always served the cheapest way that works, and costs more only when an easier attempt has genuinely failed — so an easy page never subsidises a hard one. `pagesFetched` and `usage.billableUnits` report what this particular request actually cost, in credits. **From 1 credit, and most requests cost exactly that: a simple page, one that fills in its content after it loads or one that turns ordinary requests away is 1 credit. 5 credits applies only to the very hardest pages, rare in practice, and only when it was actually needed. You are charged at the level the page needed.** Set `maxEffort` to advanced and a request never costs more than 1 credit; a page that needs more comes back unsuccessful and is not charged. The whole request runs inside a 120-second budget. Work that cannot finish in what is left of that budget is **skipped and reported as skipped**, never started and cut off halfway — which would bill for work that produced nothing. A 404 returns immediately: the page is not there, and working harder cannot change that. A 503 means the page could not be read at all, and it is not billed. The hardest pages are also the slowest. In a large burst some will exhaust the 120-second budget and come back unread rather than wrong, so expect a slow tail and retry it rather than sizing every timeout for the worst case. The image comes back base64-encoded in `imageBase64`, with its format, byte size and captured dimensions alongside. jpeg is much smaller than png on a photographic page. Billing: a screenshot is 1 credit, a hard page 1 credit, and 5 only for the very hardest pages, rare in practice, and only when it was actually needed. The cost is on every response as `pagesFetched` and `usage.billableUnits`. A 503 is not billed.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "url": {
+          "type": "string",
+          "description": "The page to fetch. Must be an http or https address."
+         },
+         "render": {
+          "type": "string",
+          "description": "Whether to run the page in a browser: auto, always, never. auto only runs one when a direct read is not enough.",
+          "example": "auto"
+         },
+         "maxEffort": {
+          "type": "string",
+          "description": "Your ceiling on how hard this request may try, cheapest first: basic, standard, advanced, maximum. It sets a ceiling on cost rather than choosing a tier — the cheapest that works is always used regardless. Set it to basic when you would rather a page failed than cost more than the cheapest tier.",
+          "example": "maximum"
+         },
+         "country": {
+          "type": "string",
+          "description": "Two-letter country code to read the page as if from, when the page differs by country. A country uses the advanced effort level: with maxEffort \"standard\" the request runs at advanced, at the same credit price; with \"basic\", or with render \"never\", it is refused with a 400 at no charge."
+         },
+         "session": {
+          "type": "string",
+          "description": "An arbitrary label. Requests sharing a label are read over the same connection where possible, so a multi-step flow looks like one visitor."
+         },
+         "assets": {
+          "type": "string",
+          "description": "How much of the page to load: minimal, standard, full. minimal is the document only; standard loads what is needed to render, without images or video; full loads everything. Lower settings are faster and cheaper.",
+          "example": "standard"
+         },
+         "waitUntil": {
+          "type": "string",
+          "description": "When to consider the page ready: domcontentloaded, load, networkidle. Only applies when the page runs in a browser.",
+          "example": "domcontentloaded"
+         },
+         "waitForSelector": {
+          "type": "string",
+          "description": "A CSS selector to wait for before reading the page. If it never appears the request is reported unsuccessful rather than returning a partial page."
+         },
+         "waitMs": {
+          "type": "integer",
+          "description": "Extra time to let the page settle, in milliseconds, up to 15000."
+         },
+         "expectText": {
+          "type": "string",
+          "description": "Text that must appear on the page. If it does not, the request is reported unsuccessful rather than handing back the wrong page — a block page instead of the article you asked for."
+         },
+         "device": {
+          "type": "string",
+          "description": "Read the page as a desktop or mobile visitor.",
+          "example": "desktop"
+         },
+         "headers": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Request headers to send to the page, such as Accept-Language or Referer. Headers that could impersonate another caller are not forwarded, and any that are dropped are listed in notes."
+         },
+         "maxRedirects": {
+          "type": "integer",
+          "description": "Redirects to follow before giving up, up to 20. Every hop is re-validated against the same address rules as the first."
+         },
+         "timeoutMs": {
+          "type": "integer",
+          "description": "Your own time limit for the whole request, in milliseconds (at least 1000). The request ends inside it: steps that cannot finish in the time left are not started, and if none can, the answer is a 503 budget_exhausted you can retry, not billed. Set it a little under your HTTP client's timeout. It can only shorten a request, which takes 120 seconds at most. Left out, the request takes the time it needs."
+         },
+         "format": {
+          "type": "string",
+          "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+          "example": "json"
+         },
+         "fullPage": {
+          "type": "boolean",
+          "description": "Capture the whole scrollable page rather than just the visible area.",
+          "example": "false"
+         },
+         "imageFormat": {
+          "type": "string",
+          "description": "png or jpeg. jpeg is much smaller for a photographic page.",
+          "example": "png"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "url"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "url": "https://example.com/",
+          "imageFormat": "jpeg"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "transport": {
+           "type": "string",
+           "description": "The data source: always the platform id, \"web-unblocker\"."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats you can act on: a page that carried no readable text, a body cut short at maxBytes or an answer cut to maxTokens, a selector that matched nothing, request headers that were not forwarded, an effort cap (maxEffort) that was applied, or that the answer came from a saved copy."
+          },
+          "pagesFetched": {
+           "type": "number",
+           "description": "What this request cost, in credits — the same number as usage.billableUnits, under the field name billing reads. It is a cost, not a page count. From 1 credit, and most requests cost exactly that: a simple page, one that fills in its content after it loads or one that turns ordinary requests away is 1 credit. 5 credits applies only to the very hardest pages, rare in practice, and only when it was actually needed. You are charged at the level the page needed. A 503 is not billed."
+          },
+          "url": {
+           "type": "string",
+           "description": "The address that was requested."
+          },
+          "finalUrl": {
+           "type": "string",
+           "description": "The address the request ended at, after redirects."
+          },
+          "status": {
+           "type": "number",
+           "description": "The HTTP status the page answered with."
+          },
+          "redirects": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           },
+           "description": "Redirects that were followed, in order."
+          },
+          "title": {
+           "type": "string",
+           "description": "The page title, when it has one."
+          },
+          "imageBase64": {
+           "type": "string",
+           "description": "The image, base64-encoded."
+          },
+          "imageFormat": {
+           "type": "string",
+           "description": "png or jpeg."
+          },
+          "imageBytes": {
+           "type": "number",
+           "description": "Size of the image in bytes."
+          },
+          "width": {
+           "type": "number",
+           "description": "Captured width in pixels."
+          },
+          "height": {
+           "type": "number",
+           "description": "Captured height in pixels."
+          },
+          "fullPage": {
+           "type": "boolean",
+           "description": "Whether the whole scrollable page was captured."
+          },
+          "usage": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "What the request cost, how long it took, and how much came back.",
+           "properties": {
+            "bytesTransferred": {
+             "type": "number",
+             "description": "Bytes transferred across every attempt. A lower bound when a browser was used, because some responses do not declare their length."
+            },
+            "totalMs": {
+             "type": "number",
+             "description": "Wall-clock time for the whole request, every attempt included."
+            },
+            "step": {
+             "type": "string",
+             "description": "The effort level that served the page — basic, standard, advanced or maximum, the same vocabulary as the maxEffort ceiling. This is what the charge is derived from, so a request that cost more than expected says which tier it landed in."
+            },
+            "billableUnits": {
+             "type": "number",
+             "description": "What this request cost, in credits. The same number as pagesFetched."
+            }
+           }
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "transport": "web-unblocker",
+           "notes": [
+            "This page was run in a browser and still returned no readable text."
+           ],
+           "pagesFetched": 2,
+           "url": "https://example.com/",
+           "finalUrl": "https://example.com/",
+           "status": 200,
+           "redirects": [],
+           "title": "Example Domain",
+           "imageBase64": "/9j/4AAQSkZJRgABAQAAAQ…",
+           "imageFormat": "jpeg",
+           "imageBytes": 31462,
+           "width": 1280,
+           "height": 720,
+           "fullPage": false,
+           "usage": {
+            "step": "standard",
+            "bytesTransferred": 671,
+            "totalMs": 7483,
+            "billableUnits": 3
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "target_error: the target site’s own server failed, or it is down, unreachable or has a bad certificate. retryable says whether trying again can help. Not billed.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  }
+ }
+}

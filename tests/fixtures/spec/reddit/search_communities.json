@@ -1,0 +1,19 @@
+{
+ "listingType": "search-communities",
+ "query": "programming",
+ "items": [
+  {
+   "subreddit": "programming",
+   "subredditPrefixed": "r/programming",
+   "title": "Programming",
+   "descriptionText": "Computer Programming",
+   "url": "https://www.reddit.com/r/programming/",
+   "metaText": "Programming community",
+   "nsfw": false
+  }
+ ],
+ "itemCount": 1,
+ "pagesRequested": 1,
+ "pagesScraped": 1,
+ "transport": "reddit"
+}

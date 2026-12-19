@@ -1,0 +1,25 @@
+{
+ "transport": "weibo",
+ "skippedRecords": [],
+ "scrapedAt": "2026-10-15T15:24:50.000Z",
+ "notes": [
+  "Follower counts in search results are rounded the way Weibo displays them (followersCountText); user-profile returns the exact figure."
+ ],
+ "pagesFetched": 1,
+ "query": "华为",
+ "users": [
+  {
+   "id": "1839167003",
+   "screenName": "华为终端",
+   "url": "https://weibo.com/u/1839167003",
+   "verified": true,
+   "verifiedReason": "华为终端官方微博",
+   "followersCount": null,
+   "followersCountText": "2427.7万",
+   "description": "华为终端产品信息官方发布平台。",
+   "postsCount": 29798,
+   "gender": "male"
+  }
+ ],
+ "userCount": 20
+}

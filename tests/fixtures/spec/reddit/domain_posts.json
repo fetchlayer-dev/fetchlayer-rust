@@ -1,0 +1,42 @@
+{
+ "listingType": "domain-posts",
+ "requestedUrl": "https://www.reddit.com/domain/github.com/top/?t=week",
+ "finalUrl": "https://www.reddit.com/domain/github.com/top/?t=week",
+ "domain": "github.com",
+ "sort": "top",
+ "time": "week",
+ "listingTitle": "Posts linking to github.com",
+ "items": [
+  {
+   "id": "xyz",
+   "fullname": "t3_xyz",
+   "subreddit": "opensource",
+   "subredditPrefixed": "r/opensource",
+   "title": "A small tool that does one thing well",
+   "author": "maintainer42",
+   "score": 1800,
+   "scoreText": "1.8K",
+   "commentCount": 120,
+   "commentCountText": "120",
+   "permalink": "https://www.reddit.com/r/opensource/comments/xyz/a_small_tool_that_does_one_thing_well/",
+   "shortlink": "https://redd.it/xyz",
+   "url": "https://github.com/example/tool",
+   "domain": "github.com",
+   "createdAt": "2026-11-10T09:00:00.000Z",
+   "flair": "Project",
+   "previewText": null,
+   "thumbnailUrl": null,
+   "nsfw": false,
+   "spoiler": false,
+   "locked": false,
+   "stickied": false
+  }
+ ],
+ "itemCount": 1,
+ "nextCursor": "t3_xyz",
+ "pagesRequested": 1,
+ "pagesScraped": 1,
+ "notes": [],
+ "scrapedAt": "2026-11-10T09:30:00.000Z",
+ "transport": "reddit"
+}

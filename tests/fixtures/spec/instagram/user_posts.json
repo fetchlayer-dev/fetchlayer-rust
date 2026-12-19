@@ -1,0 +1,73 @@
+{
+ "transport": "instagram",
+ "notes": [
+  "repostCount, shareCount and saveCount are empty unless \"reposts\", \"shares\" or \"saves\" is listed in include.",
+  "More results are available. Continue with nextCursor."
+ ],
+ "pagesFetched": 1,
+ "posts": [
+  {
+   "id": "3967213292204992434",
+   "shortcode": "DcOX3hWFiey",
+   "url": "https://www.instagram.com/p/DcOX3hWFiey/",
+   "kind": "image",
+   "productType": "feed",
+   "caption": "With your powers combined…\n\nThis colorful picture of the cosmos is the product of teamwork between our @NASAHubble, @NASAWebb, and @NASAChandraXray telescopes. …",
+   "createdAt": "2026-08-19T14:11:47.000Z",
+   "likeCount": 573281,
+   "commentCount": 4334,
+   "playCount": null,
+   "videoDuration": null,
+   "shareCount": null,
+   "repostCount": null,
+   "saveCount": null,
+   "countsHidden": false,
+   "width": 1280,
+   "height": 1129,
+   "altText": null,
+   "thumbnailUrl": "https://scontent-muc2-1.cdninstagram.com/v/t51.82787-15/...",
+   "assets": [
+    {
+     "kind": "image",
+     "url": "https://scontent-muc2-1.cdninstagram.com/v/t51.82787-15/...",
+     "width": 1080,
+     "height": 953,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=..."
+    }
+   ],
+   "carousel": [],
+   "author": {
+    "id": "528817151",
+    "username": "nasa",
+    "fullName": "NASA",
+    "profilePicUrl": "https://scontent-muc2-1.cdninstagram.com/v/t51.2885-19/...",
+    "verified": true,
+    "privateAccount": false,
+    "profileUrl": "https://www.instagram.com/nasa/"
+   },
+   "coauthors": [],
+   "taggedUsers": [],
+   "location": null,
+   "hashtags": [
+    "nasa",
+    "universe",
+    "nebula"
+   ],
+   "mentions": [
+    "nasahubble",
+    "nasawebb",
+    "nasachandraxray"
+   ],
+   "topics": [],
+   "hasAudio": null,
+   "fieldsFrom": "listing_full"
+  }
+ ],
+ "postCount": 12,
+ "hasMore": true,
+ "nextCursor": "528817151:4006570159456294956_582986390",
+ "restricted": false,
+ "minimumAge": null,
+ "profile": null,
+ "username": "nasa"
+}

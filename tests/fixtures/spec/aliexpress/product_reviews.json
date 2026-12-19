@@ -1,0 +1,50 @@
+{
+ "resultType": "product-reviews",
+ "market": {
+  "shipTo": "US",
+  "currency": "USD",
+  "language": "en_US"
+ },
+ "notes": [],
+ "productId": "1005005566622938",
+ "sort": "latest",
+ "filter": "all",
+ "ratings": {
+  "average": 4.7,
+  "total": 266,
+  "positivePercent": 94,
+  "fiveStar": 235,
+  "fourStar": 15,
+  "threeStar": 5,
+  "twoStar": 2,
+  "oneStar": 9
+ },
+ "filterCounts": {
+  "all": 263,
+  "with_photos": 8,
+  "additional": 4
+ },
+ "reviewCount": 20,
+ "totalReviews": 263,
+ "pagesScraped": 1,
+ "nextCursor": "eyJwIjoyfQ",
+ "hasNextPage": true,
+ "reviews": [
+  {
+   "reviewId": "60099836681710190",
+   "rating": 4,
+   "text": "A reasonable product in relation to the price",
+   "originalText": "מוצר סביר ביחס למחיר",
+   "date": "30 Oct 2026",
+   "reviewerName": "AliExpress Shopper",
+   "reviewerCountry": "US",
+   "anonymous": true,
+   "variant": "Color:YELLOW Compatible-Phone Models:Samsung S25 Ultra",
+   "shippingMethod": "AliExpress Selection Standard Shipping",
+   "imageUrls": [],
+   "helpfulCount": 0,
+   "additionalReview": null,
+   "sellerReply": null
+  }
+ ]
+}

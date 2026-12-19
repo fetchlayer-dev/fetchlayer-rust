@@ -1,0 +1,53 @@
+{
+ "transport": "threads",
+ "notes": [],
+ "user": {
+  "id": "63055343223",
+  "username": "zuck"
+ },
+ "tab": "threads",
+ "entryCount": 3,
+ "entries": [
+  {
+   "post": {
+    "id": "4035505062717562973",
+    "code": "DgA_nk4kiBd",
+    "url": "https://www.threads.com/@zuck/post/DgA_nk4kiBd",
+    "author": {
+     "id": "63055343223",
+     "username": "zuck",
+     "fullName": "Mark Zuckerberg",
+     "isVerified": true,
+     "isPrivate": false,
+     "profilePicUrl": "https://scontent-mxp2-1.cdninstagram.com/v/t51.82787-19/825322135_17989325280103224_1252773933700107…",
+     "url": "https://www.threads.com/@zuck"
+    },
+    "text": "Top things I did today:\n1. Fixed roof\n2. Installed drywall\n3. Jet skied with a dog\n4. Pet Arugula",
+    "entities": [],
+    "createdAt": "2026-11-21T19:35:13.000Z",
+    "likeCount": 59632,
+    "replyCount": 427,
+    "repostCount": 549,
+    "quoteCount": 37,
+    "shareCount": 186,
+    "mediaType": "text",
+    "media": [],
+    "linkPreview": null,
+    "topic": {
+     "name": "gta6",
+     "id": "18398838898065109",
+     "url": "https://www.threads.com/search?q=gta6&serp_type=tags&tag_id=18398838898065109"
+    },
+    "isReply": false,
+    "replyToUsername": null,
+    "isPinned": false,
+    "quotedPost": null,
+    "repostedPost": null
+   },
+   "parents": [],
+   "continuation": []
+  }
+ ],
+ "nextCursor": "eyJ2IjoxLCJrIjoidXNlciIsInUiOiI2MzA1NTM0MzIyMyIsInQiOiJ0aHJlYWRzIiwiYyI6IkFRSFRvT0NNRnd6ZTNoRmtBRGVWTjl4ZDVxeEVRamcyWjd3cUl4T2s2czBvZERrOHhnRDVucEZLUWtIS2p3THdHVUs2V01OMkhPbmprT18zRjhLd3pDZVBVUSJ9",
+ "hasMore": true
+}

@@ -1,0 +1,65 @@
+{
+ "entityType": "gmaps-place-search",
+ "query": "coffee shops",
+ "location": "Denver, CO",
+ "coordinates": null,
+ "language": "en",
+ "country": "US",
+ "filters": {},
+ "placeCount": 5,
+ "places": [
+  {
+   "placeId": "ChIJ4YBYuiB5bIcR4CF00Xm9cC0",
+   "featureId": "0x876c7920ba5880e1:0x2d70bd79d17421e0",
+   "cid": "3274325260001092064",
+   "name": "Little Owl Coffee - Tremont",
+   "category": "Cafe",
+   "categories": [
+    "Cafe"
+   ],
+   "address": "410 17th St, Denver, CO 80202",
+   "addressComponents": {
+    "neighborhood": "Central Business District",
+    "street": "410 17th St",
+    "city": "Denver",
+    "postalCode": "80202",
+    "state": "Colorado",
+    "countryCode": "US"
+   },
+   "coordinates": {
+    "latitude": 39.744006299999995,
+    "longitude": -104.9889953
+   },
+   "plusCode": null,
+   "phone": null,
+   "phoneInternational": null,
+   "website": "http://littleowlcoffee.com/",
+   "rating": 4.6,
+   "reviewCount": 168,
+   "priceLevel": null,
+   "openingHours": [
+    {
+     "day": "Monday",
+     "hours": [
+      "7 AM–5 PM"
+     ]
+    },
+    {
+     "day": "Tuesday",
+     "hours": [
+      "7 AM–5 PM"
+     ]
+    }
+   ],
+   "currentStatus": "Open · Closes 5 PM",
+   "openNow": true,
+   "businessStatus": "OPERATIONAL",
+   "timezone": "America/Denver",
+   "googleMapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJ4YBYuiB5bIcR4CF00Xm9cC0",
+   "thumbnailUrl": "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWmemx6efUuGv…"
+  }
+ ],
+ "nextCursor": "eyJvIjowLCJzIjo1fQ",
+ "pagesScraped": 1,
+ "scrapedAt": "2026-09-15T21:17:18.537Z"
+}

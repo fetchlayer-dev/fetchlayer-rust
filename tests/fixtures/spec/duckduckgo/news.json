@@ -1,0 +1,36 @@
+{
+ "resultType": "news",
+ "requestedUrl": "https://duckduckgo.com/?q=openai&kl=us-en&kp=-1&ia=news&iax=news",
+ "scrapedAt": "2026-09-15T19:47:53.372Z",
+ "transport": "duckduckgo",
+ "notes": [],
+ "query": "openai",
+ "region": "us-en",
+ "safeSearch": "moderate",
+ "timeRange": "any",
+ "articles": [
+  {
+   "position": 1,
+   "title": "OpenAI, Anthropic, and Google Join Forces for Safety as Antitrust Concerns Mount",
+   "url": "https://gizmodo.com/openai-anthropic-and-google-join-forces-for-safety-as-antitrust-concerns-mount-2000811888",
+   "source": "Gizmodo",
+   "excerpt": "OpenAI just revealed that it has been working with its top competitors, Anthropic and Google DeepMind, on the problem for several weeks.",
+   "publishedAt": "2026-09-15T06:45:00.000Z",
+   "relativeTime": "13 hours ago",
+   "imageUrl": "https://gizmodo.com/app/uploads/2026/09/GettyImages-2292626872-1200x675.jpg"
+  },
+  {
+   "position": 2,
+   "title": "OpenAI backs bipartisan House plan for third-party safety assessments",
+   "url": "https://www.politico.com/news/2026/09/15/openai-backs-bipartisan-house-plan-for-third-party-safety-assessments-01076588",
+   "source": "Politico",
+   "excerpt": "The leading AI lab endorses a bipartisan proposal that would require top AI companies to work with independent safety assessors.",
+   "publishedAt": "2026-09-15T13:57:00.000Z",
+   "relativeTime": "6 hours ago",
+   "imageUrl": "https://www.politico.com/dims4/default/resize/1200/quality/90/format/jpg?url=https%3A%2F%2Fstatic.politico.com%2Ff2%2F09%2Fdc27a7294a758654b5e81f1f1244%2Fhttps-delivery-gettyimages.com%2Fdownloads%2F2153474303"
+  }
+ ],
+ "articleCount": 10,
+ "pagesScraped": 1,
+ "hasMore": true
+}

@@ -1,0 +1,94 @@
+{
+ "transport": "booking",
+ "notes": [
+  "These are 10 of the 3854 reviews the source reports for this property.",
+  "More reviews are available. Continue with nextCursor."
+ ],
+ "pagesFetched": 1,
+ "hotelId": "fr/du-printemps-paris",
+ "totalReviewCount": 3854,
+ "reviewCount": 10,
+ "hasMore": true,
+ "nextCursor": "10",
+ "categoryScores": [
+  {
+   "category": "hotel_staff",
+   "label": "Staff",
+   "average": 8.94481086730957
+  },
+  {
+   "category": "hotel_services",
+   "label": "Facilities",
+   "average": 7.824008941650391
+  },
+  {
+   "category": "hotel_clean",
+   "label": "Cleanliness",
+   "average": 8.511276245117188
+  },
+  {
+   "category": "hotel_comfort",
+   "label": "Comfort",
+   "average": 8.569668769836426
+  },
+  {
+   "category": "hotel_value",
+   "label": "Value for money",
+   "average": 8.086325645446777
+  },
+  {
+   "category": "hotel_location",
+   "label": "Location",
+   "average": 9.435894966125488
+  },
+  {
+   "category": "hotel_free_wifi",
+   "label": "Free Wifi",
+   "average": 8.791600227355957
+  }
+ ],
+ "reviews": [
+  {
+   "id": "d2ac5babf71467e7",
+   "score": 9,
+   "title": null,
+   "positiveText": null,
+   "negativeText": null,
+   "language": "it",
+   "stayCheckIn": "2026-09-10",
+   "stayCheckOut": "2026-09-13",
+   "nights": 3,
+   "roomType": "Superior Twin Room",
+   "reviewedAt": "2026-09-17T10:35:58.000Z",
+   "reviewer": {
+    "name": "Roberto",
+    "countryCode": "it",
+    "countryName": "Italy",
+    "travelerType": "Couple"
+   },
+   "hostResponse": null,
+   "helpfulVotes": null
+  },
+  {
+   "id": "57e7cc183b361958",
+   "score": 10,
+   "title": "Wir kommen wieder! Und das sagt alles.",
+   "positiveText": "Im Vergleich mit allen anderen Hotels, die wir in Paris bewohnt haben, ist das Printemps der wahre Himmel auf Erden: Große Zimmer ohne Schnick-Schnack, großes schönes Bad mit Badewanne, alles renoviert und fein säuberlich gepflegt. Reizendes Personal!",
+   "negativeText": "Da fällt mir überhaupt nichts ein!",
+   "language": "de",
+   "stayCheckIn": "2026-09-09",
+   "stayCheckOut": "2026-09-15",
+   "nights": 6,
+   "roomType": "Superior Twin Room",
+   "reviewedAt": "2026-09-16T21:33:05.000Z",
+   "reviewer": {
+    "name": "Penny",
+    "countryCode": "ch",
+    "countryName": "Switzerland",
+    "travelerType": "Family"
+   },
+   "hostResponse": null,
+   "helpfulVotes": 0
+  }
+ ]
+}

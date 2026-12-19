@@ -1,0 +1,77 @@
+{
+ "resultType": "mentions",
+ "provider": "chatgpt",
+ "notes": [],
+ "answersGenerated": 1,
+ "pagesScraped": 1,
+ "scrapedAt": "2026-09-16T01:57:30.208Z",
+ "prompt": "best reddit api alternatives",
+ "targets": [
+  {
+   "name": "FetchLayer",
+   "mentioned": false,
+   "mentionCount": 0,
+   "firstMentionIndex": null,
+   "orderOfFirstMention": null,
+   "contexts": [],
+   "citedAsSource": false,
+   "sourcePositions": [],
+   "retrieved": true,
+   "targetRank": null
+  },
+  {
+   "name": "Apify",
+   "mentioned": true,
+   "mentionCount": 1,
+   "firstMentionIndex": 510,
+   "orderOfFirstMention": 1,
+   "contexts": [
+    {
+     "offset": 510,
+     "matched": "Apify",
+     "snippet": "…for production live search without maintaining scrapers; pricing and capabilities vary. Apify Reddit scrapers — useful for extraction jobs and datasets rather than a conventional…"
+    }
+   ],
+   "citedAsSource": false,
+   "sourcePositions": [],
+   "retrieved": false,
+   "targetRank": 3
+  }
+ ],
+ "otherBrandsMentioned": [
+  {
+   "name": "Arctic Shift",
+   "rank": 1,
+   "firstMentionIndex": 60,
+   "plans": []
+  },
+  {
+   "name": "PullPush",
+   "rank": 2,
+   "firstMentionIndex": 171,
+   "plans": []
+  }
+ ],
+ "answer": {
+  "text": "For Reddit API alternatives in 2026, the main options are:\n\nArctic Shift — free historical Reddit dumps; best for bulk research/archive data, not real-time.\nPullPush — Pushshift-compatible historical REST API; useful for older scripts, but community-run and less reliable.\n…",
+  "sources": [
+   {
+    "position": 1,
+    "url": "https://www.redditapis.com/blogs/reddit-api-ai-training-data-2026",
+    "title": "Arctic Shift for Reddit 2026: AI Training Data, JSONL, APIs",
+    "domain": "redditapis.com",
+    "attribution": "Reddit APIs",
+    "publishedAt": "2026-06-25T00:00:00.000Z",
+    "citedText": "Arctic Shift — free historical Reddit dumps; best for bulk research/archive data, not real-time.",
+    "citationCount": 2
+   }
+  ],
+  "searchQueries": [
+   "Reddit API alternatives Reddit data API Pushshift Arctic Shift PullPush 2026"
+  ],
+  "sitesConsulted": 8,
+  "usedWebSearch": true,
+  "model": "gpt-5-6",
+  "answeredAt": "2026-09-16T01:57:30.206Z"
+ }
+}

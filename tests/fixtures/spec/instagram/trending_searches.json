@@ -1,0 +1,32 @@
+{
+ "transport": "instagram",
+ "notes": [
+  "Grouped into the 7 sections Instagram publishes: \"Trending now\", \"Pop culture moments\", \"Find what you're into\", \"Get inspired\", \"Learn something new\", \"Shop the trends\", \"What's happening now\".",
+  "Counts are Instagram’s own figure for posts under each term, and are rounded by it.",
+  "Instagram published 84 terms; raise limit to get the rest."
+ ],
+ "pagesFetched": 1,
+ "searches": [
+  {
+   "keyword": "kash patel",
+   "mediaCount": 142014,
+   "section": "Trending now"
+  },
+  {
+   "keyword": "nlcs",
+   "mediaCount": 470996,
+   "section": "Trending now"
+  },
+  {
+   "keyword": "halloween costume ideas",
+   "mediaCount": 901431,
+   "section": "Get inspired"
+  },
+  {
+   "keyword": "cute animals",
+   "mediaCount": null,
+   "section": "Find what you're into"
+  }
+ ],
+ "searchCount": 48
+}

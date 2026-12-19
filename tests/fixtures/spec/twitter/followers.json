@@ -1,0 +1,26 @@
+{
+ "listingType": "twitter-followers",
+ "user": {
+  "id": "11348282",
+  "name": "NASA",
+  "handle": "NASA",
+  "followersCount": 92312272,
+  "verified": true
+ },
+ "itemCount": 1,
+ "nextCursor": "1849213000000000000|2113790000000000000",
+ "profiles": [
+  {
+   "id": "783214",
+   "name": "X",
+   "handle": "X",
+   "description": "what’s happening?!",
+   "followersCount": 68400000,
+   "followingCount": 0,
+   "verified": true,
+   "avatarUrl": "https://pbs.twimg.com/profile_images/1683899100922511378/5lY42eHs_normal.jpg"
+  }
+ ],
+ "scrapedAt": "2026-10-25T19:08:43.990Z",
+ "transport": "twitter"
+}

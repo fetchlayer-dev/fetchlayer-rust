@@ -1,0 +1,24 @@
+{
+ "store": {
+  "domain": "weber.co.za",
+  "url": "https://weber.co.za"
+ },
+ "detection": {
+  "isWooCommerce": true,
+  "confidence": "high",
+  "dataSource": "catalog-api",
+  "availableDataSources": [
+   "catalog-api",
+   "content-api",
+   "product-pages"
+  ],
+  "evidence": [
+   {
+    "signal": "published-catalog",
+    "found": true,
+    "detail": "331 products published"
+   }
+  ]
+ },
+ "notes": []
+}

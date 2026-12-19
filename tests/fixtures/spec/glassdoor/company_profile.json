@@ -1,0 +1,23 @@
+{
+ "profile": {
+  "employerId": "671932",
+  "name": "Stripe",
+  "ratings": {
+   "overall": 4.1,
+   "cultureAndValues": 4.2,
+   "workLifeBalance": 3.6,
+   "compensationAndBenefits": 4.4,
+   "seniorManagement": 3.7
+  },
+  "reviewCount": 1284,
+  "ratedReviewCount": 912,
+  "ceoApprovalRate": 0.87,
+  "recommendToFriendRate": 0.79,
+  "businessOutlookRate": 0.68,
+  "ceo": {
+   "name": "Patrick Collison",
+   "title": "CEO"
+  }
+ },
+ "notes": []
+}

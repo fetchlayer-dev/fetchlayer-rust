@@ -1,0 +1,53 @@
+{
+ "resultType": "product-reviews",
+ "requestedUrl": "https://www.ebay.com/urw/product-reviews/27061041202?_ul=US",
+ "transport": "ebay",
+ "notes": [
+  "Reviews are listed in eBay's most relevant order, the only order eBay publishes them in."
+ ],
+ "product": {
+  "productId": "27061041202",
+  "title": "Skullcandy Crusher ANC 2 Bluetooth Wireless Headphones - Black (S6CAW-R740)",
+  "url": "https://www.ebay.com/p/27061041202",
+  "averageRating": 4.9,
+  "ratingCount": 27,
+  "reviewCount": 27,
+  "ratingDistribution": {
+   "1": 0,
+   "2": 0,
+   "3": 1,
+   "4": 1,
+   "5": 25
+  },
+  "aspects": [
+   {
+    "name": "Good sound quality",
+    "percent": 100
+   },
+   {
+    "name": "Comfortable",
+    "percent": 100
+   }
+  ]
+ },
+ "reviews": [
+  {
+   "reviewId": "10000000321829280",
+   "rating": 5,
+   "title": "Excellent headset. Better than JBL live6...",
+   "body": "Excellent headset. Better than JBL live660 NC .audio adjustments are such a great feature",
+   "author": "frankstro",
+   "publishedOn": "Nov 06, 2024",
+   "verifiedPurchase": true,
+   "condition": "new",
+   "soldBy": "jpop4me",
+   "helpfulCount": 1,
+   "notHelpfulCount": 0
+  }
+ ],
+ "reviewCount": 10,
+ "pagesScraped": 1,
+ "pagesRequested": 1,
+ "nextCursor": "eyJ2IjoxLCJwIjoyLCJvIjowLCJzIjoxMCwiYiI6ImVkOGIzOWQwNzJjZCJ9",
+ "hasNextPage": true
+}

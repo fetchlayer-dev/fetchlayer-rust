@@ -1,0 +1,64 @@
+{
+ "resultType": "seller-feedback",
+ "transport": "ebay",
+ "notes": [],
+ "seller": {
+  "username": "vipoutlet",
+  "feedbackScore": 963024,
+  "positivePercent": 97.2,
+  "memberSince": "Mar-12-02",
+  "location": "United States",
+  "storeUrl": "https://stores.ebay.com/vipoutlet",
+  "ratingsLastMonth": {
+   "positive": 90637,
+   "neutral": 628,
+   "negative": 1245
+  },
+  "ratingsLast6Months": {
+   "positive": 377786,
+   "neutral": 3448,
+   "negative": 7045
+  },
+  "ratingsLast12Months": {
+   "positive": 590119,
+   "neutral": 5959,
+   "negative": 14236
+  },
+  "detailedRatings": [
+   {
+    "name": "Accurate description",
+    "average": 4.4,
+    "count": 72587
+   },
+   {
+    "name": "Shipping speed",
+    "average": 4.9,
+    "count": 106637
+   }
+  ],
+  "totalFeedback": 1278373
+ },
+ "feedback": [
+  {
+   "feedbackId": "2732053565020",
+   "rating": "positive",
+   "comment": "Good quality OEM ink, $ & thank you.",
+   "from": "e***4",
+   "fromFeedbackScore": 2507,
+   "when": "Past month",
+   "itemTitle": "Epson T232 Combo High Yield Ink Cartridge - Black/Cyan/Magenta/Yellow",
+   "itemId": "134663833588",
+   "itemPrice": {
+    "amount": 32,
+    "currency": "USD"
+   },
+   "verifiedPurchase": true,
+   "automated": false
+  }
+ ],
+ "feedbackCount": 25,
+ "pagesScraped": 1,
+ "pagesRequested": 1,
+ "nextCursor": "eyJ2IjoxLCJwIjoyLCJvIjowLCJzIjoyNSwiYiI6Ijk0MGU1OWEwZTBmNyJ9",
+ "hasNextPage": true
+}

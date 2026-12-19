@@ -1,0 +1,32 @@
+{
+ "resultType": "company-profile",
+ "notes": [],
+ "profile": {
+  "domain": "hellofresh.com",
+  "displayName": "HelloFresh",
+  "trustScore": 4.2,
+  "reviewCount": 97539,
+  "reviewCountLast12Months": 21408,
+  "ratingDistribution": {
+   "total": 97539,
+   "oneStar": 9211,
+   "twoStar": 3044,
+   "threeStar": 4102,
+   "fourStar": 15880,
+   "fiveStar": 65302
+  },
+  "standing": {
+   "isClaimed": true,
+   "isCollectingReviews": true,
+   "replyPercentage": 92.4,
+   "consumerAlerts": []
+  },
+  "reviewLanguages": [
+   {
+    "isoCode": "en",
+    "displayName": "English",
+    "reviewCount": 74120
+   }
+  ]
+ }
+}

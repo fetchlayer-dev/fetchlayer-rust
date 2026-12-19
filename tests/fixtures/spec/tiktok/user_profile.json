@@ -1,0 +1,36 @@
+{
+ "transport": "tiktok",
+ "notes": [],
+ "pagesFetched": 1,
+ "profile": {
+  "id": "7664638705177150477",
+  "uniqueId": "nasa",
+  "nickname": "NASA",
+  "url": "https://www.tiktok.com/@nasa",
+  "signature": "Making the seemingly impossible, possible.✨",
+  "avatarUrl": "https://p19-common-sign.tiktokcdn-us.com/tos-useast5-avt-0068-tx/...",
+  "verified": true,
+  "privateAccount": false,
+  "createdAt": "2026-07-20T15:55:49.000Z",
+  "region": "US",
+  "isOrganization": true,
+  "bioLink": null,
+  "secUid": "MS4wLjABAAAAU9BRVzC8oCaegVnia8IbqWhPb_-dbU7s00Y3wS1_Nx8g5RUaYvyXrpejgjdxTwd6",
+  "stats": {
+   "followerCount": 1719888,
+   "followingCount": 23,
+   "heartCount": 8962614,
+   "videoCount": 45,
+   "friendCount": 17
+  },
+  "roundedStats": [],
+  "postingRegion": {
+   "code": "US",
+   "basis": "recent_videos",
+   "videosSampled": 20,
+   "videosWithRegion": 20,
+   "share": 0.95,
+   "computedAt": "2026-10-14T10:16:54.310Z"
+  }
+ }
+}

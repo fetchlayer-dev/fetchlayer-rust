@@ -1,0 +1,43 @@
+{
+ "requestedUrl": "https://www.google.com/search?q=open+source+crm&hl=en&gl=us&pws=0&safe=off",
+ "scrapedAt": "2026-09-15T20:59:30.000Z",
+ "transport": "google-search",
+ "notes": [],
+ "resultType": "rank-check",
+ "parameters": {
+  "query": "open source crm",
+  "country": "us",
+  "language": "en",
+  "location": null,
+  "device": "mobile",
+  "safeSearch": "off",
+  "timeRange": "any"
+ },
+ "target": {
+  "input": "github.com",
+  "match": "domain",
+  "host": "github.com",
+  "path": null,
+  "includeSubdomains": true
+ },
+ "found": true,
+ "position": 3,
+ "foundOnPage": 1,
+ "url": "https://github.com/SuiteCRM/SuiteCRM",
+ "matches": [
+  {
+   "position": 3,
+   "page": 1,
+   "pagePosition": 3,
+   "url": "https://github.com/SuiteCRM/SuiteCRM",
+   "title": "SuiteCRM - Open source CRM for the world"
+  }
+ ],
+ "otherAppearances": [],
+ "depthScanned": 9,
+ "depthRequested": 30,
+ "stoppedAtFirstMatch": true,
+ "endOfResults": false,
+ "serpPagesFetched": 1,
+ "pagesScraped": 1
+}

@@ -1,0 +1,39 @@
+{
+ "resultType": "videos",
+ "requestedUrl": "https://www.bing.com/videos/search?q=bun+javascript+runtime&mkt=en-US&setlang=en&cc=US&adlt=moderate",
+ "scrapedAt": "2026-09-15T21:19:34.491Z",
+ "transport": "bing",
+ "notes": [],
+ "query": "bun javascript runtime",
+ "market": "en-US",
+ "country": "US",
+ "language": "en",
+ "safeSearch": "moderate",
+ "videos": [
+  {
+   "position": 1,
+   "title": "Bun Tutorial – JavaScript Runtime (Node.js Alternative) [Full Course]",
+   "url": "https://www.youtube.com/watch?v=eTB0UCDnMQo",
+   "publisher": "YouTube",
+   "channel": "freeCodeCamp.org",
+   "duration": "1:07:54",
+   "age": "Oct 12, 2023",
+   "views": "92.6K views",
+   "thumbnailUrl": "https://th.bing.com/th/id/OMB2.xqE4wfJqJBtF3w_1786540526?pid=2.1"
+  },
+  {
+   "position": 2,
+   "title": "Bun Crash Course | JavaScript Runtime, Bundler & Transpiler",
+   "url": "https://www.youtube.com/watch?v=U4JVw8K19uY",
+   "publisher": "YouTube",
+   "channel": "Traversy Media",
+   "duration": "40:19",
+   "age": "Sep 18, 2023",
+   "views": "83K views",
+   "thumbnailUrl": "https://th.bing.com/th/id/OMB1.ac55ejKFgPPuYw_1763657184?pid=2.1"
+  }
+ ],
+ "videoCount": 10,
+ "pagesScraped": 1,
+ "hasMore": true
+}

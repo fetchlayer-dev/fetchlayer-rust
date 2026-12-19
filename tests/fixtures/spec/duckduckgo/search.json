@@ -1,0 +1,60 @@
+{
+ "resultType": "search",
+ "requestedUrl": "https://duckduckgo.com/?q=open+source+crm&kl=us-en&kp=-1",
+ "scrapedAt": "2026-09-15T19:47:52.280Z",
+ "transport": "duckduckgo",
+ "notes": [],
+ "query": "open source crm",
+ "region": "us-en",
+ "safeSearch": "moderate",
+ "timeRange": "any",
+ "results": [
+  {
+   "position": 1,
+   "page": 1,
+   "title": "Best Open Source CRM Software for 2026: Top 8 Picks Reviewed",
+   "url": "https://crm.org/crmland/open-source-crm",
+   "displayedUrl": "crm.org/crmland/open-source-crm",
+   "domain": "crm.org",
+   "snippet": "Open source CRMs give you full control over your data, workflows, and hosting. We reviewed 8 top tools for flexibility, control, and cost-saving features—perfect for teams that like to self-host. Read more!",
+   "date": "2026-01-19T00:00:00"
+  },
+  {
+   "position": 2,
+   "page": 1,
+   "title": "9 Best Open Source CRMs Of 2026 - Forbes Advisor",
+   "url": "https://www.forbes.com/advisor/business/software/best-open-source-crm/",
+   "displayedUrl": "www.forbes.com/advisor/business/software/best-open-source-crm/",
+   "domain": "www.forbes.com",
+   "snippet": "In this roundup, you’ll learn about the best open source CRM software options. We’ll discuss features, costs and what to look for when choosing CRM software.",
+   "date": "2026-02-09T00:00:00"
+  },
+  {
+   "position": 3,
+   "page": 1,
+   "title": "10 Best Open Source CRM Software Reviewed In 2026",
+   "url": "https://croclub.com/tools/best-open-source-crm-software/",
+   "displayedUrl": "croclub.com/tools/best-open-source-crm-software/",
+   "domain": "croclub.com",
+   "snippet": "Discover the best open source CRM software for your team. Compare features, pros & cons, prices, and more in my complete guide.",
+   "date": "2026-08-03T00:00:00"
+  }
+ ],
+ "resultCount": 10,
+ "ads": [
+  {
+   "page": 1,
+   "title": "Top 10 CRM Tools - Free List of the Top Products",
+   "url": "https://www.capterra.com/sem-compare-b/customer-relationship-management-software/",
+   "domain": "capterra.com",
+   "displayedUrl": "capterra.com",
+   "snippet": "No Matter Your Mission, Get The Right CRM Tools To Accomplish It. Easily Find The CRM Tools You’re Looking For w/ Our Comparison Grid."
+  }
+ ],
+ "zeroClick": null,
+ "endOfResults": false,
+ "pagesScraped": 1,
+ "pagesRequested": 1,
+ "nextCursor": "flc1.q3Vb8kXo2nR0tYpLzW4mHc7sJd…",
+ "hasNextPage": true
+}

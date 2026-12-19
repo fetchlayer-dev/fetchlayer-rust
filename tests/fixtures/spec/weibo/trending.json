@@ -1,0 +1,22 @@
+{
+ "transport": "weibo",
+ "skippedRecords": [],
+ "scrapedAt": "2026-10-15T15:24:48.000Z",
+ "notes": [
+  "2 paid placements were left out; includePromoted: true includes them."
+ ],
+ "pagesFetched": 1,
+ "topics": [
+  {
+   "rank": 1,
+   "word": "深圳全市全天禁鸣喇叭5年",
+   "heat": 1095555,
+   "category": "民生新闻",
+   "label": "新",
+   "onListSince": "2026-10-15T14:55:22.000Z",
+   "searchUrl": "https://s.weibo.com/weibo?q=%23%E6%B7%B1%E5%9C%B3%E5%85%A8%E5%B8%82%E5%85%A8%E5%A4%A9%E7%A6%81%E9%B8%A3%E5%96%87%E5%8F%AD5%E5%B9%B4%23",
+   "isPromoted": false
+  }
+ ],
+ "topicCount": 50
+}

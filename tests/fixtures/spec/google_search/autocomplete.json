@@ -1,0 +1,20 @@
+{
+ "requestedUrl": "https://www.google.com/search?q=fetchla&hl=en&gl=us",
+ "scrapedAt": "2026-09-15T20:59:28.301Z",
+ "transport": "google-search",
+ "notes": [],
+ "resultType": "autocomplete",
+ "query": "fetchla",
+ "country": "us",
+ "language": "en",
+ "suggestions": [
+  "fetchlands",
+  "fetchlands mtg",
+  "fetchlands scryfall",
+  "fetchland prices",
+  "fetchlands list",
+  "fetchlab",
+  "fetchlayer",
+  "fetchlands moxfield"
+ ]
+}

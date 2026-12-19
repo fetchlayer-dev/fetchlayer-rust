@@ -1,0 +1,127 @@
+{
+ "transport": "airbnb",
+ "notes": [],
+ "pagesFetched": 1,
+ "listing": {
+  "id": "33579922",
+  "url": "https://www.airbnb.com/rooms/33579922",
+  "title": "Chiado chic 2 bedroom 2 bathroom apt, top location",
+  "propertyType": "APARTMENT",
+  "roomType": "ENTIRE_HOME",
+  "personCapacity": 5,
+  "descriptionHtml": "Situated on Rua da Misericórdia, linking the vibrant neighborhoods of Chiado and Principe Real, my apartment features 2 bedrooms and 2 bathrooms. …",
+  "location": {
+   "area": "Lisbon",
+   "coordinates": {
+    "latitude": 38.7132,
+    "longitude": -9.14376
+   },
+   "isExactLocation": false
+  },
+  "rating": {
+   "average": 4.95,
+   "count": 465,
+   "categories": [
+    {
+     "category": "ACCURACY",
+     "average": 4.95
+    },
+    {
+     "category": "CLEANLINESS",
+     "average": 4.91
+    },
+    {
+     "category": "CHECKIN",
+     "average": 4.95
+    },
+    {
+     "category": "LOCATION",
+     "average": 4.97
+    },
+    {
+     "category": "COMMUNICATION",
+     "average": 4.97
+    },
+    {
+     "category": "VALUE",
+     "average": 4.87
+    }
+   ]
+  },
+  "host": {
+   "id": "RGVtYW5kVXNlcjoyNTMwMjk0Mzc=",
+   "name": "Mario",
+   "profilePictureUrl": "https://a0.muscache.com/im/pictures/user/User/original/85aa5987-1821-473e-bdd6-1fcc95bc794d.jpeg",
+   "isSuperhost": true,
+   "isVerified": true,
+   "rating": {
+    "average": 4.95,
+    "count": 465
+   },
+   "yearsHosting": 7,
+   "monthsHosting": 5,
+   "responseRate": "Response rate: 100%",
+   "responseTime": "Responds within an hour",
+   "stats": [
+    {
+     "label": "Reviews",
+     "value": "465"
+    },
+    {
+     "label": "Rating",
+     "value": "4.95"
+    },
+    {
+     "label": "Years hosting",
+     "value": "7"
+    }
+   ],
+   "highlights": [
+    "Born in the 60s",
+    "Favorite song in high school: The Logical Song - Supertramp"
+   ]
+  },
+  "amenities": [
+   {
+    "title": "Kitchen",
+    "available": true,
+    "group": null
+   },
+   {
+    "title": "Fast wifi – 232 Mbps",
+    "available": true,
+    "group": null
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://a0.muscache.com/im/pictures/6ae6f001-a512-474b-96ce-bd7852242a3e.jpg",
+    "caption": null
+   }
+  ],
+  "highlights": [],
+  "price": {
+   "total": {
+    "amount": 1245,
+    "currency": "USD",
+    "formatted": "$1,245"
+   },
+   "originalTotal": null,
+   "perNight": {
+    "amount": 301.93,
+    "currency": "USD",
+    "formatted": "$301.93"
+   },
+   "nights": 4,
+   "taxesAndFees": {
+    "amount": 36.7,
+    "currency": "USD",
+    "formatted": "$36.70"
+   },
+   "qualifier": "total",
+   "note": "Pay $0 today with no extra fees."
+  },
+  "checkIn": "2027-01-19",
+  "checkOut": "2027-01-23"
+ }
+}

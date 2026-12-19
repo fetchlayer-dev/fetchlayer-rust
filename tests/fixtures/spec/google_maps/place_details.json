@@ -1,0 +1,70 @@
+{
+ "entityType": "gmaps-place-details",
+ "placeIdOrUrl": "0x47e61d19ca7ae2bd:0x57faf8cb6310e660",
+ "language": "en",
+ "country": "US",
+ "place": {
+  "placeId": "ChIJveJ6yhkd5kcRYOYQY8v4-lc",
+  "featureId": "0x47e61d19ca7ae2bd:0x57faf8cb6310e660",
+  "cid": "6339652977901495904",
+  "name": "Disneyland Paris",
+  "category": "Theme park",
+  "categories": [
+   "Theme park",
+   "Amusement center",
+   "Amusement park",
+   "Country club"
+  ],
+  "address": "Bd de Parc, 77700 Coupvray, France",
+  "addressComponents": {
+   "neighborhood": null,
+   "street": "Bd de Parc",
+   "city": "Coupvray",
+   "postalCode": "77700",
+   "state": null,
+   "countryCode": "FR"
+  },
+  "coordinates": {
+   "latitude": 48.8673858,
+   "longitude": 2.7835929999999998
+  },
+  "plusCode": "8FW4VQ8M+XC",
+  "phone": "+33 9 69 32 60 66",
+  "phoneInternational": "+33969326066",
+  "website": "https://www.disneylandparis.com/",
+  "rating": 4.5,
+  "reviewCount": 325039,
+  "priceLevel": null,
+  "openingHours": [
+   {
+    "day": "Monday",
+    "hours": [
+     "9:30 AM–9 PM"
+    ]
+   },
+   {
+    "day": "Tuesday",
+    "hours": [
+     "9:30 AM–9 PM"
+    ]
+   }
+  ],
+  "currentStatus": "Closed · Opens 9:30 AM Wed",
+  "openNow": false,
+  "businessStatus": "OPERATIONAL",
+  "timezone": "Europe/Paris",
+  "googleMapsUrl": "https://www.google.com/maps/place/?q=place_id:ChIJveJ6yhkd5kcRYOYQY8v4-lc",
+  "thumbnailUrl": "https://lh3.googleusercontent.com/gps-cs-s/AHRPTWltJ2lrutCf4…",
+  "description": "Theme park complex featuring family-friendly rides, shows and costumed characters, plus hotels.",
+  "attributes": {
+   "Accessibility": [
+    "Wheelchair accessible entrance",
+    "Wheelchair accessible parking lot",
+    "Wheelchair accessible restroom",
+    "Wheelchair accessible seating"
+   ]
+  }
+ },
+ "pagesScraped": 1,
+ "scrapedAt": "2026-09-15T21:17:19.663Z"
+}

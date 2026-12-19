@@ -1,0 +1,35 @@
+{
+ "transport": "weibo",
+ "skippedRecords": [],
+ "scrapedAt": "2026-10-15T15:24:49.000Z",
+ "notes": [],
+ "pagesFetched": 1,
+ "profile": {
+  "id": "1642634100",
+  "screenName": "新浪科技",
+  "url": "https://weibo.com/u/1642634100",
+  "handle": "sinatech",
+  "description": "新浪科技是中国最有影响力的TMT产业资讯及数码产品服务平台。",
+  "gender": "male",
+  "location": "北京 海淀区",
+  "ipLocation": null,
+  "createdAt": "2009-08-28T13:07:40.000Z",
+  "verified": true,
+  "verifiedType": 3,
+  "verifiedReason": "新浪科技官方微博",
+  "company": "新浪网技术（中国）有限公司",
+  "creditLevel": "阳光信用极好",
+  "activitySummary": "昨日发博48，阅读数100万+，互动数8508",
+  "stats": {
+   "followers": 23800264,
+   "followersText": "2380万",
+   "following": 2702,
+   "posts": 266314,
+   "totalInteractions": 279672788,
+   "totalReposts": 26206649,
+   "totalComments": 21401734,
+   "totalLikes": 232064405,
+   "videoPlays": null
+  }
+ }
+}

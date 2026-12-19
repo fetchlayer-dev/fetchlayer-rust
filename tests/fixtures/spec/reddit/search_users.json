@@ -1,0 +1,17 @@
+{
+ "listingType": "search-users",
+ "query": "spez",
+ "items": [
+  {
+   "username": "spez",
+   "displayName": "spez",
+   "descriptionText": "Reddit profile description.",
+   "url": "https://www.reddit.com/user/spez/",
+   "metaText": "Reddit user"
+  }
+ ],
+ "itemCount": 1,
+ "pagesRequested": 1,
+ "pagesScraped": 1,
+ "transport": "reddit"
+}

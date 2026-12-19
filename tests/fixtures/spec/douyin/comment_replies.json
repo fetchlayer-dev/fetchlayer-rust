@@ -1,0 +1,32 @@
+{
+ "transport": "douyin",
+ "fetchedAt": "2026-10-16T09:00:00.000Z",
+ "notes": [
+  "Replies are a flat list; replyTo names the reply each one answers, and is null when it answers the comment itself."
+ ],
+ "videoId": "7665908051974704410",
+ "commentId": "7666958298617054001",
+ "totalReplies": 9,
+ "replies": [
+  {
+   "id": "7667152618309780261",
+   "text": "我说的这些都是常识…",
+   "createdAt": "2026-07-27T08:00:00.000Z",
+   "likes": 14,
+   "replyCount": null,
+   "ipLocation": "浙江",
+   "author": {
+    "uid": "3654426877240749",
+    "secUid": "MS4wLjABAAAA…",
+    "nickname": "喜欢丑的",
+    "followerCount": null
+   },
+   "replyTo": "7666988496317629190"
+  }
+ ],
+ "replyCount": 9,
+ "skippedRecords": [],
+ "pagesFetched": 1,
+ "hasMore": false,
+ "cursor": null
+}

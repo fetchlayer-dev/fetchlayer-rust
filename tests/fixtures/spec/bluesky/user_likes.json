@@ -1,0 +1,28 @@
+{
+ "transport": "bluesky",
+ "notes": [
+  "1 liked post is not available (deleted, or not returned by Bluesky); its post is null."
+ ],
+ "excludedCount": 0,
+ "user": {
+  "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+  "handle": "bsky.app",
+  "displayName": "Bluesky",
+  "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+  "url": "https://bsky.app/profile/bsky.app",
+  "isVerified": false,
+  "labels": [],
+  "loggedOutVisibility": "public",
+  "createdAt": "2023-04-12T04:53:57.057Z"
+ },
+ "likeCount": 5,
+ "likes": [
+  {
+   "likedAt": "2026-11-24T01:16:42.997Z",
+   "postUri": "at://did:plc:example/app.bsky.feed.post/3lexample",
+   "post": null
+  }
+ ],
+ "nextCursor": "eyJ2IjoxLCJrIjoidXNlci1saWtlcyIsInMi…",
+ "hasMore": true
+}

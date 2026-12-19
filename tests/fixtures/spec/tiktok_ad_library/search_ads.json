@@ -1,0 +1,28 @@
+{
+ "adCount": 30,
+ "totalMatches": 412,
+ "pagesScraped": 1,
+ "hasNextPage": true,
+ "notes": [],
+ "ads": [
+  {
+   "adId": "1874672994333698",
+   "adLibraryUrl": "https://library.tiktok.com/ads/detail/?ad_id=1874672994333698",
+   "isActive": true,
+   "firstShownDate": "2026-08-27",
+   "lastShownDate": "2026-09-17",
+   "estimatedAudience": "10K-100K",
+   "advertiser": {
+    "advertiserId": "6876500792975557378",
+    "name": "SAMSUNG ELECTRONICS (UK) LIMITED",
+    "registeredLocation": "United Kingdom",
+    "accountUsername": "samsunguk"
+   },
+   "creative": {
+    "title": "Share across different devices with ease. Quick Share makes sharing easy and seamless.",
+    "callToAction": "Shop now",
+    "mediaType": "video"
+   }
+  }
+ ]
+}

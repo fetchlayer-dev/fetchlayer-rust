@@ -1,0 +1,11 @@
+{
+ "kind": "search",
+ "jobId": null,
+ "searchUrl": "https://www.upwork.com/nx/search/jobs/?q=python",
+ "query": "python",
+ "notes": [
+  "Use the job search capability with this searchUrl."
+ ],
+ "transport": "upwork",
+ "pagesFetched": 0
+}

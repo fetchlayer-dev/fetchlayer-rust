@@ -1,0 +1,41 @@
+{
+ "transport": "goodreads",
+ "notes": [
+  "Goodreads lists 15 of the series' 17 works on its series page."
+ ],
+ "id": 66175,
+ "url": "https://www.goodreads.com/series/66175",
+ "title": "Middle Earth Series",
+ "subtitle": "4 primary works • 17 total works",
+ "description": "See also:\n* Unfinished Tales\n* The History of Middle-Earth\n\nThe Lord of the Rings is an epic high fantasy trilogy written by English philologist and University of Oxford professor J.R.R. Tolkien. The story began as a seq…",
+ "descriptionHtml": "See also:<br />* <a href=\"https://www.goodreads.com/series/58079-unfinished-tales\" rel=\"nofollow noopener\">Unfinished Tales</a><br />* <a href=\"https://www.goodreads.com/series/45924-the-history-of-middle-earth\" rel=\"nof…",
+ "primaryWorks": 4,
+ "totalWorks": 17,
+ "books": [
+  {
+   "id": 7332,
+   "workId": 4733799,
+   "title": "The Silmarillion",
+   "url": "https://www.goodreads.com/book/show/7332.The_Silmarillion",
+   "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1610045590i/7332._SX120_.jpg",
+   "authors": [
+    {
+     "id": 656983,
+     "name": "J.R.R. Tolkien",
+     "url": "https://www.goodreads.com/author/show/656983.J_R_R_Tolkien",
+     "isGoodreadsAuthor": false
+    }
+   ],
+   "rating": {
+    "average": 4.04,
+    "count": 352215,
+    "reviewCount": 17641
+   },
+   "firstPublishedYear": 1977,
+   "pages": 386,
+   "editionsCount": 4,
+   "position": "0.5",
+   "previewUrl": null
+  }
+ ]
+}

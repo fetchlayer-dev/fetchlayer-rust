@@ -1,0 +1,37 @@
+{
+ "resultType": "rank-check",
+ "requestedUrl": "https://www.bing.com/search?q=reddit+api&setlang=en&cc=US&mkt=en-US&adlt=moderate",
+ "scrapedAt": "2026-09-15T21:19:53.823Z",
+ "transport": "bing",
+ "notes": [
+  "Stopped after the first page containing the target; set allMatches to scan the full depth."
+ ],
+ "query": "reddit api",
+ "market": "en-US",
+ "country": "US",
+ "language": "en",
+ "safeSearch": "moderate",
+ "timeRange": "any",
+ "device": "desktop",
+ "target": {
+  "input": "fetchlayer.dev",
+  "type": "domain",
+  "value": "fetchlayer.dev",
+  "includeSubdomains": true
+ },
+ "found": true,
+ "position": 124,
+ "matches": [
+  {
+   "position": 124,
+   "url": "https://fetchlayer.dev/blog/reddit-api-closed-2026",
+   "title": "Reddit API Shut Down in 2026: What Still Works | FetchLayer",
+   "page": 10
+  }
+ ],
+ "depth": 200,
+ "depthScanned": 125,
+ "serpPagesFetched": 10,
+ "endOfResults": false,
+ "pagesScraped": 1
+}

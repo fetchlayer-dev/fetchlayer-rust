@@ -1,0 +1,71 @@
+{
+ "query": "mechanical keyboard",
+ "marketplace": "com",
+ "totalResults": 13601,
+ "products": [
+  {
+   "asin": "B0CLLHSWRL",
+   "title": "AULA F99 Wireless Mechanical Keyboard, Tri-Mode BT5.0/2.4GHz/USB-C Hot Swappable Custom Keyboard",
+   "url": "https://www.amazon.com/dp/B0CLLHSWRL",
+   "price": {
+    "amount": 68.99,
+    "currency": "USD",
+    "display": "$68.99"
+   },
+   "listPrice": {
+    "amount": 78.84,
+    "currency": "USD",
+    "display": "$78.84"
+   },
+   "rating": {
+    "average": 4.5,
+    "count": 3147
+   },
+   "image": "https://m.media-amazon.com/images/I/61mB8mL33pL._AC_UY218_.jpg",
+   "sponsored": true,
+   "position": 1,
+   "page": 1
+  },
+  {
+   "asin": "B0CQ2L9PCB",
+   "title": "RK ROYAL KLUDGE S98 Wireless Mechanical Keyboard w/Smart Display & Knob",
+   "url": "https://www.amazon.com/dp/B0CQ2L9PCB",
+   "price": {
+    "amount": 74.99,
+    "currency": "USD",
+    "display": "$74.99"
+   },
+   "listPrice": {
+    "amount": 89.99,
+    "currency": "USD",
+    "display": "$89.99"
+   },
+   "rating": {
+    "average": 4.4,
+    "count": 1666
+   },
+   "image": "https://m.media-amazon.com/images/I/61g03L1eB1L._AC_UY218_.jpg",
+   "sponsored": true,
+   "position": 2,
+   "page": 1
+  }
+ ],
+ "productCount": 19,
+ "pagesScraped": 1,
+ "hasNextPage": true,
+ "nextCursor": "eyJ2IjoxLCJtYXJrZXRw…",
+ "appliedFilters": {
+  "department": null,
+  "minPrice": null,
+  "maxPrice": 100,
+  "minRating": null,
+  "sortBy": "relevance"
+ },
+ "deliveryLocation": {
+  "postalCode": "10001",
+  "label": "New York 10001"
+ },
+ "notes": [],
+ "transport": "amazon",
+ "scrapedAt": "2026-09-12T22:18:21.972Z"
+}

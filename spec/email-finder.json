@@ -1,0 +1,678 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Email Finder API",
+  "version": "1.0.0",
+  "description": "Find the public contact email a website, social profile or YouTube channel publishes. Confidence is graded on where an address was published rather than on what it ends in, so an address the target did not publish on its own pages never grades high. A target that publishes nothing answers NO_EMAIL_LISTED — a successful answer — while a target that could not be read at all answers 503."
+ },
+ "servers": [
+  {
+   "url": "https://api.fetchlayer.dev/email-finder"
+  }
+ ],
+ "security": [
+  {
+   "BearerAuth": []
+  }
+ ],
+ "components": {
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "description": "Every error, on every route. Branch on code and retryable rather than on the text; on a 5xx the text is generic. MCP tool errors carry the same fields in structuredContent, and as a JSON text block.",
+    "properties": {
+     "error": {
+      "type": "string",
+      "description": "What went wrong, in words. For a 400, what to change."
+     },
+     "status": {
+      "type": "integer",
+      "description": "The HTTP status, repeated in the body."
+     },
+     "code": {
+      "type": "string",
+      "description": "The kind of error, stable: invalid_input, unauthorized, insufficient_credits, forbidden, not_found, expired, quota_exceeded, spend_cap_reached, cancelled, time_limit, temporarily_unavailable, posts_unavailable, account_restricted, search_limited, accounts_unavailable, search_unavailable, results_not_ready, follow_up_not_sent, store_unreachable, upstream_error, target_blocked, target_error, internal_error, tool_error. A platform may add its own; more may be added. Treat a code you do not recognise by its retryable flag."
+     },
+     "retryable": {
+      "type": "boolean",
+      "description": "Whether asking again can succeed."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "This request’s id, the same as the X-Request-Id header every response carries. Quote it when reporting a problem."
+     },
+     "missing": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "With invalid_input when the request's parameters are refused before the request runs: the parameters that were missing. Always present on those errors, empty when nothing was missing."
+     }
+    },
+    "required": [
+     "error",
+     "code",
+     "retryable",
+     "requestId"
+    ]
+   }
+  },
+  "securitySchemes": {
+   "BearerAuth": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "API Key",
+    "description": "Send your FetchLayer key as Authorization: Bearer ss-your-key."
+   }
+  }
+ },
+ "paths": {
+  "/find-email": {
+   "post": {
+    "operationId": "find-email",
+    "tags": [
+     "Lookup"
+    ],
+    "summary": "Find a contact email",
+    "description": "Find the public contact email a target publishes. `target` is a website (`python.org`), a social profile URL (`https://x.com/naval`), a YouTube channel (`https://www.youtube.com/@mkbhd`), or a MakerWorld designer or Product Hunt maker profile URL (`makerworld.com/@acme`, `producthunt.com/@acme`). **`NO_EMAIL_LISTED` is a successful answer, not a failure.** It means the search ran and the target publishes no readable address — and that is the common case for big, well-run companies, not the exception: github.com, g2.com and ticketmaster.com all answer this way, each with a note naming every stage that was checked. Stripe publishes a support portal rather than an address. The failure case has its own status: a target that could not be read right now is a **503** — indeed.com returned one in 6.2s, with `{\"error\":\"the target could not be read right now, please retry\"}`. A website that does not exist or does not respond at all (no such domain, or no connection over https or http) is a **404**: do not retry it as is. That separation is what makes a \"no\" worth trusting: retry the 503, and take the `NO_EMAIL_LISTED` as the answer it is. **`confidence` says who published the address, not whether the mailbox exists.** `high` means the target published it on its own pages, on its own domain. No mailbox is ever checked, so any address, `high` included, can bounce; `mailDomain` says whether the address's domain accepts mail at all, and an address whose domain publishes no mail server is `low`. **`confidence` is gated on provenance, not on the domain.** An address the target did not publish on its own pages can never grade `high`, however right the domain looks. Measured: `python.org` returned `psf@python.org` from the target's own /about page at **high**; `stripe.com` returned an address that really is `@stripe.com`, found on a Play Store listing, at **medium** — on the right domain and still not high, because Stripe did not publish it there. The rule exists because a lookup once returned `jane.diaz@stripe.com` at high confidence: Stripe's own fictional demo persona from their checkout mock-ups, a plausible address on a perfect domain belonging to nobody. Grading on where an address was published rather than on what it ends in is what stops that class of answer. Read `emailSource`, `sourceUrl`, `onTargetDomain` and `offDomain` alongside the grade rather than the grade alone. An address on a different domain from the one looked up (www and other subdomains ignored; an address on example.com returned for example.ai) is never `high`, even when the target publishes it on its own pages: it is at most `medium`, and `low` when its domain publishes no mail server or that could not be checked. The notes name both domains. When the looked-up domain publishes its own address, that one is preferred over an address on a sister domain. **The response says what it looked at.** `searched[]` lists the stages that ran, `incomplete[]` lists any that could not finish, and `complete` summarises the two — so a partial answer is always distinguishable from a failed one, and from a whole one. **Which inputs are strong:** websites and YouTube channels. Every website and YouTube target measured returned a complete answer. Social lookups are supported, can take longer, and may return a partial result, which the response marks as incomplete — the one partial observed was `https://x.com/paulg` at 95.8s, with `complete: false` and `incomplete: [\"web-search\"]`. **Changed 2026-12-08 (MakerWorld and Product Hunt creators):** a MakerWorld designer URL or a Product Hunt user URL is looked up as the creator (`targetKind` makerworld or producthunt): their bio, the sites and profiles they list (website, link-in-bio pages, social profiles, a linked YouTube channel's video descriptions, a GitHub profile), then publicly indexed pages naming them; a Product Hunt maker with no website of their own, the websites of up to two products they made. The platform's own contact pages are never read (before, a MakerWorld profile was read as a website and answered the platform's own inbox, and a Product Hunt profile could not be read). A profile that does not exist is a 404. **Changed 2026-12-01 (YouTube channels):** among the websites a channel links, the creator's own (its domain spells the creator's name or handle, or its link says business, contact or official) is read before sponsors, shops and partners. An address from another brand's site is the answer only when nothing of the creator's own is found, and is then `low`, with a note naming the site. An address published on the creator's own website is now `medium` (was `low`), with `onTargetDomain: true` and the note \"This address is published on the creator's own site, <domain>.\" Website and profile lookups are unchanged. **Changed 2026-11-18:** every answer reports `mailDomain` (whether the address's domain publishes a mail server), and an address whose domain publishes no mail server is now `low`, on the looked-up domain or not. `confidence` has always meant who published the address, never that the mailbox exists. **Changed 2026-11-17:** off-domain answers are flagged with `offDomain` and graded down — no longer `high` even when the target published them; at most `medium`, `low` when the domain publishes no mail server — and the looked-up domain's own address is preferred over a sister domain's. Each `alternatives` entry carries the same `offDomain` flag. Answers on the domain you looked up are unchanged. **Latency** is driven by how far a target pushes the search rather than by the kind of target alone, so it does not sort neatly by input type: 9.5s to 101.6s measured for a 200 (websites 9.5-101.6s, YouTube 50.9-77.6s, social 19.6-95.8s). Budget timeouts against the top of that range. **Billing: one credit per completed lookup, including a `NO_EMAIL_LISTED`.** The same work runs either way — the same pages are fetched, the same stages run — and what you are paying for is the search, not the address. `pagesCrawled` (1 to 65 across the set measured) is there so the size of a search is visible; it prices nothing.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "target": {
+          "type": "string",
+          "description": "A website (python.org), a social profile URL (https://x.com/naval), a YouTube channel (https://www.youtube.com/@mkbhd), or a MakerWorld designer or Product Hunt maker profile URL (makerworld.com/@acme, producthunt.com/@acme). A bare domain is fine."
+         },
+         "format": {
+          "type": "string",
+          "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+          "example": "json"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "target"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "target": "python.org"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "transport": {
+           "type": "string",
+           "description": "The data source: always the platform id, \"email-finder\"."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats you can act on, in plain language: which stages were checked and found nothing, that an address came from somewhere other than the target's own pages, or that a stage could not be finished in the time available."
+          },
+          "pagesFetched": {
+           "type": "number",
+           "description": "What the request is billed at: 1 on every completed lookup, including a NO_EMAIL_LISTED; 0 on /resolve-target. It is a billing figure, not the number of pages checked — that is `pagesCrawled`."
+          },
+          "input": {
+           "type": "string",
+           "description": "The target exactly as you sent it."
+          },
+          "normalizedInput": {
+           "type": "string",
+           "description": "The target after normalisation."
+          },
+          "targetKind": {
+           "type": "string",
+           "description": "What the target was taken to be: website, social, youtube, makerworld, producthunt."
+          },
+          "resolvedUrl": {
+           "type": "string",
+           "description": "The page the search started from. For a YouTube channel this is its /about page."
+          },
+          "entityName": {
+           "type": "string",
+           "description": "The name of whatever the target turned out to be, where one could be read. Null on an X profile, which publishes none to this reader."
+          },
+          "entityHandle": {
+           "type": "string",
+           "description": "The handle, on a social or YouTube target, e.g. \"@mkbhd\"."
+          },
+          "email": {
+           "type": "string",
+           "description": "The address found, or null on a NO_EMAIL_LISTED. When several addresses are published, a general inbox is returned over a support inbox, and press, legal, privacy, abuse, jobs, affiliate, partner and marketing inboxes only when nothing else is published (then confidence is capped at medium, with a note). The others come back in alternatives. Markdown output adds an Other published addresses section with the same entries."
+          },
+          "emailSource": {
+           "type": "string",
+           "description": "Where it was found: \"website\" (the target's own pages) or \"web-search\" (a page elsewhere naming the target). This, not the domain, is what caps `confidence`."
+          },
+          "sourceUrl": {
+           "type": "string",
+           "description": "The exact page the address was read off, so any grade can be checked by hand."
+          },
+          "alternatives": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+             "email": {
+              "type": "string",
+              "description": "The address."
+             },
+             "inbox": {
+              "type": "string",
+              "description": "What kind of inbox it is: general (a shared first-contact inbox such as hello, contact, info or sales), support (a support or community inbox), personal (a named person's address), platform (an inbox for one product or platform, such as android@, ios@ or api@), or special-purpose (privacy, legal, press, jobs, affiliate or marketing)."
+             },
+             "sourceUrl": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "The page the address was read from."
+             },
+             "offDomain": {
+              "type": [
+               "boolean",
+               "null"
+              ],
+              "description": "Same meaning as the answer’s offDomain: true when this address’s domain is not the domain that was looked up (www and other subdomains ignored), false when it is on it, null when the target was a profile rather than a website. Optional. It is measured against the domain as given, so it can be true for an address on the site the lookup resolved to, such as hello@example.com for example.ai."
+             },
+             "onTargetDomain": {
+              "type": "boolean",
+              "description": "Whether the address sits on the target's own host."
+             }
+            }
+           },
+           "description": "Other addresses the target publishes, best first, never including email; at most 5, and an empty list when there are none. Held to the same rules as email: an address that does not belong to the target is never listed. Clients reading only email are unaffected."
+          },
+          "confidence": {
+           "type": "string",
+           "description": "high, medium, low, or null on a NO_EMAIL_LISTED. Gated on provenance and domain: only an address the target published on its own pages, on the domain that was looked up, can reach \"high\". It describes who published the address, never whether the mailbox exists: no mailbox is checked, so a high address can still bounce. An address whose domain publishes no mail server (mailDomain no-mail) is \"low\". For a YouTube channel, an address published on the creator's own website (a site the channel links whose domain spells the creator's name or handle, or whose link says business, contact or official) is \"medium\"; an address from another brand's site the channel links (a sponsor, shop or partner) is \"low\", and only when no address of the creator's own was found. For a MakerWorld or Product Hunt creator, an address in the bio on a domain the creator lists is \"high\"; a webmail address the creator publishes is \"medium\"; an address on a site the creator lists is \"medium\", with a note naming the site (a made product's site may reach the product's team rather than the maker)."
+          },
+          "offDomain": {
+           "type": [
+            "boolean",
+            "null"
+           ],
+           "description": "True when the address’s domain is not the domain that was looked up (www and other subdomains ignored), for example an address on example.com returned for example.ai; false when it is on the looked-up domain. Null when no address was found, or when the target was a profile rather than a website. An off-domain address is never graded high (see confidence), and the notes name both domains."
+          },
+          "mailDomain": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Whether the address's domain publishes a mail server: accepts-mail, no-mail (confidence is then low, with a note), or unknown (it could not be confirmed). null when no address was found. About the domain only: whether the mailbox itself exists is never checked, so an accepts-mail address can still bounce. Optional and additive (since 2026-11-18)."
+          },
+          "onTargetDomain": {
+           "type": "boolean",
+           "description": "Whether the address sits on the target's own domain. For a YouTube channel that is the creator's own website's domain, not youtube.com: an address published on it is true, with the note \"This address is published on the creator's own site, <domain>.\" and a \"medium\" grade (`@mkbhd` returned `contact@support.mkbhd.com` that way). An address from another brand's site the channel links is false, \"low\", with a note naming the site; `sourceUrl` says where it was published. For a MakerWorld or Product Hunt creator it means on a domain the creator lists."
+          },
+          "status": {
+           "type": "string",
+           "description": "EMAIL_FOUND or NO_EMAIL_LISTED. Both are successful answers — the failure case is a 503."
+          },
+          "searched": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "The stages that ran, e.g. landing-page, website-pages, linked-social-profiles, web-search, and on a YouTube target recent-video-descriptions."
+          },
+          "incomplete": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Stages that started but could not be finished. Empty on a whole answer."
+          },
+          "complete": {
+           "type": "boolean",
+           "description": "The one-field summary of the two lists above. **Read this rather than inferring wholeness from the elapsed time.** False means some of the search did not run, and the note says which and why."
+          },
+          "pagesCrawled": {
+           "type": "number",
+           "description": "How many pages the search actually read — 1 to 65 across the set measured. Transparency only: it prices nothing, and `pagesFetched` is the billing figure."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "When the lookup ran, ISO 8601."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "transport": "email-finder",
+           "notes": [],
+           "pagesFetched": 1,
+           "input": "python.org",
+           "normalizedInput": "python.org",
+           "targetKind": "website",
+           "resolvedUrl": "https://www.python.org/",
+           "entityName": "Welcome to Python.org",
+           "entityHandle": null,
+           "email": "psf@python.org",
+           "emailSource": "website",
+           "sourceUrl": "https://www.python.org/about",
+           "alternatives": [
+            {
+             "email": "python-announce@python.org",
+             "inbox": "personal",
+             "sourceUrl": "https://www.python.org/about/help/",
+             "onTargetDomain": true,
+             "offDomain": false
+            },
+            {
+             "email": "legal@python.org",
+             "inbox": "special-purpose",
+             "sourceUrl": "https://www.python.org/about/legal/",
+             "onTargetDomain": true,
+             "offDomain": false
+            },
+            {
+             "email": "webmaster@python.org",
+             "inbox": "special-purpose",
+             "sourceUrl": "https://www.python.org/about/help/",
+             "onTargetDomain": true,
+             "offDomain": false
+            }
+           ],
+           "confidence": "high",
+           "onTargetDomain": true,
+           "offDomain": false,
+           "mailDomain": "accepts-mail",
+           "status": "EMAIL_FOUND",
+           "searched": [
+            "landing-page",
+            "linked-social-profiles",
+            "website-pages"
+           ],
+           "incomplete": [],
+           "complete": true,
+           "pagesCrawled": 16,
+           "scrapedAt": "2026-09-16T22:54:40.477Z"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/resolve-target": {
+   "post": {
+    "operationId": "resolve-target",
+    "tags": [
+     "Utilities"
+    ],
+    "summary": "Parse a target",
+    "description": "Parse a target without fetching anything, and see what a lookup would do with it: which kind it is, which page the search would start from, and which stages it would run. The right first step for a list of pasted targets — it normalises and sorts them, and shows what each would cost in effort, before a single lookup is spent. **Free.** It makes no upstream request at all, answers in about a tenth of a second, and reports `pagesFetched: 0`.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "target": {
+          "type": "string",
+          "description": "Any website, social profile URL or YouTube channel to parse."
+         },
+         "format": {
+          "type": "string",
+          "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+          "example": "json"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "target"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "target": "https://x.com/naval"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "transport": {
+           "type": "string",
+           "description": "The data source: always the platform id, \"email-finder\"."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats you can act on, in plain language: which stages were checked and found nothing, that an address came from somewhere other than the target's own pages, or that a stage could not be finished in the time available."
+          },
+          "pagesFetched": {
+           "type": "number",
+           "description": "What the request is billed at: 1 on every completed lookup, including a NO_EMAIL_LISTED; 0 on /resolve-target. It is a billing figure, not the number of pages checked — that is `pagesCrawled`."
+          },
+          "input": {
+           "type": "string",
+           "description": "The target exactly as you sent it."
+          },
+          "normalizedInput": {
+           "type": "string",
+           "description": "The target after normalisation."
+          },
+          "targetKind": {
+           "type": "string",
+           "description": "What the target was taken to be: website, social, youtube, makerworld, producthunt."
+          },
+          "resolvedUrl": {
+           "type": "string",
+           "description": "The page the search started from. For a YouTube channel this is its /about page."
+          },
+          "wouldSearch": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "The stages a lookup would run for this target, in order. A longer list is a longer lookup."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "transport": "email-finder",
+           "notes": [],
+           "pagesFetched": 0,
+           "input": "https://x.com/naval",
+           "normalizedInput": "https://x.com/naval",
+           "targetKind": "social",
+           "resolvedUrl": "https://x.com/naval",
+           "wouldSearch": [
+            "landing-page",
+            "website-pages",
+            "linked-social-profiles",
+            "web-search"
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  }
+ }
+}

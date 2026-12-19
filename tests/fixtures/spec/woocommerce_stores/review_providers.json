@@ -1,0 +1,14 @@
+{
+ "requestedUrl": "https://godinguitars.com",
+ "resultType": "review-providers",
+ "store": "godinguitars.com",
+ "providers": [
+  {
+   "provider": "woocommerce",
+   "detectedFrom": "published reviews",
+   "storeLevel": true,
+   "productLevel": true
+  }
+ ],
+ "notes": []
+}

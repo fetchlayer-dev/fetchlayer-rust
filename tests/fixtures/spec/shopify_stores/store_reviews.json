@@ -1,0 +1,45 @@
+{
+ "store": "tatcha.com",
+ "provider": "yotpo",
+ "summary": {
+  "averageRating": 4.67,
+  "reviewCount": 71054,
+  "ratingDistribution": {
+   "1": 1353,
+   "2": 1340,
+   "3": 2981,
+   "4": 7914,
+   "5": 57466
+  }
+ },
+ "reviews": [
+  {
+   "id": "890453394",
+   "provider": "yotpo",
+   "rating": 5,
+   "title": "Love it!",
+   "body": "It feels so nice on skin, it actually feels like a splash of refreshing water.",
+   "author": {
+    "name": "Jenna",
+    "verified": false,
+    "country": null
+   },
+   "createdAt": "2026-09-13T17:02:41.000Z",
+   "product": {
+    "id": "10225157570869",
+    "handle": null,
+    "title": "The Water Cream"
+   },
+   "media": [],
+   "reply": null,
+   "helpful": {
+    "up": 0,
+    "down": 0
+   },
+   "sourceUrl": null
+  }
+ ],
+ "nextCursor": "eyJ2IjoxLCJwIjoieW90cG8i",
+ "pagesScraped": 1,
+ "notes": []
+}

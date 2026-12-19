@@ -1,0 +1,52 @@
+{
+ "requestedUrl": "https://linktr.ee/spotify",
+ "scrapedAt": "2026-09-16T20:41:12.804Z",
+ "transport": "link-in-bio",
+ "notes": [],
+ "resultType": "profile",
+ "pagesFetched": 1,
+ "profile": {
+  "provider": "linktree",
+  "providerName": "Linktree",
+  "handle": "spotify",
+  "url": "https://linktr.ee/spotify",
+  "status": "active",
+  "identity": {
+   "displayName": "@spotify",
+   "bio": null,
+   "avatarUrl": "https://ugc.production.linktr.ee/...",
+   "verified": null,
+   "plan": null,
+   "country": null,
+   "createdAt": null,
+   "unclaimed": null
+  },
+  "theme": null,
+  "monetization": {
+   "sellsProducts": false,
+   "acceptsTips": false
+  },
+  "gates": [],
+  "socialLinks": [],
+  "links": [
+   {
+    "id": "9964805",
+    "kind": "link",
+    "providerType": "classic",
+    "title": "Playlist 1",
+    "description": null,
+    "url": "https://open.spotify.com/user/0658h6ocit7uqryixhxt0uivc/playlist/4Zv9I6yJwjuPXZbB3e1Rx8?si=tQaQ38ioQRCrbS7k87rFhw",
+    "position": 0,
+    "parentId": null,
+    "thumbnail": null,
+    "tracked": false,
+    "monetized": false,
+    "product": null,
+    "gates": [],
+    "destination": null
+   }
+  ],
+  "linkCount": 6,
+  "source": "page-payload"
+ }
+}

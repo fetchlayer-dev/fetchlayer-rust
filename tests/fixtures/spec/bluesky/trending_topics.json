@@ -1,0 +1,20 @@
+{
+ "transport": "bluesky",
+ "notes": [
+  "Trending topics are Bluesky's own selection and change through the day."
+ ],
+ "excludedCount": 0,
+ "topicCount": 3,
+ "topics": [
+  {
+   "topic": "89f3020c5157",
+   "title": "Measles risk grows for adults",
+   "summary": "Experts say vaccinated Americans born before 1989 may need an MMR booster for protection.",
+   "postCount": 436,
+   "status": "trending",
+   "category": "science-tech",
+   "startedAt": "2026-11-24T00:34:24.180214+00:00",
+   "feedUrl": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/89f3020c5157"
+  }
+ ]
+}

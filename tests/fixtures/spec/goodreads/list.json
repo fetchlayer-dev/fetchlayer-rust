@@ -1,0 +1,40 @@
+{
+ "transport": "goodreads",
+ "notes": [],
+ "id": 1,
+ "url": "https://www.goodreads.com/list/show/1",
+ "title": "Best Books Ever",
+ "description": "The best books ever, as voted on by the general Goodreads community.\n\nNote to librarians: do not edit this list's description.",
+ "totalBooks": 80143,
+ "totalVotes": 298645,
+ "bookCount": 10,
+ "books": [
+  {
+   "id": 2767052,
+   "workId": null,
+   "title": "The Hunger Games (The Hunger Games, #1)",
+   "url": "https://www.goodreads.com/book/show/2767052-the-hunger-games",
+   "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1586722975i/2767052._SX50_.jpg",
+   "authors": [
+    {
+     "id": 153394,
+     "name": "Suzanne Collins",
+     "url": "https://www.goodreads.com/author/show/153394.Suzanne_Collins"
+    }
+   ],
+   "rating": {
+    "average": 4.36,
+    "count": 10346015,
+    "reviewCount": null
+   },
+   "firstPublishedYear": null,
+   "editionsCount": null,
+   "rank": 1,
+   "score": 4577337,
+   "votes": 46509
+  }
+ ],
+ "nextCursor": "1.10",
+ "hasNextPage": true,
+ "pagesScraped": 1
+}

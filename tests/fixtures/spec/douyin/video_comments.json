@@ -1,0 +1,27 @@
+{
+ "transport": "douyin",
+ "fetchedAt": "2026-10-15T15:54:07.597Z",
+ "notes": [],
+ "videoId": "7665908051974704410",
+ "totalComments": 6899,
+ "comments": [
+  {
+   "id": "7666861957731435300",
+   "text": "奇怪的珠子能强化治疗自身…",
+   "createdAt": "2026-07-26T15:40:08.000Z",
+   "createTime": 1785080408,
+   "likes": 11,
+   "replyCount": 1,
+   "ipLocation": "山东",
+   "author": {
+    "uid": "3654426877240749",
+    "secUid": "MS4wLjABAAAAVjA_8KSzJiJtVxGi4u5W9YLL_fNAi4SxtfdymYk321853zRQdT0_UBrPcYnCyFOj",
+    "nickname": "²⁰²⁶"
+   }
+  }
+ ],
+ "commentCount": 120,
+ "pagesFetched": 3,
+ "hasMore": true,
+ "cursor": "dy1.eyJy…"
+}

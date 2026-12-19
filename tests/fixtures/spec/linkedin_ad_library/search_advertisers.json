@@ -1,0 +1,15 @@
+{
+ "advertiserCount": 3,
+ "adsScanned": 240,
+ "hasNextPage": true,
+ "notes": [],
+ "advertisers": [
+  {
+   "name": "Adobe for Business",
+   "adCount": 15,
+   "profileUrl": "https://www.linkedin.com/company/3509272",
+   "profileType": "company",
+   "sampleAdId": "1624146516"
+  }
+ ]
+}

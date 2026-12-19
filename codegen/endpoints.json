@@ -1,0 +1,6156 @@
+[
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/search",
+  "specPath": "/search",
+  "operationId": "search",
+  "rustMethod": "reddit().search",
+  "request": "SearchRequest",
+  "response": "SearchResponse",
+  "summary": "Posts matching a keyword — globally or within a subreddit",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/search",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "developer tools",
+   "subreddit": "webdev",
+   "sort": "top",
+   "time": "week",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/search-comments",
+  "specPath": "/search-comments",
+  "operationId": "search-comments",
+  "rustMethod": "reddit().search_comments",
+  "request": "SearchCommentsRequest",
+  "response": "SearchCommentsResponse",
+  "summary": "Comments matching a keyword — globally or within a subreddit",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/search-comments",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "mcp",
+   "sort": "top",
+   "time": "all",
+   "limit": 25
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/post",
+  "specPath": "/post",
+  "operationId": "post",
+  "rustMethod": "reddit().post",
+  "request": "PostRequest",
+  "response": "PostResponse",
+  "summary": "Full post body + depth-limited comment tree",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/post",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.reddit.com/r/programming/comments/173viwj/meta_the_future_of_rprogramming/",
+   "pages": 5,
+   "depth": 5,
+   "commentLimit": 10
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/more-comments",
+  "specPath": "/more-comments",
+  "operationId": "more-comments",
+  "rustMethod": "reddit().more_comments",
+  "request": "MoreCommentsRequest",
+  "response": "MoreCommentsResponse",
+  "summary": "Load the replies a post response left out",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/more-comments",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "expandToken": "m2.…"
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/community-posts",
+  "specPath": "/community-posts",
+  "operationId": "community-posts",
+  "rustMethod": "reddit().community_posts",
+  "request": "CommunityPostsRequest",
+  "response": "CommunityPostsResponse",
+  "summary": "Posts from any subreddit — hot, new, top, rising",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/community-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "subreddit": "programming",
+   "sort": "top",
+   "limit": 10,
+   "time": "week"
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/domain-posts",
+  "specPath": "/domain-posts",
+  "operationId": "domain-posts",
+  "rustMethod": "reddit().domain_posts",
+  "request": "DomainPostsRequest",
+  "response": "DomainPostsResponse",
+  "summary": "Posts that link to a site — hot, new, top, rising",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/domain-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "domain": "github.com",
+   "sort": "top",
+   "time": "week",
+   "limit": 1
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/community-details",
+  "specPath": "/community-details",
+  "operationId": "community-details",
+  "rustMethod": "reddit().community_details",
+  "request": "CommunityDetailsRequest",
+  "response": "CommunityDetailsResponse",
+  "summary": "Subreddit metadata and rules — activity, description, rules, and branding",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/community-details",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "subreddit": "programming"
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/user-profile",
+  "specPath": "/user-profile",
+  "operationId": "user-profile",
+  "rustMethod": "reddit().user_profile",
+  "request": "UserProfileRequest",
+  "response": "UserProfileResponse",
+  "summary": "Karma, bio, account age, and public profile info",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/user-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "username": "spez"
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/user-posts",
+  "specPath": "/user-posts",
+  "operationId": "user-posts",
+  "rustMethod": "reddit().user_posts",
+  "request": "UserPostsRequest",
+  "response": "UserPostsResponse",
+  "summary": "All public posts submitted by a user",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/user-posts",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "username": "spez",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/user-comments",
+  "specPath": "/user-comments",
+  "operationId": "user-comments",
+  "rustMethod": "reddit().user_comments",
+  "request": "UserCommentsRequest",
+  "response": "UserCommentsResponse",
+  "summary": "Comment history for any public user",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/user-comments",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "username": "spez",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/community-comments",
+  "specPath": "/community-comments",
+  "operationId": "community-comments",
+  "rustMethod": "reddit().community_comments",
+  "request": "CommunityCommentsRequest",
+  "response": "CommunityCommentsResponse",
+  "summary": "The latest comments in a subreddit",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/community-comments",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "subreddit": "python",
+   "limit": 1
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/search-communities",
+  "specPath": "/search-communities",
+  "operationId": "search-communities",
+  "rustMethod": "reddit().search_communities",
+  "request": "SearchCommunitiesRequest",
+  "response": "SearchCommunitiesResponse",
+  "summary": "Find subreddits by keyword",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/search-communities",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "programming",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/search-users",
+  "specPath": "/search-users",
+  "operationId": "search-users",
+  "rustMethod": "reddit().search_users",
+  "request": "SearchUsersRequest",
+  "response": "SearchUsersResponse",
+  "summary": "Find Reddit users by name",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/search-users",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "spez",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/comment-permalink",
+  "specPath": "/comment-permalink",
+  "operationId": "comment-permalink",
+  "rustMethod": "reddit().comment_permalink",
+  "request": "CommentPermalinkRequest",
+  "response": "CommentPermalinkResponse",
+  "summary": "Single comment with parent context and replies",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/comment-permalink",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.reddit.com/r/programming/comments/173viwj/meta_the_future_of_rprogramming/k45nozy/",
+   "pages": 1
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/popular",
+  "specPath": "/popular",
+  "operationId": "popular",
+  "rustMethod": "reddit().popular",
+  "request": "PopularRequest",
+  "response": "PopularResponse",
+  "summary": "r/popular — trending posts across Reddit right now",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/popular",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "limit": 10
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/leaderboard",
+  "specPath": "/leaderboard",
+  "operationId": "leaderboard",
+  "rustMethod": "reddit().leaderboard",
+  "request": "LeaderboardRequest",
+  "response": "LeaderboardResponse",
+  "summary": "Popular communities leaderboard",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/leaderboard",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "limit": 10
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/resolve-url-type",
+  "specPath": "/resolve-url-type",
+  "operationId": "resolve-url-type",
+  "rustMethod": "reddit().resolve_url_type",
+  "request": "ResolveUrlTypeRequest",
+  "response": "ResolveUrlTypeResponse",
+  "summary": "Identify what a Reddit URL points to",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/resolve-url-type",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.reddit.com/r/programming/comments/173viwj/meta_the_future_of_rprogramming/"
+  }
+ },
+ {
+  "platform": "reddit",
+  "platformName": "Reddit",
+  "module": "reddit",
+  "method": "POST",
+  "path": "/reddit/explore",
+  "specPath": "/explore",
+  "operationId": "explore",
+  "rustMethod": "reddit().explore",
+  "request": "ExploreRequest",
+  "response": "ExploreResponse",
+  "summary": "Browse communities grouped by topic",
+  "docs": "https://fetchlayer.dev/documentation/reddit/endpoints/explore",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "topic": "technology"
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/search",
+  "specPath": "/search",
+  "operationId": "search",
+  "rustMethod": "twitter().search",
+  "request": "SearchRequest",
+  "response": "SearchResponse",
+  "summary": "Search X/Twitter by keyword",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/search",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "artemis",
+   "product": "Latest",
+   "count": 20
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/tweet-detail",
+  "specPath": "/tweet-detail",
+  "operationId": "tweet-detail",
+  "rustMethod": "twitter().tweet_detail",
+  "request": "TweetDetailRequest",
+  "response": "TweetDetailResponse",
+  "summary": "Fetch a tweet by ID",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/tweet-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "tweetId": "2113776971603689874"
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/tweet-replies",
+  "specPath": "/tweet-replies",
+  "operationId": "tweet-replies",
+  "rustMethod": "twitter().tweet_replies",
+  "request": "TweetRepliesRequest",
+  "response": "TweetRepliesResponse",
+  "summary": "Fetch replies for a tweet",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/tweet-replies",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "tweetId": "2113776971603689874"
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/tweet-quotes",
+  "specPath": "/tweet-quotes",
+  "operationId": "tweet-quotes",
+  "rustMethod": "twitter().tweet_quotes",
+  "request": "TweetQuotesRequest",
+  "response": "TweetQuotesResponse",
+  "summary": "Get the posts that quote a post",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/tweet-quotes",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "tweetId": "2113776971603689874",
+   "product": "Latest"
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/tweet-thread",
+  "specPath": "/tweet-thread",
+  "operationId": "tweet-thread",
+  "rustMethod": "twitter().tweet_thread",
+  "request": "TweetThreadRequest",
+  "response": "TweetThreadResponse",
+  "summary": "Get a whole thread from any post in it",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/tweet-thread",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "tweetId": "1641976925064245249"
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/video-transcript",
+  "specPath": "/video-transcript",
+  "operationId": "video-transcript",
+  "rustMethod": "twitter().video_transcript",
+  "request": "VideoTranscriptRequest",
+  "response": "VideoTranscriptResponse",
+  "summary": "Get a post’s video transcript",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/video-transcript",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "tweetId": "2070270274872738258"
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/user-profile-details",
+  "specPath": "/user-profile-details",
+  "operationId": "user-profile-details",
+  "rustMethod": "twitter().user_profile_details",
+  "request": "UserProfileDetailsRequest",
+  "response": "UserProfileDetailsResponse",
+  "summary": "Fetch a user profile by handle",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/user-profile-details",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "handle": "NASA"
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/about-profile",
+  "specPath": "/about-profile",
+  "operationId": "about-profile",
+  "rustMethod": "twitter().about_profile",
+  "request": "AboutProfileRequest",
+  "response": "AboutProfileResponse",
+  "summary": "Fetch “about this profile” metadata",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/about-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "handle": "NASA"
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/user-tweets",
+  "specPath": "/user-tweets",
+  "operationId": "user-tweets",
+  "rustMethod": "twitter().user_tweets",
+  "request": "UserTweetsRequest",
+  "response": "UserTweetsResponse",
+  "summary": "Fetch tweets for a user",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/user-tweets",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "handle": "NASA",
+   "count": 20
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/user-replies",
+  "specPath": "/user-replies",
+  "operationId": "user-replies",
+  "rustMethod": "twitter().user_replies",
+  "request": "UserRepliesRequest",
+  "response": "UserRepliesResponse",
+  "summary": "Fetch replies by a user",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/user-replies",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "handle": "NASA",
+   "count": 20
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/following",
+  "specPath": "/following",
+  "operationId": "following",
+  "rustMethod": "twitter().following",
+  "request": "FollowingRequest",
+  "response": "FollowingResponse",
+  "summary": "Fetch following list",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/following",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "handle": "NASA",
+   "count": 20
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/followers",
+  "specPath": "/followers",
+  "operationId": "followers",
+  "rustMethod": "twitter().followers",
+  "request": "FollowersRequest",
+  "response": "FollowersResponse",
+  "summary": "Fetch followers list",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/followers",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "handle": "NASA",
+   "count": 20
+  }
+ },
+ {
+  "platform": "twitter",
+  "platformName": "X / Twitter",
+  "module": "twitter",
+  "method": "POST",
+  "path": "/twitter/verified-followers",
+  "specPath": "/verified-followers",
+  "operationId": "verified-followers",
+  "rustMethod": "twitter().verified_followers",
+  "request": "VerifiedFollowersRequest",
+  "response": "VerifiedFollowersResponse",
+  "summary": "Fetch blue-verified followers",
+  "docs": "https://fetchlayer.dev/documentation/twitter/endpoints/verified-followers",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "handle": "NASA",
+   "count": 20
+  }
+ },
+ {
+  "platform": "tiktok",
+  "platformName": "TikTok",
+  "module": "tiktok",
+  "method": "POST",
+  "path": "/tiktok/user-profile",
+  "specPath": "/user-profile",
+  "operationId": "user-profile",
+  "rustMethod": "tiktok().user_profile",
+  "request": "UserProfileRequest",
+  "response": "UserProfileResponse",
+  "summary": "Get a TikTok account profile",
+  "docs": "https://fetchlayer.dev/documentation/tiktok/endpoints/user-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "username": "@nasa"
+  }
+ },
+ {
+  "platform": "tiktok",
+  "platformName": "TikTok",
+  "module": "tiktok",
+  "method": "POST",
+  "path": "/tiktok/user-videos",
+  "specPath": "/user-videos",
+  "operationId": "user-videos",
+  "rustMethod": "tiktok().user_videos",
+  "request": "UserVideosRequest",
+  "response": "UserVideosResponse",
+  "summary": "List an account’s videos",
+  "docs": "https://fetchlayer.dev/documentation/tiktok/endpoints/user-videos",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "username": "@nasa",
+   "limit": 30,
+   "sort": "latest"
+  }
+ },
+ {
+  "platform": "tiktok",
+  "platformName": "TikTok",
+  "module": "tiktok",
+  "method": "POST",
+  "path": "/tiktok/video-detail",
+  "specPath": "/video-detail",
+  "operationId": "video-detail",
+  "rustMethod": "tiktok().video_detail",
+  "request": "VideoDetailRequest",
+  "response": "VideoDetailResponse",
+  "summary": "Get one video in full",
+  "docs": "https://fetchlayer.dev/documentation/tiktok/endpoints/video-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "video": "https://www.tiktok.com/@nasa/video/7686148096895569165"
+  }
+ },
+ {
+  "platform": "tiktok",
+  "platformName": "TikTok",
+  "module": "tiktok",
+  "method": "POST",
+  "path": "/tiktok/comments",
+  "specPath": "/comments",
+  "operationId": "comments",
+  "rustMethod": "tiktok().comments",
+  "request": "CommentsRequest",
+  "response": "CommentsResponse",
+  "summary": "Read a video’s comments",
+  "docs": "https://fetchlayer.dev/documentation/tiktok/endpoints/comments",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "video": "7686148096895569165",
+   "limit": 30
+  }
+ },
+ {
+  "platform": "tiktok",
+  "platformName": "TikTok",
+  "module": "tiktok",
+  "method": "POST",
+  "path": "/tiktok/video-transcript",
+  "specPath": "/video-transcript",
+  "operationId": "video-transcript",
+  "rustMethod": "tiktok().video_transcript",
+  "request": "VideoTranscriptRequest",
+  "response": "VideoTranscriptResponse",
+  "summary": "Get a video’s transcript",
+  "docs": "https://fetchlayer.dev/documentation/tiktok/endpoints/video-transcript",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "video": "7685115221458930957"
+  }
+ },
+ {
+  "platform": "tiktok",
+  "platformName": "TikTok",
+  "module": "tiktok",
+  "method": "POST",
+  "path": "/tiktok/search-videos",
+  "specPath": "/search-videos",
+  "operationId": "search-videos",
+  "rustMethod": "tiktok().search_videos",
+  "request": "SearchVideosRequest",
+  "response": "SearchVideosResponse",
+  "summary": "Search TikTok videos",
+  "docs": "https://fetchlayer.dev/documentation/tiktok/endpoints/search-videos",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "space launch",
+   "limit": 12
+  }
+ },
+ {
+  "platform": "tiktok",
+  "platformName": "TikTok",
+  "module": "tiktok",
+  "method": "POST",
+  "path": "/tiktok/hashtag-videos",
+  "specPath": "/hashtag-videos",
+  "operationId": "hashtag-videos",
+  "rustMethod": "tiktok().hashtag_videos",
+  "request": "HashtagVideosRequest",
+  "response": "HashtagVideosResponse",
+  "summary": "List videos under a hashtag",
+  "docs": "https://fetchlayer.dev/documentation/tiktok/endpoints/hashtag-videos",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "hashtag": "nasa",
+   "limit": 30
+  }
+ },
+ {
+  "platform": "tiktok",
+  "platformName": "TikTok",
+  "module": "tiktok",
+  "method": "POST",
+  "path": "/tiktok/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "tiktok().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a TikTok URL (free)",
+  "docs": "https://fetchlayer.dev/documentation/tiktok/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.tiktok.com/@nasa/video/7686148096895569165"
+  }
+ },
+ {
+  "platform": "tiktok",
+  "platformName": "TikTok",
+  "module": "tiktok",
+  "method": "GET",
+  "path": "/tiktok/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "tiktok().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download a video, image or cover",
+  "docs": "https://fetchlayer.dev/documentation/tiktok/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/user-profile",
+  "specPath": "/user-profile",
+  "operationId": "user-profile",
+  "rustMethod": "instagram().user_profile",
+  "request": "UserProfileRequest",
+  "response": "UserProfileResponse",
+  "summary": "Get an Instagram account profile",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/user-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "username": "@nasa",
+   "include": [
+    "country"
+   ]
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/user-posts",
+  "specPath": "/user-posts",
+  "operationId": "user-posts",
+  "rustMethod": "instagram().user_posts",
+  "request": "UserPostsRequest",
+  "response": "UserPostsResponse",
+  "summary": "List an account’s posts",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/user-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "username": "@nasa",
+   "limit": 12
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/hashtag-posts",
+  "specPath": "/hashtag-posts",
+  "operationId": "hashtag-posts",
+  "rustMethod": "instagram().hashtag_posts",
+  "request": "HashtagPostsRequest",
+  "response": "HashtagPostsResponse",
+  "summary": "List the posts for a hashtag",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/hashtag-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "hashtag": "travel",
+   "limit": 2
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/tagged-posts",
+  "specPath": "/tagged-posts",
+  "operationId": "tagged-posts",
+  "rustMethod": "instagram().tagged_posts",
+  "request": "TaggedPostsRequest",
+  "response": "TaggedPostsResponse",
+  "summary": "List the posts an account is tagged in",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/tagged-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "username": "@nasa",
+   "limit": 2
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/user-reels",
+  "specPath": "/user-reels",
+  "operationId": "user-reels",
+  "rustMethod": "instagram().user_reels",
+  "request": "UserReelsRequest",
+  "response": "UserReelsResponse",
+  "summary": "List an account’s reels",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/user-reels",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "username": "@nasa",
+   "limit": 12,
+   "include": [
+    "reposts",
+    "shares",
+    "saves"
+   ]
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/trial-reels",
+  "specPath": "/trial-reels",
+  "operationId": "trial-reels",
+  "rustMethod": "instagram().trial_reels",
+  "request": "TrialReelsRequest",
+  "response": "TrialReelsResponse",
+  "summary": "List an account’s trial reels",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/trial-reels",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "username": "secret_skg",
+   "days": 90
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/user-stories",
+  "specPath": "/user-stories",
+  "operationId": "user-stories",
+  "rustMethod": "instagram().user_stories",
+  "request": "UserStoriesRequest",
+  "response": "UserStoriesResponse",
+  "summary": "Read an account’s active stories",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/user-stories",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "username": "@nasa"
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/post-detail",
+  "specPath": "/post-detail",
+  "operationId": "post-detail",
+  "rustMethod": "instagram().post_detail",
+  "request": "PostDetailRequest",
+  "response": "PostDetailResponse",
+  "summary": "Get one post or reel in full",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/post-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "https://www.instagram.com/p/DcOX3hWFiey/",
+   "include": [
+    "reposts",
+    "shares",
+    "saves"
+   ]
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/post-comments",
+  "specPath": "/post-comments",
+  "operationId": "post-comments",
+  "rustMethod": "instagram().post_comments",
+  "request": "PostCommentsRequest",
+  "response": "PostCommentsResponse",
+  "summary": "Read a post’s comments",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/post-comments",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "DcOX3hWFiey",
+   "pages": 2
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/comment-replies",
+  "specPath": "/comment-replies",
+  "operationId": "comment-replies",
+  "rustMethod": "instagram().comment_replies",
+  "request": "CommentRepliesRequest",
+  "response": "CommentRepliesResponse",
+  "summary": "Read the replies to a comment",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/comment-replies",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "DcOX3hWFiey",
+   "commentId": "18041736590218845"
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/reels-feed",
+  "specPath": "/reels-feed",
+  "operationId": "reels-feed",
+  "rustMethod": "instagram().reels_feed",
+  "request": "ReelsFeedRequest",
+  "response": "ReelsFeedResponse",
+  "summary": "Browse popular reels",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/reels-feed",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "limit": 12
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/reels-search",
+  "specPath": "/reels-search",
+  "operationId": "reels-search",
+  "rustMethod": "instagram().reels_search",
+  "request": "ReelsSearchRequest",
+  "response": "ReelsSearchResponse",
+  "summary": "Search reels by keyword",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/reels-search",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "keyword": "sourdough",
+   "limit": 1
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/trending-searches",
+  "specPath": "/trending-searches",
+  "operationId": "trending-searches",
+  "rustMethod": "instagram().trending_searches",
+  "request": "TrendingSearchesRequest",
+  "response": "TrendingSearchesResponse",
+  "summary": "List what Instagram is trending",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/trending-searches",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "limit": 48
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "POST",
+  "path": "/instagram/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "instagram().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse an Instagram URL (free)",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.instagram.com/p/DcOX3hWFiey/"
+  }
+ },
+ {
+  "platform": "instagram",
+  "platformName": "Instagram",
+  "module": "instagram",
+  "method": "GET",
+  "path": "/instagram/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "instagram().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Stream an image or video asset",
+  "docs": "https://fetchlayer.dev/documentation/instagram/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "youtube",
+  "platformName": "YouTube",
+  "module": "youtube",
+  "method": "POST",
+  "path": "/youtube/comments",
+  "specPath": "/comments",
+  "operationId": "comments",
+  "rustMethod": "youtube().comments",
+  "request": "CommentsRequest",
+  "response": "CommentsResponse",
+  "summary": "Extract YouTube comments",
+  "docs": "https://fetchlayer.dev/documentation/youtube/endpoints/comments",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "sort": "top",
+   "limit": 1
+  }
+ },
+ {
+  "platform": "youtube",
+  "platformName": "YouTube",
+  "module": "youtube",
+  "method": "POST",
+  "path": "/youtube/transcript",
+  "specPath": "/transcript",
+  "operationId": "transcript",
+  "rustMethod": "youtube().transcript",
+  "request": "TranscriptRequest",
+  "response": "TranscriptResponse",
+  "summary": "Extract YouTube transcript",
+  "docs": "https://fetchlayer.dev/documentation/youtube/endpoints/transcript",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "language": "en"
+  }
+ },
+ {
+  "platform": "youtube",
+  "platformName": "YouTube",
+  "module": "youtube",
+  "method": "POST",
+  "path": "/youtube/replies",
+  "specPath": "/comments/replies",
+  "operationId": "replies",
+  "rustMethod": "youtube().replies",
+  "request": "RepliesRequest",
+  "response": "RepliesResponse",
+  "summary": "Extract comment replies",
+  "docs": "https://fetchlayer.dev/documentation/youtube/endpoints/replies",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "commentId": "Ugzge340dBgB75hWBm54AaABAg"
+  }
+ },
+ {
+  "platform": "youtube",
+  "platformName": "YouTube",
+  "module": "youtube",
+  "method": "POST",
+  "path": "/youtube/search",
+  "specPath": "/search",
+  "operationId": "search",
+  "rustMethod": "youtube().search",
+  "request": "SearchRequest",
+  "response": "SearchResponse",
+  "summary": "Search YouTube",
+  "docs": "https://fetchlayer.dev/documentation/youtube/endpoints/search",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "sourdough bread",
+   "type": "video",
+   "maxItems": 20
+  }
+ },
+ {
+  "platform": "youtube",
+  "platformName": "YouTube",
+  "module": "youtube",
+  "method": "POST",
+  "path": "/youtube/video",
+  "specPath": "/video",
+  "operationId": "video",
+  "rustMethod": "youtube().video",
+  "request": "VideoRequest",
+  "response": "VideoResponse",
+  "summary": "Get YouTube video details",
+  "docs": "https://fetchlayer.dev/documentation/youtube/endpoints/video",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "video": "dQw4w9WgXcQ"
+  }
+ },
+ {
+  "platform": "youtube",
+  "platformName": "YouTube",
+  "module": "youtube",
+  "method": "POST",
+  "path": "/youtube/channel",
+  "specPath": "/channel",
+  "operationId": "channel",
+  "rustMethod": "youtube().channel",
+  "request": "ChannelRequest",
+  "response": "ChannelResponse",
+  "summary": "Get YouTube channel details",
+  "docs": "https://fetchlayer.dev/documentation/youtube/endpoints/channel",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "channel": "@MrBeast"
+  }
+ },
+ {
+  "platform": "threads",
+  "platformName": "Threads",
+  "module": "threads",
+  "method": "POST",
+  "path": "/threads/post-detail",
+  "specPath": "/post-detail",
+  "operationId": "post-detail",
+  "rustMethod": "threads().post_detail",
+  "request": "PostDetailRequest",
+  "response": "PostDetailResponse",
+  "summary": "Get one post in full",
+  "docs": "https://fetchlayer.dev/documentation/threads/endpoints/post-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "DgA_nk4kiBd"
+  }
+ },
+ {
+  "platform": "threads",
+  "platformName": "Threads",
+  "module": "threads",
+  "method": "POST",
+  "path": "/threads/post-replies",
+  "specPath": "/post-replies",
+  "operationId": "post-replies",
+  "rustMethod": "threads().post_replies",
+  "request": "PostRepliesRequest",
+  "response": "PostRepliesResponse",
+  "summary": "Read the replies to a post",
+  "docs": "https://fetchlayer.dev/documentation/threads/endpoints/post-replies",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "DgA_nk4kiBd",
+   "sort": "top",
+   "limit": 3
+  }
+ },
+ {
+  "platform": "threads",
+  "platformName": "Threads",
+  "module": "threads",
+  "method": "POST",
+  "path": "/threads/user-profile",
+  "specPath": "/user-profile",
+  "operationId": "user-profile",
+  "rustMethod": "threads().user_profile",
+  "request": "UserProfileRequest",
+  "response": "UserProfileResponse",
+  "summary": "Get an account’s profile",
+  "docs": "https://fetchlayer.dev/documentation/threads/endpoints/user-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "zuck"
+  }
+ },
+ {
+  "platform": "threads",
+  "platformName": "Threads",
+  "module": "threads",
+  "method": "POST",
+  "path": "/threads/user-threads",
+  "specPath": "/user-threads",
+  "operationId": "user-threads",
+  "rustMethod": "threads().user_threads",
+  "request": "UserThreadsRequest",
+  "response": "UserThreadsResponse",
+  "summary": "List an account’s posts",
+  "docs": "https://fetchlayer.dev/documentation/threads/endpoints/user-threads",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "zuck",
+   "tab": "threads",
+   "limit": 3
+  }
+ },
+ {
+  "platform": "threads",
+  "platformName": "Threads",
+  "module": "threads",
+  "method": "POST",
+  "path": "/threads/search-posts",
+  "specPath": "/search-posts",
+  "operationId": "search-posts",
+  "rustMethod": "threads().search_posts",
+  "request": "SearchPostsRequest",
+  "response": "SearchPostsResponse",
+  "summary": "Search posts",
+  "docs": "https://fetchlayer.dev/documentation/threads/endpoints/search-posts",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "openai",
+   "sort": "top",
+   "limit": 3
+  }
+ },
+ {
+  "platform": "threads",
+  "platformName": "Threads",
+  "module": "threads",
+  "method": "POST",
+  "path": "/threads/search-users",
+  "specPath": "/search-users",
+  "operationId": "search-users",
+  "rustMethod": "threads().search_users",
+  "request": "SearchUsersRequest",
+  "response": "SearchUsersResponse",
+  "summary": "Search accounts",
+  "docs": "https://fetchlayer.dev/documentation/threads/endpoints/search-users",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "nasa",
+   "limit": 3
+  }
+ },
+ {
+  "platform": "threads",
+  "platformName": "Threads",
+  "module": "threads",
+  "method": "POST",
+  "path": "/threads/topic-posts",
+  "specPath": "/topic-posts",
+  "operationId": "topic-posts",
+  "rustMethod": "threads().topic_posts",
+  "request": "TopicPostsRequest",
+  "response": "TopicPostsResponse",
+  "summary": "Read the posts under a topic",
+  "docs": "https://fetchlayer.dev/documentation/threads/endpoints/topic-posts",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "topic": "gta6",
+   "limit": 3
+  }
+ },
+ {
+  "platform": "threads",
+  "platformName": "Threads",
+  "module": "threads",
+  "method": "POST",
+  "path": "/threads/trending-topics",
+  "specPath": "/trending-topics",
+  "operationId": "trending-topics",
+  "rustMethod": "threads().trending_topics",
+  "request": "TrendingTopicsRequest",
+  "response": "TrendingTopicsResponse",
+  "summary": "See what is trending",
+  "docs": "https://fetchlayer.dev/documentation/threads/endpoints/trending-topics",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "limit": 3
+  }
+ },
+ {
+  "platform": "threads",
+  "platformName": "Threads",
+  "module": "threads",
+  "method": "POST",
+  "path": "/threads/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "threads().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Threads link",
+  "docs": "https://fetchlayer.dev/documentation/threads/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://www.threads.net/@zuck/post/DfihFPxkaZ1"
+  }
+ },
+ {
+  "platform": "threads",
+  "platformName": "Threads",
+  "module": "threads",
+  "method": "GET",
+  "path": "/threads/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "threads().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download an image or video",
+  "docs": "https://fetchlayer.dev/documentation/threads/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/post-detail",
+  "specPath": "/post-detail",
+  "operationId": "post-detail",
+  "rustMethod": "bluesky().post_detail",
+  "request": "PostDetailRequest",
+  "response": "PostDetailResponse",
+  "summary": "Get one post in full",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/post-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l"
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/post-replies",
+  "specPath": "/post-replies",
+  "operationId": "post-replies",
+  "rustMethod": "bluesky().post_replies",
+  "request": "PostRepliesRequest",
+  "response": "PostRepliesResponse",
+  "summary": "Read the replies to a post",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/post-replies",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+   "depth": 1,
+   "limit": 10
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/post-quotes",
+  "specPath": "/post-quotes",
+  "operationId": "post-quotes",
+  "rustMethod": "bluesky().post_quotes",
+  "request": "PostQuotesRequest",
+  "response": "PostQuotesResponse",
+  "summary": "List the posts that quote a post",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/post-quotes",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/post-likes",
+  "specPath": "/post-likes",
+  "operationId": "post-likes",
+  "rustMethod": "bluesky().post_likes",
+  "request": "PostLikesRequest",
+  "response": "PostLikesResponse",
+  "summary": "List the accounts that liked a post",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/post-likes",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/post-reposts",
+  "specPath": "/post-reposts",
+  "operationId": "post-reposts",
+  "rustMethod": "bluesky().post_reposts",
+  "request": "PostRepostsRequest",
+  "response": "PostRepostsResponse",
+  "summary": "List the accounts that reposted a post",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/post-reposts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/user-profile",
+  "specPath": "/user-profile",
+  "operationId": "user-profile",
+  "rustMethod": "bluesky().user_profile",
+  "request": "UserProfileRequest",
+  "response": "UserProfileResponse",
+  "summary": "Get an account’s profile",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/user-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "bsky.app"
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/user-posts",
+  "specPath": "/user-posts",
+  "operationId": "user-posts",
+  "rustMethod": "bluesky().user_posts",
+  "request": "UserPostsRequest",
+  "response": "UserPostsResponse",
+  "summary": "List an account’s posts",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/user-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "bsky.app",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/user-likes",
+  "specPath": "/user-likes",
+  "operationId": "user-likes",
+  "rustMethod": "bluesky().user_likes",
+  "request": "UserLikesRequest",
+  "response": "UserLikesResponse",
+  "summary": "List the posts an account liked",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/user-likes",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "bsky.app",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/user-followers",
+  "specPath": "/user-followers",
+  "operationId": "user-followers",
+  "rustMethod": "bluesky().user_followers",
+  "request": "UserFollowersRequest",
+  "response": "UserFollowersResponse",
+  "summary": "List an account’s followers",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/user-followers",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "bsky.app",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/user-following",
+  "specPath": "/user-following",
+  "operationId": "user-following",
+  "rustMethod": "bluesky().user_following",
+  "request": "UserFollowingRequest",
+  "response": "UserFollowingResponse",
+  "summary": "List the accounts an account follows",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/user-following",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "bsky.app",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/search-posts",
+  "specPath": "/search-posts",
+  "operationId": "search-posts",
+  "rustMethod": "bluesky().search_posts",
+  "request": "SearchPostsRequest",
+  "response": "SearchPostsResponse",
+  "summary": "Search posts",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/search-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "bluesky",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/hashtag-posts",
+  "specPath": "/hashtag-posts",
+  "operationId": "hashtag-posts",
+  "rustMethod": "bluesky().hashtag_posts",
+  "request": "HashtagPostsRequest",
+  "response": "HashtagPostsResponse",
+  "summary": "Posts carrying a hashtag",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/hashtag-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "tag": "bluesky",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/search-users",
+  "specPath": "/search-users",
+  "operationId": "search-users",
+  "rustMethod": "bluesky().search_users",
+  "request": "SearchUsersRequest",
+  "response": "SearchUsersResponse",
+  "summary": "Search accounts",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/search-users",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "news",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/trending-topics",
+  "specPath": "/trending-topics",
+  "operationId": "trending-topics",
+  "rustMethod": "bluesky().trending_topics",
+  "request": "TrendingTopicsRequest",
+  "response": "TrendingTopicsResponse",
+  "summary": "What is trending now",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/trending-topics",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "limit": 3
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/topic-posts",
+  "specPath": "/topic-posts",
+  "operationId": "topic-posts",
+  "rustMethod": "bluesky().topic_posts",
+  "request": "TopicPostsRequest",
+  "response": "TopicPostsResponse",
+  "summary": "The posts behind a trending topic",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/topic-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "topic": "https://bsky.app/profile/did:plc:qrz3lhbyuxbeilrc6nekdqme/feed/89f3020c5157",
+   "limit": 3
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/feed-posts",
+  "specPath": "/feed-posts",
+  "operationId": "feed-posts",
+  "rustMethod": "bluesky().feed_posts",
+  "request": "FeedPostsRequest",
+  "response": "FeedPostsResponse",
+  "summary": "Read a custom feed",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/feed-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "feed": "https://bsky.app/profile/bsky.app/feed/whats-hot",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/feed-detail",
+  "specPath": "/feed-detail",
+  "operationId": "feed-detail",
+  "rustMethod": "bluesky().feed_detail",
+  "request": "FeedDetailRequest",
+  "response": "FeedDetailResponse",
+  "summary": "Describe a custom feed",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/feed-detail",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "feed": "https://bsky.app/profile/bsky.app/feed/whats-hot"
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/list-detail",
+  "specPath": "/list-detail",
+  "operationId": "list-detail",
+  "rustMethod": "bluesky().list_detail",
+  "request": "ListDetailRequest",
+  "response": "ListDetailResponse",
+  "summary": "Read a list and its members",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/list-detail",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "list": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.list/3lvpca43j5z26",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/list-posts",
+  "specPath": "/list-posts",
+  "operationId": "list-posts",
+  "rustMethod": "bluesky().list_posts",
+  "request": "ListPostsRequest",
+  "response": "ListPostsResponse",
+  "summary": "Recent posts by a list’s members",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/list-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "list": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.list/3lvpca43j5z26",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/starter-pack",
+  "specPath": "/starter-pack",
+  "operationId": "starter-pack",
+  "rustMethod": "bluesky().starter_pack",
+  "request": "StarterPackRequest",
+  "response": "StarterPackResponse",
+  "summary": "Read a starter pack",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/starter-pack",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "starterPack": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.graph.starterpack/3mzdvli2fkq23",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "POST",
+  "path": "/bluesky/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "bluesky().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Bluesky link",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l"
+  }
+ },
+ {
+  "platform": "bluesky",
+  "platformName": "Bluesky",
+  "module": "bluesky",
+  "method": "GET",
+  "path": "/bluesky/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "bluesky().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download an image or video",
+  "docs": "https://fetchlayer.dev/documentation/bluesky/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "weibo",
+  "platformName": "Weibo",
+  "module": "weibo",
+  "method": "POST",
+  "path": "/weibo/post-detail",
+  "specPath": "/post-detail",
+  "operationId": "post-detail",
+  "rustMethod": "weibo().post_detail",
+  "request": "PostDetailRequest",
+  "response": "PostDetailResponse",
+  "summary": "Get one post in full",
+  "docs": "https://fetchlayer.dev/documentation/weibo/endpoints/post-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "https://weibo.com/6420207784/RmOx7c1Yt"
+  }
+ },
+ {
+  "platform": "weibo",
+  "platformName": "Weibo",
+  "module": "weibo",
+  "method": "POST",
+  "path": "/weibo/post-comments",
+  "specPath": "/post-comments",
+  "operationId": "post-comments",
+  "rustMethod": "weibo().post_comments",
+  "request": "PostCommentsRequest",
+  "response": "PostCommentsResponse",
+  "summary": "Read the comments on a post",
+  "docs": "https://fetchlayer.dev/documentation/weibo/endpoints/post-comments",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "post": "5354374692867529",
+   "sort": "hot",
+   "limit": 20
+  }
+ },
+ {
+  "platform": "weibo",
+  "platformName": "Weibo",
+  "module": "weibo",
+  "method": "POST",
+  "path": "/weibo/comment-replies",
+  "specPath": "/comment-replies",
+  "operationId": "comment-replies",
+  "rustMethod": "weibo().comment_replies",
+  "request": "CommentRepliesRequest",
+  "response": "CommentRepliesResponse",
+  "summary": "Read the replies to a comment",
+  "docs": "https://fetchlayer.dev/documentation/weibo/endpoints/comment-replies",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "commentId": "5354375000365421"
+  }
+ },
+ {
+  "platform": "weibo",
+  "platformName": "Weibo",
+  "module": "weibo",
+  "method": "POST",
+  "path": "/weibo/user-profile",
+  "specPath": "/user-profile",
+  "operationId": "user-profile",
+  "rustMethod": "weibo().user_profile",
+  "request": "UserProfileRequest",
+  "response": "UserProfileResponse",
+  "summary": "Get an account’s profile",
+  "docs": "https://fetchlayer.dev/documentation/weibo/endpoints/user-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "1642634100"
+  }
+ },
+ {
+  "platform": "weibo",
+  "platformName": "Weibo",
+  "module": "weibo",
+  "method": "POST",
+  "path": "/weibo/user-posts",
+  "specPath": "/user-posts",
+  "operationId": "user-posts",
+  "rustMethod": "weibo().user_posts",
+  "request": "UserPostsRequest",
+  "response": "UserPostsResponse",
+  "summary": "List an account’s posts",
+  "docs": "https://fetchlayer.dev/documentation/weibo/endpoints/user-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "1642634100",
+   "limit": 20
+  }
+ },
+ {
+  "platform": "weibo",
+  "platformName": "Weibo",
+  "module": "weibo",
+  "method": "POST",
+  "path": "/weibo/search-posts",
+  "specPath": "/search-posts",
+  "operationId": "search-posts",
+  "rustMethod": "weibo().search_posts",
+  "request": "SearchPostsRequest",
+  "response": "SearchPostsResponse",
+  "summary": "Search posts",
+  "docs": "https://fetchlayer.dev/documentation/weibo/endpoints/search-posts",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "华为",
+   "tab": "latest",
+   "since": "2026-10-01",
+   "limit": 50
+  }
+ },
+ {
+  "platform": "weibo",
+  "platformName": "Weibo",
+  "module": "weibo",
+  "method": "POST",
+  "path": "/weibo/search-users",
+  "specPath": "/search-users",
+  "operationId": "search-users",
+  "rustMethod": "weibo().search_users",
+  "request": "SearchUsersRequest",
+  "response": "SearchUsersResponse",
+  "summary": "Search accounts",
+  "docs": "https://fetchlayer.dev/documentation/weibo/endpoints/search-users",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "华为",
+   "limit": 20
+  }
+ },
+ {
+  "platform": "weibo",
+  "platformName": "Weibo",
+  "module": "weibo",
+  "method": "POST",
+  "path": "/weibo/trending",
+  "specPath": "/trending",
+  "operationId": "trending",
+  "rustMethod": "weibo().trending",
+  "request": "TrendingRequest",
+  "response": "TrendingResponse",
+  "summary": "Get the hot-search list",
+  "docs": "https://fetchlayer.dev/documentation/weibo/endpoints/trending",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "limit": 50
+  }
+ },
+ {
+  "platform": "weibo",
+  "platformName": "Weibo",
+  "module": "weibo",
+  "method": "POST",
+  "path": "/weibo/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "weibo().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Weibo link",
+  "docs": "https://fetchlayer.dev/documentation/weibo/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://weibo.com/1642634100"
+  }
+ },
+ {
+  "platform": "weibo",
+  "platformName": "Weibo",
+  "module": "weibo",
+  "method": "GET",
+  "path": "/weibo/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "weibo().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download a photo or video",
+  "docs": "https://fetchlayer.dev/documentation/weibo/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "douyin",
+  "platformName": "Douyin",
+  "module": "douyin",
+  "method": "POST",
+  "path": "/douyin/video-detail",
+  "specPath": "/video-detail",
+  "operationId": "video-detail",
+  "rustMethod": "douyin().video_detail",
+  "request": "VideoDetailRequest",
+  "response": "VideoDetailResponse",
+  "summary": "Get one video in full",
+  "docs": "https://fetchlayer.dev/documentation/douyin/endpoints/video-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "video": "https://www.douyin.com/video/7665908051974704410"
+  }
+ },
+ {
+  "platform": "douyin",
+  "platformName": "Douyin",
+  "module": "douyin",
+  "method": "POST",
+  "path": "/douyin/video-comments",
+  "specPath": "/video-comments",
+  "operationId": "video-comments",
+  "rustMethod": "douyin().video_comments",
+  "request": "VideoCommentsRequest",
+  "response": "VideoCommentsResponse",
+  "summary": "Read the comments on a video",
+  "docs": "https://fetchlayer.dev/documentation/douyin/endpoints/video-comments",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "video": "7665908051974704410",
+   "limit": 120
+  }
+ },
+ {
+  "platform": "douyin",
+  "platformName": "Douyin",
+  "module": "douyin",
+  "method": "POST",
+  "path": "/douyin/comment-replies",
+  "specPath": "/comment-replies",
+  "operationId": "comment-replies",
+  "rustMethod": "douyin().comment_replies",
+  "request": "CommentRepliesRequest",
+  "response": "CommentRepliesResponse",
+  "summary": "Read the replies to a comment",
+  "docs": "https://fetchlayer.dev/documentation/douyin/endpoints/comment-replies",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "video": "7665908051974704410",
+   "commentId": "7666958298617054001",
+   "limit": 9
+  }
+ },
+ {
+  "platform": "douyin",
+  "platformName": "Douyin",
+  "module": "douyin",
+  "method": "POST",
+  "path": "/douyin/related-videos",
+  "specPath": "/related-videos",
+  "operationId": "related-videos",
+  "rustMethod": "douyin().related_videos",
+  "request": "RelatedVideosRequest",
+  "response": "RelatedVideosResponse",
+  "summary": "Videos recommended alongside a video",
+  "docs": "https://fetchlayer.dev/documentation/douyin/endpoints/related-videos",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "video": "7665908051974704410",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "douyin",
+  "platformName": "Douyin",
+  "module": "douyin",
+  "method": "POST",
+  "path": "/douyin/collection-videos",
+  "specPath": "/collection-videos",
+  "operationId": "collection-videos",
+  "rustMethod": "douyin().collection_videos",
+  "request": "CollectionVideosRequest",
+  "response": "CollectionVideosResponse",
+  "summary": "Every video in a collection",
+  "docs": "https://fetchlayer.dev/documentation/douyin/endpoints/collection-videos",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "collection": "7640462496620349491",
+   "limit": -1
+  }
+ },
+ {
+  "platform": "douyin",
+  "platformName": "Douyin",
+  "module": "douyin",
+  "method": "POST",
+  "path": "/douyin/user-profile",
+  "specPath": "/user-profile",
+  "operationId": "user-profile",
+  "rustMethod": "douyin().user_profile",
+  "request": "UserProfileRequest",
+  "response": "UserProfileResponse",
+  "summary": "Get an account’s profile",
+  "docs": "https://fetchlayer.dev/documentation/douyin/endpoints/user-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "MS4wLjABAAAAYOEVkUXnngwqKUvaFEGdZWxDxUD6cEbk7zYTJGMrqPA"
+  }
+ },
+ {
+  "platform": "douyin",
+  "platformName": "Douyin",
+  "module": "douyin",
+  "method": "POST",
+  "path": "/douyin/user-videos",
+  "specPath": "/user-videos",
+  "operationId": "user-videos",
+  "rustMethod": "douyin().user_videos",
+  "request": "UserVideosRequest",
+  "response": "UserVideosResponse",
+  "summary": "List an account’s recent videos",
+  "docs": "https://fetchlayer.dev/documentation/douyin/endpoints/user-videos",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "https://www.douyin.com/user/MS4wLjABAAAAYOEVkUXnngwqKUvaFEGdZWxDxUD6cEbk7zYTJGMrqPA",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "douyin",
+  "platformName": "Douyin",
+  "module": "douyin",
+  "method": "POST",
+  "path": "/douyin/trending",
+  "specPath": "/trending",
+  "operationId": "trending",
+  "rustMethod": "douyin().trending",
+  "request": "TrendingRequest",
+  "response": "TrendingResponse",
+  "summary": "Get the hot-search board",
+  "docs": "https://fetchlayer.dev/documentation/douyin/endpoints/trending",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "limit": 20
+  }
+ },
+ {
+  "platform": "douyin",
+  "platformName": "Douyin",
+  "module": "douyin",
+  "method": "POST",
+  "path": "/douyin/hashtag-detail",
+  "specPath": "/hashtag-detail",
+  "operationId": "hashtag-detail",
+  "rustMethod": "douyin().hashtag_detail",
+  "request": "HashtagDetailRequest",
+  "response": "HashtagDetailResponse",
+  "summary": "Get a hashtag’s summary",
+  "docs": "https://fetchlayer.dev/documentation/douyin/endpoints/hashtag-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "hashtag": "1587906243760205"
+  }
+ },
+ {
+  "platform": "douyin",
+  "platformName": "Douyin",
+  "module": "douyin",
+  "method": "POST",
+  "path": "/douyin/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "douyin().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Douyin link",
+  "docs": "https://fetchlayer.dev/documentation/douyin/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.douyin.com/video/7665908051974704410"
+  }
+ },
+ {
+  "platform": "link-in-bio",
+  "platformName": "Link in Bio",
+  "module": "link_in_bio",
+  "method": "POST",
+  "path": "/link-in-bio/profile",
+  "specPath": "/profile",
+  "operationId": "profile",
+  "rustMethod": "link_in_bio().profile",
+  "request": "ProfileRequest",
+  "response": "ProfileResponse",
+  "summary": "Get a link-in-bio page in full",
+  "docs": "https://fetchlayer.dev/documentation/link-in-bio/endpoints/profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "profile": "https://linktr.ee/spotify"
+  }
+ },
+ {
+  "platform": "link-in-bio",
+  "platformName": "Link in Bio",
+  "module": "link_in_bio",
+  "method": "POST",
+  "path": "/link-in-bio/links",
+  "specPath": "/links",
+  "operationId": "links",
+  "rustMethod": "link_in_bio().links",
+  "request": "LinksRequest",
+  "response": "LinksResponse",
+  "summary": "List the links on a page",
+  "docs": "https://fetchlayer.dev/documentation/link-in-bio/endpoints/links",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "profile": "https://linktr.ee/spotify",
+   "resolveDestinations": true
+  }
+ },
+ {
+  "platform": "link-in-bio",
+  "platformName": "Link in Bio",
+  "module": "link_in_bio",
+  "method": "POST",
+  "path": "/link-in-bio/unwrap-link",
+  "specPath": "/unwrap-link",
+  "operationId": "unwrap-link",
+  "rustMethod": "link_in_bio().unwrap_link",
+  "request": "UnwrapLinkRequest",
+  "response": "UnwrapLinkResponse",
+  "summary": "Follow one link to where it really goes",
+  "docs": "https://fetchlayer.dev/documentation/link-in-bio/endpoints/unwrap-link",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://bennyblanco.lnk.to/TeOlvido"
+  }
+ },
+ {
+  "platform": "link-in-bio",
+  "platformName": "Link in Bio",
+  "module": "link_in_bio",
+  "method": "POST",
+  "path": "/link-in-bio/detect-provider",
+  "specPath": "/detect-provider",
+  "operationId": "detect-provider",
+  "rustMethod": "link_in_bio().detect_provider",
+  "request": "DetectProviderRequest",
+  "response": "DetectProviderResponse",
+  "summary": "Identify which service an address belongs to",
+  "docs": "https://fetchlayer.dev/documentation/link-in-bio/endpoints/detect-provider",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://bento.me/someone"
+  }
+ },
+ {
+  "platform": "link-in-bio",
+  "platformName": "Link in Bio",
+  "module": "link_in_bio",
+  "method": "POST",
+  "path": "/link-in-bio/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "link_in_bio().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a link-page address (free)",
+  "docs": "https://fetchlayer.dev/documentation/link-in-bio/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://linktr.ee/nike"
+  }
+ },
+ {
+  "platform": "appstore",
+  "platformName": "Apple App Store",
+  "module": "appstore",
+  "method": "POST",
+  "path": "/appstore/search",
+  "specPath": "/search",
+  "operationId": "search",
+  "rustMethod": "appstore().search",
+  "request": "SearchRequest",
+  "response": "SearchResponse",
+  "summary": "Search the App Store",
+  "docs": "https://fetchlayer.dev/documentation/appstore/endpoints/search",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "notion",
+   "country": "us"
+  }
+ },
+ {
+  "platform": "appstore",
+  "platformName": "Apple App Store",
+  "module": "appstore",
+  "method": "POST",
+  "path": "/appstore/reviews",
+  "specPath": "/reviews",
+  "operationId": "reviews",
+  "rustMethod": "appstore().reviews",
+  "request": "ReviewsRequest",
+  "response": "ReviewsResponse",
+  "summary": "Fetch app reviews",
+  "docs": "https://fetchlayer.dev/documentation/appstore/endpoints/reviews",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "appId": "1232780281",
+   "country": "us",
+   "pages": 1
+  }
+ },
+ {
+  "platform": "playstore",
+  "platformName": "Google Play Store",
+  "module": "playstore",
+  "method": "POST",
+  "path": "/playstore/search",
+  "specPath": "/search",
+  "operationId": "search",
+  "rustMethod": "playstore().search",
+  "request": "SearchRequest",
+  "response": "SearchResponse",
+  "summary": "Search Google Play apps",
+  "docs": "https://fetchlayer.dev/documentation/playstore/endpoints/search",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "habit tracker",
+   "country": "gb",
+   "language": "en-GB",
+   "price": "free",
+   "maxResults": 50
+  }
+ },
+ {
+  "platform": "playstore",
+  "platformName": "Google Play Store",
+  "module": "playstore",
+  "method": "POST",
+  "path": "/playstore/reviews",
+  "specPath": "/reviews",
+  "operationId": "reviews",
+  "rustMethod": "playstore().reviews",
+  "request": "ReviewsRequest",
+  "response": "ReviewsResponse",
+  "summary": "Fetch app reviews",
+  "docs": "https://fetchlayer.dev/documentation/playstore/endpoints/reviews",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "appIdOrUrl": "com.spotify.music",
+   "pages": 1,
+   "reviewsPerPage": 20,
+   "sortBy": "newest"
+  }
+ },
+ {
+  "platform": "facebook-ad-library",
+  "platformName": "Facebook Ad Library",
+  "module": "facebook_ad_library",
+  "method": "POST",
+  "path": "/facebook-ad-library/search-ads",
+  "specPath": "/search-ads",
+  "operationId": "search-ads",
+  "rustMethod": "facebook_ad_library().search_ads",
+  "request": "SearchAdsRequest",
+  "response": "SearchAdsResponse",
+  "summary": "Search ads by keyword",
+  "docs": "https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/search-ads",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "project management software",
+   "country": "US",
+   "activeStatus": "active",
+   "mediaType": "video",
+   "limit": 30
+  }
+ },
+ {
+  "platform": "facebook-ad-library",
+  "platformName": "Facebook Ad Library",
+  "module": "facebook_ad_library",
+  "method": "POST",
+  "path": "/facebook-ad-library/advertiser-ads",
+  "specPath": "/advertiser-ads",
+  "operationId": "advertiser-ads",
+  "rustMethod": "facebook_ad_library().advertiser_ads",
+  "request": "AdvertiserAdsRequest",
+  "response": "AdvertiserAdsResponse",
+  "summary": "Get every ad one advertiser runs",
+  "docs": "https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/advertiser-ads",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "advertiser": "https://www.facebook.com/ads/library/?view_all_page_id=15087023444",
+   "activeStatus": "active",
+   "pages": 3
+  }
+ },
+ {
+  "platform": "facebook-ad-library",
+  "platformName": "Facebook Ad Library",
+  "module": "facebook_ad_library",
+  "method": "POST",
+  "path": "/facebook-ad-library/search-advertisers",
+  "specPath": "/search-advertisers",
+  "operationId": "search-advertisers",
+  "rustMethod": "facebook_ad_library().search_advertisers",
+  "request": "SearchAdvertisersRequest",
+  "response": "SearchAdvertisersResponse",
+  "summary": "Find advertisers by name",
+  "docs": "https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/search-advertisers",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "Nike",
+   "country": "US",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "facebook-ad-library",
+  "platformName": "Facebook Ad Library",
+  "module": "facebook_ad_library",
+  "method": "POST",
+  "path": "/facebook-ad-library/advertiser-profile",
+  "specPath": "/advertiser-profile",
+  "operationId": "advertiser-profile",
+  "rustMethod": "facebook_ad_library().advertiser_profile",
+  "request": "AdvertiserProfileRequest",
+  "response": "AdvertiserProfileResponse",
+  "summary": "Get an advertiser's profile",
+  "docs": "https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/advertiser-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "advertiser": "15087023444"
+  }
+ },
+ {
+  "platform": "facebook-ad-library",
+  "platformName": "Facebook Ad Library",
+  "module": "facebook_ad_library",
+  "method": "POST",
+  "path": "/facebook-ad-library/ad-detail",
+  "specPath": "/ad-detail",
+  "operationId": "ad-detail",
+  "rustMethod": "facebook_ad_library().ad_detail",
+  "request": "AdDetailRequest",
+  "response": "AdDetailResponse",
+  "summary": "Get one ad in full",
+  "docs": "https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/ad-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "ad": "1702938977100376",
+   "includeVariations": true
+  }
+ },
+ {
+  "platform": "facebook-ad-library",
+  "platformName": "Facebook Ad Library",
+  "module": "facebook_ad_library",
+  "method": "POST",
+  "path": "/facebook-ad-library/ad-media",
+  "specPath": "/ad-media",
+  "operationId": "ad-media",
+  "rustMethod": "facebook_ad_library().ad_media",
+  "request": "AdMediaRequest",
+  "response": "AdMediaResponse",
+  "summary": "Get an ad's videos and images",
+  "docs": "https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/ad-media",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "ad": "1702938977100376",
+   "kinds": [
+    "video",
+    "image"
+   ],
+   "preferHighQuality": true,
+   "probe": true
+  }
+ },
+ {
+  "platform": "facebook-ad-library",
+  "platformName": "Facebook Ad Library",
+  "module": "facebook_ad_library",
+  "method": "GET",
+  "path": "/facebook-ad-library/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "facebook_ad_library().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download an ad media file",
+  "docs": "https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "facebook-ad-library",
+  "platformName": "Facebook Ad Library",
+  "module": "facebook_ad_library",
+  "method": "POST",
+  "path": "/facebook-ad-library/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "facebook_ad_library().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse an Ad Library URL",
+  "docs": "https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=crm"
+  }
+ },
+ {
+  "platform": "google-ad-library",
+  "platformName": "Google Ad Library",
+  "module": "google_ad_library",
+  "method": "POST",
+  "path": "/google-ad-library/search-ads",
+  "specPath": "/search-ads",
+  "operationId": "search-ads",
+  "rustMethod": "google_ad_library().search_ads",
+  "request": "SearchAdsRequest",
+  "response": "SearchAdsResponse",
+  "summary": "Find the ads a brand is running",
+  "docs": "https://fetchlayer.dev/documentation/google-ad-library/endpoints/search-ads",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "Nike",
+   "region": "US",
+   "surfaces": [
+    "youtube",
+    "search"
+   ],
+   "adFormat": "video",
+   "limit": 30
+  }
+ },
+ {
+  "platform": "google-ad-library",
+  "platformName": "Google Ad Library",
+  "module": "google_ad_library",
+  "method": "POST",
+  "path": "/google-ad-library/advertiser-ads",
+  "specPath": "/advertiser-ads",
+  "operationId": "advertiser-ads",
+  "rustMethod": "google_ad_library().advertiser_ads",
+  "request": "AdvertiserAdsRequest",
+  "response": "AdvertiserAdsResponse",
+  "summary": "Get every ad one advertiser runs",
+  "docs": "https://fetchlayer.dev/documentation/google-ad-library/endpoints/advertiser-ads",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "advertiser": "AR16735076323512287233",
+   "region": "US",
+   "pages": 3
+  }
+ },
+ {
+  "platform": "google-ad-library",
+  "platformName": "Google Ad Library",
+  "module": "google_ad_library",
+  "method": "POST",
+  "path": "/google-ad-library/search-advertisers",
+  "specPath": "/search-advertisers",
+  "operationId": "search-advertisers",
+  "rustMethod": "google_ad_library().search_advertisers",
+  "request": "SearchAdvertisersRequest",
+  "response": "SearchAdvertisersResponse",
+  "summary": "Find advertisers by name",
+  "docs": "https://fetchlayer.dev/documentation/google-ad-library/endpoints/search-advertisers",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "Nike",
+   "region": "US",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "google-ad-library",
+  "platformName": "Google Ad Library",
+  "module": "google_ad_library",
+  "method": "POST",
+  "path": "/google-ad-library/advertiser-profile",
+  "specPath": "/advertiser-profile",
+  "operationId": "advertiser-profile",
+  "rustMethod": "google_ad_library().advertiser_profile",
+  "request": "AdvertiserProfileRequest",
+  "response": "AdvertiserProfileResponse",
+  "summary": "Get an advertiser's verified identity",
+  "docs": "https://fetchlayer.dev/documentation/google-ad-library/endpoints/advertiser-profile",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "advertiser": "AR16735076323512287233"
+  }
+ },
+ {
+  "platform": "google-ad-library",
+  "platformName": "Google Ad Library",
+  "module": "google_ad_library",
+  "method": "POST",
+  "path": "/google-ad-library/ad-detail",
+  "specPath": "/ad-detail",
+  "operationId": "ad-detail",
+  "rustMethod": "google_ad_library().ad_detail",
+  "request": "AdDetailRequest",
+  "response": "AdDetailResponse",
+  "summary": "Get one ad in full",
+  "docs": "https://fetchlayer.dev/documentation/google-ad-library/endpoints/ad-detail",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "ad": "CR01095486659304095745",
+   "advertiser": "AR16735076323512287233",
+   "includeRunDates": true
+  }
+ },
+ {
+  "platform": "google-ad-library",
+  "platformName": "Google Ad Library",
+  "module": "google_ad_library",
+  "method": "POST",
+  "path": "/google-ad-library/ad-media",
+  "specPath": "/ad-media",
+  "operationId": "ad-media",
+  "rustMethod": "google_ad_library().ad_media",
+  "request": "AdMediaRequest",
+  "response": "AdMediaResponse",
+  "summary": "Get an ad's videos and images",
+  "docs": "https://fetchlayer.dev/documentation/google-ad-library/endpoints/ad-media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "ad": "CR01095486659304095745",
+   "advertiser": "AR16735076323512287233",
+   "kinds": [
+    "video",
+    "image"
+   ],
+   "probe": true
+  }
+ },
+ {
+  "platform": "google-ad-library",
+  "platformName": "Google Ad Library",
+  "module": "google_ad_library",
+  "method": "GET",
+  "path": "/google-ad-library/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "google_ad_library().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download an ad media file",
+  "docs": "https://fetchlayer.dev/documentation/google-ad-library/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "google-ad-library",
+  "platformName": "Google Ad Library",
+  "module": "google_ad_library",
+  "method": "POST",
+  "path": "/google-ad-library/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "google_ad_library().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse an Ad Library URL",
+  "docs": "https://fetchlayer.dev/documentation/google-ad-library/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://adstransparency.google.com/advertiser/AR16735076323512287233?region=US"
+  }
+ },
+ {
+  "platform": "linkedin-ad-library",
+  "platformName": "LinkedIn Ad Library",
+  "module": "linkedin_ad_library",
+  "method": "POST",
+  "path": "/linkedin-ad-library/search-ads",
+  "specPath": "/search-ads",
+  "operationId": "search-ads",
+  "rustMethod": "linkedin_ad_library().search_ads",
+  "request": "SearchAdsRequest",
+  "response": "SearchAdsResponse",
+  "summary": "Search ads by keyword",
+  "docs": "https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/search-ads",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "marketing automation",
+   "country": "US",
+   "dateRange": "current-year",
+   "limit": 30
+  }
+ },
+ {
+  "platform": "linkedin-ad-library",
+  "platformName": "LinkedIn Ad Library",
+  "module": "linkedin_ad_library",
+  "method": "POST",
+  "path": "/linkedin-ad-library/advertiser-ads",
+  "specPath": "/advertiser-ads",
+  "operationId": "advertiser-ads",
+  "rustMethod": "linkedin_ad_library().advertiser_ads",
+  "request": "AdvertiserAdsRequest",
+  "response": "AdvertiserAdsResponse",
+  "summary": "Get every ad one advertiser runs",
+  "docs": "https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/advertiser-ads",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "advertiser": "https://www.linkedin.com/company/adobe",
+   "dateRange": "last-30-days",
+   "pages": 3
+  }
+ },
+ {
+  "platform": "linkedin-ad-library",
+  "platformName": "LinkedIn Ad Library",
+  "module": "linkedin_ad_library",
+  "method": "POST",
+  "path": "/linkedin-ad-library/search-advertisers",
+  "specPath": "/search-advertisers",
+  "operationId": "search-advertisers",
+  "rustMethod": "linkedin_ad_library().search_advertisers",
+  "request": "SearchAdvertisersRequest",
+  "response": "SearchAdvertisersResponse",
+  "summary": "Find advertisers by name",
+  "docs": "https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/search-advertisers",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "Adobe",
+   "country": "US",
+   "pages": 5,
+   "limit": 20
+  }
+ },
+ {
+  "platform": "linkedin-ad-library",
+  "platformName": "LinkedIn Ad Library",
+  "module": "linkedin_ad_library",
+  "method": "POST",
+  "path": "/linkedin-ad-library/ad-detail",
+  "specPath": "/ad-detail",
+  "operationId": "ad-detail",
+  "rustMethod": "linkedin_ad_library().ad_detail",
+  "request": "AdDetailRequest",
+  "response": "AdDetailResponse",
+  "summary": "Get one ad in full",
+  "docs": "https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/ad-detail",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "ad": "1624146516"
+  }
+ },
+ {
+  "platform": "linkedin-ad-library",
+  "platformName": "LinkedIn Ad Library",
+  "module": "linkedin_ad_library",
+  "method": "POST",
+  "path": "/linkedin-ad-library/ad-media",
+  "specPath": "/ad-media",
+  "operationId": "ad-media",
+  "rustMethod": "linkedin_ad_library().ad_media",
+  "request": "AdMediaRequest",
+  "response": "AdMediaResponse",
+  "summary": "Get an ad's videos and images",
+  "docs": "https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/ad-media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "ad": "1624146516",
+   "kinds": [
+    "video",
+    "image"
+   ],
+   "preferHighQuality": true,
+   "probe": true
+  }
+ },
+ {
+  "platform": "linkedin-ad-library",
+  "platformName": "LinkedIn Ad Library",
+  "module": "linkedin_ad_library",
+  "method": "GET",
+  "path": "/linkedin-ad-library/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "linkedin_ad_library().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download an ad media file",
+  "docs": "https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "linkedin-ad-library",
+  "platformName": "LinkedIn Ad Library",
+  "module": "linkedin_ad_library",
+  "method": "POST",
+  "path": "/linkedin-ad-library/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "linkedin_ad_library().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse an Ad Library URL",
+  "docs": "https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://www.linkedin.com/ad-library/search?companyName=Adobe%20for%20Business&countries=%5B%22US%22%5D&dateOption=last-30-days"
+  }
+ },
+ {
+  "platform": "tiktok-ad-library",
+  "platformName": "TikTok Ad Library",
+  "module": "tiktok_ad_library",
+  "method": "POST",
+  "path": "/tiktok-ad-library/search-ads",
+  "specPath": "/search-ads",
+  "operationId": "search-ads",
+  "rustMethod": "tiktok_ad_library().search_ads",
+  "request": "SearchAdsRequest",
+  "response": "SearchAdsResponse",
+  "summary": "Search ads by keyword",
+  "docs": "https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/search-ads",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "skincare routine",
+   "country": "DE",
+   "adStatus": "active",
+   "mediaType": "video",
+   "limit": 30
+  }
+ },
+ {
+  "platform": "tiktok-ad-library",
+  "platformName": "TikTok Ad Library",
+  "module": "tiktok_ad_library",
+  "method": "POST",
+  "path": "/tiktok-ad-library/advertiser-ads",
+  "specPath": "/advertiser-ads",
+  "operationId": "advertiser-ads",
+  "rustMethod": "tiktok_ad_library().advertiser_ads",
+  "request": "AdvertiserAdsRequest",
+  "response": "AdvertiserAdsResponse",
+  "summary": "Get every ad one advertiser has run",
+  "docs": "https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/advertiser-ads",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "advertiser": "SAMSUNG ELECTRONICS (UK) LIMITED",
+   "country": "GB",
+   "adStatus": "all",
+   "pages": 3
+  }
+ },
+ {
+  "platform": "tiktok-ad-library",
+  "platformName": "TikTok Ad Library",
+  "module": "tiktok_ad_library",
+  "method": "POST",
+  "path": "/tiktok-ad-library/search-advertisers",
+  "specPath": "/search-advertisers",
+  "operationId": "search-advertisers",
+  "rustMethod": "tiktok_ad_library().search_advertisers",
+  "request": "SearchAdvertisersRequest",
+  "response": "SearchAdvertisersResponse",
+  "summary": "Find advertisers by name",
+  "docs": "https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/search-advertisers",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "Samsung",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "tiktok-ad-library",
+  "platformName": "TikTok Ad Library",
+  "module": "tiktok_ad_library",
+  "method": "POST",
+  "path": "/tiktok-ad-library/advertiser-profile",
+  "specPath": "/advertiser-profile",
+  "operationId": "advertiser-profile",
+  "rustMethod": "tiktok_ad_library().advertiser_profile",
+  "request": "AdvertiserProfileRequest",
+  "response": "AdvertiserProfileResponse",
+  "summary": "Get an advertiser's profile",
+  "docs": "https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/advertiser-profile",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "advertiser": "SAMSUNG ELECTRONICS (UK) LIMITED",
+   "country": "GB"
+  }
+ },
+ {
+  "platform": "tiktok-ad-library",
+  "platformName": "TikTok Ad Library",
+  "module": "tiktok_ad_library",
+  "method": "POST",
+  "path": "/tiktok-ad-library/ad-detail",
+  "specPath": "/ad-detail",
+  "operationId": "ad-detail",
+  "rustMethod": "tiktok_ad_library().ad_detail",
+  "request": "AdDetailRequest",
+  "response": "AdDetailResponse",
+  "summary": "Get one ad in full",
+  "docs": "https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/ad-detail",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "ad": "1874672994333698"
+  }
+ },
+ {
+  "platform": "tiktok-ad-library",
+  "platformName": "TikTok Ad Library",
+  "module": "tiktok_ad_library",
+  "method": "POST",
+  "path": "/tiktok-ad-library/ad-media",
+  "specPath": "/ad-media",
+  "operationId": "ad-media",
+  "rustMethod": "tiktok_ad_library().ad_media",
+  "request": "AdMediaRequest",
+  "response": "AdMediaResponse",
+  "summary": "Get an ad's videos and images",
+  "docs": "https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/ad-media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "ad": "1874672994333698",
+   "kinds": [
+    "video",
+    "thumbnail"
+   ],
+   "probe": true
+  }
+ },
+ {
+  "platform": "tiktok-ad-library",
+  "platformName": "TikTok Ad Library",
+  "module": "tiktok_ad_library",
+  "method": "GET",
+  "path": "/tiktok-ad-library/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "tiktok_ad_library().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download an ad media file",
+  "docs": "https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "tiktok-ad-library",
+  "platformName": "TikTok Ad Library",
+  "module": "tiktok_ad_library",
+  "method": "POST",
+  "path": "/tiktok-ad-library/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "tiktok_ad_library().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a TikTok Ad Library URL",
+  "docs": "https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://library.tiktok.com/ads?region=GB&adv_name=SAMSUNG%20ELECTRONICS%20(UK)%20LIMITED&type=1"
+  }
+ },
+ {
+  "platform": "trustpilot",
+  "platformName": "Trustpilot",
+  "module": "trustpilot",
+  "method": "POST",
+  "path": "/trustpilot/search-companies",
+  "specPath": "/search-companies",
+  "operationId": "search-companies",
+  "rustMethod": "trustpilot().search_companies",
+  "request": "SearchCompaniesRequest",
+  "response": "SearchCompaniesResponse",
+  "summary": "Find companies by name",
+  "docs": "https://fetchlayer.dev/documentation/trustpilot/endpoints/search-companies",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "meal kit delivery",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "trustpilot",
+  "platformName": "Trustpilot",
+  "module": "trustpilot",
+  "method": "POST",
+  "path": "/trustpilot/company-profile",
+  "specPath": "/company-profile",
+  "operationId": "company-profile",
+  "rustMethod": "trustpilot().company_profile",
+  "request": "CompanyProfileRequest",
+  "response": "CompanyProfileResponse",
+  "summary": "Get a company’s rating summary",
+  "docs": "https://fetchlayer.dev/documentation/trustpilot/endpoints/company-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "company": "hellofresh.com"
+  }
+ },
+ {
+  "platform": "trustpilot",
+  "platformName": "Trustpilot",
+  "module": "trustpilot",
+  "method": "POST",
+  "path": "/trustpilot/company-reviews",
+  "specPath": "/company-reviews",
+  "operationId": "company-reviews",
+  "rustMethod": "trustpilot().company_reviews",
+  "request": "CompanyReviewsRequest",
+  "response": "CompanyReviewsResponse",
+  "summary": "Get a company’s reviews",
+  "docs": "https://fetchlayer.dev/documentation/trustpilot/endpoints/company-reviews",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "company": "hellofresh.com",
+   "stars": [
+    1,
+    2
+   ],
+   "language": "en",
+   "dateWindow": "last3months",
+   "limit": 200,
+   "pages": 10
+  }
+ },
+ {
+  "platform": "trustpilot",
+  "platformName": "Trustpilot",
+  "module": "trustpilot",
+  "method": "POST",
+  "path": "/trustpilot/review",
+  "specPath": "/review",
+  "operationId": "review",
+  "rustMethod": "trustpilot().review",
+  "request": "ReviewRequest",
+  "response": "ReviewResponse",
+  "summary": "Get one review by id",
+  "docs": "https://fetchlayer.dev/documentation/trustpilot/endpoints/review",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "review": "https://www.trustpilot.com/reviews/6aacabb3d3f1adf0be67d112"
+  }
+ },
+ {
+  "platform": "trustpilot",
+  "platformName": "Trustpilot",
+  "module": "trustpilot",
+  "method": "POST",
+  "path": "/trustpilot/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "trustpilot().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Trustpilot URL",
+  "docs": "https://fetchlayer.dev/documentation/trustpilot/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.trustpilot.com/review/hellofresh.com?stars=1&stars=2&languages=en&date=last3months"
+  }
+ },
+ {
+  "platform": "tripadvisor",
+  "platformName": "Tripadvisor",
+  "module": "tripadvisor",
+  "method": "POST",
+  "path": "/tripadvisor/search-locations",
+  "specPath": "/search-locations",
+  "operationId": "search-locations",
+  "rustMethod": "tripadvisor().search_locations",
+  "request": "SearchLocationsRequest",
+  "response": "SearchLocationsResponse",
+  "summary": "Find places by name",
+  "docs": "https://fetchlayer.dev/documentation/tripadvisor/endpoints/search-locations",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "Park Hyatt Tokyo",
+   "locationTypes": [
+    "hotel"
+   ],
+   "limit": 5
+  }
+ },
+ {
+  "platform": "tripadvisor",
+  "platformName": "Tripadvisor",
+  "module": "tripadvisor",
+  "method": "POST",
+  "path": "/tripadvisor/location-profile",
+  "specPath": "/location-profile",
+  "operationId": "location-profile",
+  "rustMethod": "tripadvisor().location_profile",
+  "request": "LocationProfileRequest",
+  "response": "LocationProfileResponse",
+  "summary": "Get a place's profile",
+  "docs": "https://fetchlayer.dev/documentation/tripadvisor/endpoints/location-profile",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "location": "307368"
+  }
+ },
+ {
+  "platform": "tripadvisor",
+  "platformName": "Tripadvisor",
+  "module": "tripadvisor",
+  "method": "POST",
+  "path": "/tripadvisor/location-reviews",
+  "specPath": "/location-reviews",
+  "operationId": "location-reviews",
+  "rustMethod": "tripadvisor().location_reviews",
+  "request": "LocationReviewsRequest",
+  "response": "LocationReviewsResponse",
+  "summary": "Get a place's reviews",
+  "docs": "https://fetchlayer.dev/documentation/tripadvisor/endpoints/location-reviews",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "location": "307368",
+   "pages": 5,
+   "sortBy": "recent",
+   "minRating": 4,
+   "photosPerReview": 4
+  }
+ },
+ {
+  "platform": "tripadvisor",
+  "platformName": "Tripadvisor",
+  "module": "tripadvisor",
+  "method": "POST",
+  "path": "/tripadvisor/location-photos",
+  "specPath": "/location-photos",
+  "operationId": "location-photos",
+  "rustMethod": "tripadvisor().location_photos",
+  "request": "LocationPhotosRequest",
+  "response": "LocationPhotosResponse",
+  "summary": "Get a place's photos",
+  "docs": "https://fetchlayer.dev/documentation/tripadvisor/endpoints/location-photos",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "location": "307368",
+   "limit": 50
+  }
+ },
+ {
+  "platform": "tripadvisor",
+  "platformName": "Tripadvisor",
+  "module": "tripadvisor",
+  "method": "GET",
+  "path": "/tripadvisor/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "tripadvisor().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download a place photo",
+  "docs": "https://fetchlayer.dev/documentation/tripadvisor/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "tripadvisor",
+  "platformName": "Tripadvisor",
+  "module": "tripadvisor",
+  "method": "POST",
+  "path": "/tripadvisor/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "tripadvisor().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Tripadvisor URL",
+  "docs": "https://fetchlayer.dev/documentation/tripadvisor/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://www.tripadvisor.com/Hotel_Review-g14133673-d307368-Reviews-Park_Hyatt_Tokyo-Nishishinjuku_Shinjuku_Tokyo_Tokyo_Prefecture_Kanto.html"
+  }
+ },
+ {
+  "platform": "glassdoor",
+  "platformName": "Glassdoor",
+  "module": "glassdoor",
+  "method": "POST",
+  "path": "/glassdoor/search-companies",
+  "specPath": "/search-companies",
+  "operationId": "search-companies",
+  "rustMethod": "glassdoor().search_companies",
+  "request": "SearchCompaniesRequest",
+  "response": "SearchCompaniesResponse",
+  "summary": "Find companies by name",
+  "docs": "https://fetchlayer.dev/documentation/glassdoor/endpoints/search-companies",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "Stripe",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "glassdoor",
+  "platformName": "Glassdoor",
+  "module": "glassdoor",
+  "method": "POST",
+  "path": "/glassdoor/company-profile",
+  "specPath": "/company-profile",
+  "operationId": "company-profile",
+  "rustMethod": "glassdoor().company_profile",
+  "request": "CompanyProfileRequest",
+  "response": "CompanyProfileResponse",
+  "summary": "Get a company's ratings profile",
+  "docs": "https://fetchlayer.dev/documentation/glassdoor/endpoints/company-profile",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "company": "671932"
+  }
+ },
+ {
+  "platform": "glassdoor",
+  "platformName": "Glassdoor",
+  "module": "glassdoor",
+  "method": "POST",
+  "path": "/glassdoor/company-reviews",
+  "specPath": "/company-reviews",
+  "operationId": "company-reviews",
+  "rustMethod": "glassdoor().company_reviews",
+  "request": "CompanyReviewsRequest",
+  "response": "CompanyReviewsResponse",
+  "summary": "Get a company's employee reviews",
+  "docs": "https://fetchlayer.dev/documentation/glassdoor/endpoints/company-reviews",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "company": "671932",
+   "pages": 3,
+   "limit": 60,
+   "sortBy": "date",
+   "sortDirection": "desc"
+  }
+ },
+ {
+  "platform": "glassdoor",
+  "platformName": "Glassdoor",
+  "module": "glassdoor",
+  "method": "POST",
+  "path": "/glassdoor/company-salaries",
+  "specPath": "/company-salaries",
+  "operationId": "company-salaries",
+  "rustMethod": "glassdoor().company_salaries",
+  "request": "CompanySalariesRequest",
+  "response": "CompanySalariesResponse",
+  "summary": "Get reported pay by role",
+  "docs": "https://fetchlayer.dev/documentation/glassdoor/endpoints/company-salaries",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "company": "671932",
+   "limit": 25
+  }
+ },
+ {
+  "platform": "glassdoor",
+  "platformName": "Glassdoor",
+  "module": "glassdoor",
+  "method": "POST",
+  "path": "/glassdoor/interview-reports",
+  "specPath": "/interview-reports",
+  "operationId": "interview-reports",
+  "rustMethod": "glassdoor().interview_reports",
+  "request": "InterviewReportsRequest",
+  "response": "InterviewReportsResponse",
+  "summary": "Get candidate interview reports",
+  "docs": "https://fetchlayer.dev/documentation/glassdoor/endpoints/interview-reports",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "company": "671932",
+   "pages": 2,
+   "limit": 40
+  }
+ },
+ {
+  "platform": "glassdoor",
+  "platformName": "Glassdoor",
+  "module": "glassdoor",
+  "method": "POST",
+  "path": "/glassdoor/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "glassdoor().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Glassdoor URL",
+  "docs": "https://fetchlayer.dev/documentation/glassdoor/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://www.glassdoor.com/Reviews/Stripe-Reviews-E671932_P3.htm"
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/book-detail",
+  "specPath": "/book-detail",
+  "operationId": "book-detail",
+  "rustMethod": "goodreads().book_detail",
+  "request": "BookDetailRequest",
+  "response": "BookDetailResponse",
+  "summary": "Get one book in full",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/book-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "book": 5907,
+   "includeSimilarBooks": true,
+   "includeLists": true
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/book-reviews",
+  "specPath": "/book-reviews",
+  "operationId": "book-reviews",
+  "rustMethod": "goodreads().book_reviews",
+  "request": "BookReviewsRequest",
+  "response": "BookReviewsResponse",
+  "summary": "Read a book’s reviews",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/book-reviews",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "book": 5907,
+   "sort": "popular",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/review-comments",
+  "specPath": "/review-comments",
+  "operationId": "review-comments",
+  "rustMethod": "goodreads().review_comments",
+  "request": "ReviewCommentsRequest",
+  "response": "ReviewCommentsResponse",
+  "summary": "Read the comments under a review",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/review-comments",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "reviewId": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.K57x5TdipsgcUAYo53Udhg",
+   "limit": 3
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/book-editions",
+  "specPath": "/book-editions",
+  "operationId": "book-editions",
+  "rustMethod": "goodreads().book_editions",
+  "request": "BookEditionsRequest",
+  "response": "BookEditionsResponse",
+  "summary": "List every edition of a book",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/book-editions",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "book": 5907,
+   "limit": 20
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/search-books",
+  "specPath": "/search-books",
+  "operationId": "search-books",
+  "rustMethod": "goodreads().search_books",
+  "request": "SearchBooksRequest",
+  "response": "SearchBooksResponse",
+  "summary": "Search books",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/search-books",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "the hobbit",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/search-authors",
+  "specPath": "/search-authors",
+  "operationId": "search-authors",
+  "rustMethod": "goodreads().search_authors",
+  "request": "SearchAuthorsRequest",
+  "response": "SearchAuthorsResponse",
+  "summary": "Search authors",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/search-authors",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "tolkien",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/author-profile",
+  "specPath": "/author-profile",
+  "operationId": "author-profile",
+  "rustMethod": "goodreads().author_profile",
+  "request": "AuthorProfileRequest",
+  "response": "AuthorProfileResponse",
+  "summary": "Get an author’s profile",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/author-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "author": 656983
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/author-books",
+  "specPath": "/author-books",
+  "operationId": "author-books",
+  "rustMethod": "goodreads().author_books",
+  "request": "AuthorBooksRequest",
+  "response": "AuthorBooksResponse",
+  "summary": "List every book by an author",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/author-books",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "author": 656983,
+   "limit": 30
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/quotes",
+  "specPath": "/quotes",
+  "operationId": "quotes",
+  "rustMethod": "goodreads().quotes",
+  "request": "QuotesRequest",
+  "response": "QuotesResponse",
+  "summary": "Read quotes",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/quotes",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "author": 656983,
+   "limit": 5
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/series",
+  "specPath": "/series",
+  "operationId": "series",
+  "rustMethod": "goodreads().series",
+  "request": "SeriesRequest",
+  "response": "SeriesResponse",
+  "summary": "Get a series in reading order",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/series",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "series": 66175
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/list",
+  "specPath": "/list",
+  "operationId": "list",
+  "rustMethod": "goodreads().list",
+  "request": "ListRequest",
+  "response": "ListResponse",
+  "summary": "Read a Listopia list",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/list",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "list": 1,
+   "limit": 10
+  }
+ },
+ {
+  "platform": "goodreads",
+  "platformName": "Goodreads",
+  "module": "goodreads",
+  "method": "POST",
+  "path": "/goodreads/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "goodreads().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Resolve a Goodreads link",
+  "docs": "https://fetchlayer.dev/documentation/goodreads/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.goodreads.com/book/show/5907.The_Hobbit"
+  }
+ },
+ {
+  "platform": "producthunt",
+  "platformName": "Product Hunt",
+  "module": "producthunt",
+  "method": "POST",
+  "path": "/producthunt/search-products",
+  "specPath": "/search-products",
+  "operationId": "search-products",
+  "rustMethod": "producthunt().search_products",
+  "request": "SearchProductsRequest",
+  "response": "SearchProductsResponse",
+  "summary": "Search products by keyword",
+  "docs": "https://fetchlayer.dev/documentation/producthunt/endpoints/search-products",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "ai note taking",
+   "limit": 30
+  }
+ },
+ {
+  "platform": "producthunt",
+  "platformName": "Product Hunt",
+  "module": "producthunt",
+  "method": "POST",
+  "path": "/producthunt/product-detail",
+  "specPath": "/product-detail",
+  "operationId": "product-detail",
+  "rustMethod": "producthunt().product_detail",
+  "request": "ProductDetailRequest",
+  "response": "ProductDetailResponse",
+  "summary": "Read a product and its launch",
+  "docs": "https://fetchlayer.dev/documentation/producthunt/endpoints/product-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "product": "notion",
+   "includeLaunches": true
+  }
+ },
+ {
+  "platform": "producthunt",
+  "platformName": "Product Hunt",
+  "module": "producthunt",
+  "method": "POST",
+  "path": "/producthunt/product-comments",
+  "specPath": "/product-comments",
+  "operationId": "product-comments",
+  "rustMethod": "producthunt().product_comments",
+  "request": "ProductCommentsRequest",
+  "response": "ProductCommentsResponse",
+  "summary": "Get a launch's comment threads",
+  "docs": "https://fetchlayer.dev/documentation/producthunt/endpoints/product-comments",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "product": "notion",
+   "sortBy": "SCORE",
+   "limit": 50,
+   "pageSize": 20
+  }
+ },
+ {
+  "platform": "producthunt",
+  "platformName": "Product Hunt",
+  "module": "producthunt",
+  "method": "POST",
+  "path": "/producthunt/leaderboard",
+  "specPath": "/leaderboard",
+  "operationId": "leaderboard",
+  "rustMethod": "producthunt().leaderboard",
+  "request": "LeaderboardRequest",
+  "response": "LeaderboardResponse",
+  "summary": "Ranked launches for a period",
+  "docs": "https://fetchlayer.dev/documentation/producthunt/endpoints/leaderboard",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "period": "daily",
+   "date": "2026-09-01",
+   "limit": 20
+  }
+ },
+ {
+  "platform": "producthunt",
+  "platformName": "Product Hunt",
+  "module": "producthunt",
+  "method": "POST",
+  "path": "/producthunt/topic-products",
+  "specPath": "/topic-products",
+  "operationId": "topic-products",
+  "rustMethod": "producthunt().topic_products",
+  "request": "TopicProductsRequest",
+  "response": "TopicProductsResponse",
+  "summary": "Products in a topic",
+  "docs": "https://fetchlayer.dev/documentation/producthunt/endpoints/topic-products",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "topic": "developer-tools",
+   "sortBy": "most_recent_launch",
+   "limit": 50
+  }
+ },
+ {
+  "platform": "producthunt",
+  "platformName": "Product Hunt",
+  "module": "producthunt",
+  "method": "POST",
+  "path": "/producthunt/collections",
+  "specPath": "/collections",
+  "operationId": "collections",
+  "rustMethod": "producthunt().collections",
+  "request": "CollectionsRequest",
+  "response": "CollectionsResponse",
+  "summary": "Search or browse collections",
+  "docs": "https://fetchlayer.dev/documentation/producthunt/endpoints/collections",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "design tools",
+   "limit": 20
+  }
+ },
+ {
+  "platform": "producthunt",
+  "platformName": "Product Hunt",
+  "module": "producthunt",
+  "method": "POST",
+  "path": "/producthunt/user-profile",
+  "specPath": "/user-profile",
+  "operationId": "user-profile",
+  "rustMethod": "producthunt().user_profile",
+  "request": "UserProfileRequest",
+  "response": "UserProfileResponse",
+  "summary": "Get a maker or hunter profile",
+  "docs": "https://fetchlayer.dev/documentation/producthunt/endpoints/user-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "rrhoover"
+  }
+ },
+ {
+  "platform": "producthunt",
+  "platformName": "Product Hunt",
+  "module": "producthunt",
+  "method": "GET",
+  "path": "/producthunt/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "producthunt().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download a product or launch image",
+  "docs": "https://fetchlayer.dev/documentation/producthunt/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "producthunt",
+  "platformName": "Product Hunt",
+  "module": "producthunt",
+  "method": "POST",
+  "path": "/producthunt/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "producthunt().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Product Hunt URL",
+  "docs": "https://fetchlayer.dev/documentation/producthunt/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://www.producthunt.com/posts/granola-2-0"
+  }
+ },
+ {
+  "platform": "google-maps",
+  "platformName": "Google Maps",
+  "module": "google_maps",
+  "method": "POST",
+  "path": "/google-maps/place-search",
+  "specPath": "/place-search",
+  "operationId": "place-search",
+  "rustMethod": "google_maps().place_search",
+  "request": "PlaceSearchRequest",
+  "response": "PlaceSearchResponse",
+  "summary": "Search Google Maps for places",
+  "docs": "https://fetchlayer.dev/documentation/google-maps/endpoints/place-search",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "coffee shops",
+   "location": "Denver, CO",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "google-maps",
+  "platformName": "Google Maps",
+  "module": "google_maps",
+  "method": "POST",
+  "path": "/google-maps/place-details",
+  "specPath": "/place-details",
+  "operationId": "place-details",
+  "rustMethod": "google_maps().place_details",
+  "request": "PlaceDetailsRequest",
+  "response": "PlaceDetailsResponse",
+  "summary": "Get one Google Maps place in full",
+  "docs": "https://fetchlayer.dev/documentation/google-maps/endpoints/place-details",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "placeIdOrUrl": "0x47e61d19ca7ae2bd:0x57faf8cb6310e660"
+  }
+ },
+ {
+  "platform": "google-maps",
+  "platformName": "Google Maps",
+  "module": "google_maps",
+  "method": "POST",
+  "path": "/google-maps/place-contacts",
+  "specPath": "/place-contacts",
+  "operationId": "place-contacts",
+  "rustMethod": "google_maps().place_contacts",
+  "request": "PlaceContactsRequest",
+  "response": "PlaceContactsResponse",
+  "summary": "Collect contact details from place websites",
+  "docs": "https://fetchlayer.dev/documentation/google-maps/endpoints/place-contacts",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "places": [
+    "ChIJ4YBYuiB5bIcR4CF00Xm9cC0"
+   ],
+   "websites": [
+    "http://www.scr3amnsugar.com/"
+   ]
+  }
+ },
+ {
+  "platform": "google-maps",
+  "platformName": "Google Maps",
+  "module": "google_maps",
+  "method": "POST",
+  "path": "/google-maps/reviews",
+  "specPath": "/reviews",
+  "operationId": "reviews",
+  "rustMethod": "google_maps().reviews",
+  "request": "ReviewsRequest",
+  "response": "ReviewsResponse",
+  "summary": "Fetch place reviews",
+  "docs": "https://fetchlayer.dev/documentation/google-maps/endpoints/reviews",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "placeIdOrUrl": "ChIJLU7jZClu5kcR4PcOOO6p3I0",
+   "pages": 1,
+   "maxReviews": 20,
+   "reviewsPerPage": 20,
+   "sortBy": "mostRelevant"
+  }
+ },
+ {
+  "platform": "shopify-stores",
+  "platformName": "Shopify stores",
+  "module": "shopify_stores",
+  "method": "POST",
+  "path": "/shopify-stores/detect-store",
+  "specPath": "/detect-store",
+  "operationId": "detect-store",
+  "rustMethod": "shopify_stores().detect_store",
+  "request": "DetectStoreRequest",
+  "response": "DetectStoreResponse",
+  "summary": "Check whether a domain is Shopify",
+  "docs": "https://fetchlayer.dev/documentation/shopify-stores/endpoints/detect-store",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "allbirds.com"
+  }
+ },
+ {
+  "platform": "shopify-stores",
+  "platformName": "Shopify stores",
+  "module": "shopify_stores",
+  "method": "POST",
+  "path": "/shopify-stores/store-profile",
+  "specPath": "/store-profile",
+  "operationId": "store-profile",
+  "rustMethod": "shopify_stores().store_profile",
+  "request": "StoreProfileRequest",
+  "response": "StoreProfileResponse",
+  "summary": "Get a store's profile",
+  "docs": "https://fetchlayer.dev/documentation/shopify-stores/endpoints/store-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "allbirds.com"
+  }
+ },
+ {
+  "platform": "shopify-stores",
+  "platformName": "Shopify stores",
+  "module": "shopify_stores",
+  "method": "POST",
+  "path": "/shopify-stores/products",
+  "specPath": "/products",
+  "operationId": "products",
+  "rustMethod": "shopify_stores().products",
+  "request": "ProductsRequest",
+  "response": "ProductsResponse",
+  "summary": "List a store's products",
+  "docs": "https://fetchlayer.dev/documentation/shopify-stores/endpoints/products",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "allbirds.com",
+   "limit": 50,
+   "pages": 2
+  }
+ },
+ {
+  "platform": "shopify-stores",
+  "platformName": "Shopify stores",
+  "module": "shopify_stores",
+  "method": "POST",
+  "path": "/shopify-stores/product-detail",
+  "specPath": "/product-detail",
+  "operationId": "product-detail",
+  "rustMethod": "shopify_stores().product_detail",
+  "request": "ProductDetailRequest",
+  "response": "ProductDetailResponse",
+  "summary": "Get one product in full",
+  "docs": "https://fetchlayer.dev/documentation/shopify-stores/endpoints/product-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "product": "https://allbirds.com/products/mens-tree-runner-nz-natural-white"
+  }
+ },
+ {
+  "platform": "shopify-stores",
+  "platformName": "Shopify stores",
+  "module": "shopify_stores",
+  "method": "POST",
+  "path": "/shopify-stores/collections",
+  "specPath": "/collections",
+  "operationId": "collections",
+  "rustMethod": "shopify_stores().collections",
+  "request": "CollectionsRequest",
+  "response": "CollectionsResponse",
+  "summary": "List collections, or one collection's products",
+  "docs": "https://fetchlayer.dev/documentation/shopify-stores/endpoints/collections",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "allbirds.com",
+   "collection": "mens",
+   "limit": 100
+  }
+ },
+ {
+  "platform": "shopify-stores",
+  "platformName": "Shopify stores",
+  "module": "shopify_stores",
+  "method": "POST",
+  "path": "/shopify-stores/review-providers",
+  "specPath": "/review-providers",
+  "operationId": "review-providers",
+  "rustMethod": "shopify_stores().review_providers",
+  "request": "ReviewProvidersRequest",
+  "response": "ReviewProvidersResponse",
+  "summary": "Find the review service a store uses",
+  "docs": "https://fetchlayer.dev/documentation/shopify-stores/endpoints/review-providers",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "beardbrand.com"
+  }
+ },
+ {
+  "platform": "shopify-stores",
+  "platformName": "Shopify stores",
+  "module": "shopify_stores",
+  "method": "POST",
+  "path": "/shopify-stores/product-reviews",
+  "specPath": "/product-reviews",
+  "operationId": "product-reviews",
+  "rustMethod": "shopify_stores().product_reviews",
+  "request": "ProductReviewsRequest",
+  "response": "ProductReviewsResponse",
+  "summary": "Get a product's reviews",
+  "docs": "https://fetchlayer.dev/documentation/shopify-stores/endpoints/product-reviews",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "beardbrand.com",
+   "product": "fox-hunt-mens-cologne",
+   "limit": 20
+  }
+ },
+ {
+  "platform": "shopify-stores",
+  "platformName": "Shopify stores",
+  "module": "shopify_stores",
+  "method": "POST",
+  "path": "/shopify-stores/store-reviews",
+  "specPath": "/store-reviews",
+  "operationId": "store-reviews",
+  "rustMethod": "shopify_stores().store_reviews",
+  "request": "StoreReviewsRequest",
+  "response": "StoreReviewsResponse",
+  "summary": "Get a store's reviews",
+  "docs": "https://fetchlayer.dev/documentation/shopify-stores/endpoints/store-reviews",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "tatcha.com",
+   "limit": 20
+  }
+ },
+ {
+  "platform": "shopify-stores",
+  "platformName": "Shopify stores",
+  "module": "shopify_stores",
+  "method": "GET",
+  "path": "/shopify-stores/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "shopify_stores().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download a product image",
+  "docs": "https://fetchlayer.dev/documentation/shopify-stores/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "shopify-stores",
+  "platformName": "Shopify stores",
+  "module": "shopify_stores",
+  "method": "POST",
+  "path": "/shopify-stores/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "shopify_stores().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a store URL",
+  "docs": "https://fetchlayer.dev/documentation/shopify-stores/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://allbirds.com/products/mens-tree-runner-nz-natural-white?variant=41206418636880"
+  }
+ },
+ {
+  "platform": "woocommerce-stores",
+  "platformName": "WooCommerce stores",
+  "module": "woocommerce_stores",
+  "method": "POST",
+  "path": "/woocommerce-stores/detect-store",
+  "specPath": "/detect-store",
+  "operationId": "detect-store",
+  "rustMethod": "woocommerce_stores().detect_store",
+  "request": "DetectStoreRequest",
+  "response": "DetectStoreResponse",
+  "summary": "Check a domain runs WooCommerce",
+  "docs": "https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/detect-store",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "weber.co.za"
+  }
+ },
+ {
+  "platform": "woocommerce-stores",
+  "platformName": "WooCommerce stores",
+  "module": "woocommerce_stores",
+  "method": "POST",
+  "path": "/woocommerce-stores/store-profile",
+  "specPath": "/store-profile",
+  "operationId": "store-profile",
+  "rustMethod": "woocommerce_stores().store_profile",
+  "request": "StoreProfileRequest",
+  "response": "StoreProfileResponse",
+  "summary": "Get a store's details",
+  "docs": "https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/store-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "weber.co.za"
+  }
+ },
+ {
+  "platform": "woocommerce-stores",
+  "platformName": "WooCommerce stores",
+  "module": "woocommerce_stores",
+  "method": "POST",
+  "path": "/woocommerce-stores/products",
+  "specPath": "/products",
+  "operationId": "products",
+  "rustMethod": "woocommerce_stores().products",
+  "request": "ProductsRequest",
+  "response": "ProductsResponse",
+  "summary": "List a store's products",
+  "docs": "https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/products",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "weber.co.za",
+   "category": "braai",
+   "orderBy": "price",
+   "orderDirection": "asc",
+   "limit": 50
+  }
+ },
+ {
+  "platform": "woocommerce-stores",
+  "platformName": "WooCommerce stores",
+  "module": "woocommerce_stores",
+  "method": "POST",
+  "path": "/woocommerce-stores/product-detail",
+  "specPath": "/product-detail",
+  "operationId": "product-detail",
+  "rustMethod": "woocommerce_stores().product_detail",
+  "request": "ProductDetailRequest",
+  "response": "ProductDetailResponse",
+  "summary": "Get one product in full",
+  "docs": "https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/product-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "weber.co.za",
+   "product": "master-touch-57cm-slate-26",
+   "includeVariations": true
+  }
+ },
+ {
+  "platform": "woocommerce-stores",
+  "platformName": "WooCommerce stores",
+  "module": "woocommerce_stores",
+  "method": "POST",
+  "path": "/woocommerce-stores/categories",
+  "specPath": "/categories",
+  "operationId": "categories",
+  "rustMethod": "woocommerce_stores().categories",
+  "request": "CategoriesRequest",
+  "response": "CategoriesResponse",
+  "summary": "List a store's categories",
+  "docs": "https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/categories",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "weber.co.za",
+   "includeEmpty": false,
+   "limit": 100
+  }
+ },
+ {
+  "platform": "woocommerce-stores",
+  "platformName": "WooCommerce stores",
+  "module": "woocommerce_stores",
+  "method": "POST",
+  "path": "/woocommerce-stores/review-providers",
+  "specPath": "/review-providers",
+  "operationId": "review-providers",
+  "rustMethod": "woocommerce_stores().review_providers",
+  "request": "ReviewProvidersRequest",
+  "response": "ReviewProvidersResponse",
+  "summary": "Find where a store's reviews come from",
+  "docs": "https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/review-providers",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "godinguitars.com"
+  }
+ },
+ {
+  "platform": "woocommerce-stores",
+  "platformName": "WooCommerce stores",
+  "module": "woocommerce_stores",
+  "method": "POST",
+  "path": "/woocommerce-stores/product-reviews",
+  "specPath": "/product-reviews",
+  "operationId": "product-reviews",
+  "rustMethod": "woocommerce_stores().product_reviews",
+  "request": "ProductReviewsRequest",
+  "response": "ProductReviewsResponse",
+  "summary": "Get a product's reviews",
+  "docs": "https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/product-reviews",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "theveritasfarms.com",
+   "product": "2216",
+   "limit": 20
+  }
+ },
+ {
+  "platform": "woocommerce-stores",
+  "platformName": "WooCommerce stores",
+  "module": "woocommerce_stores",
+  "method": "POST",
+  "path": "/woocommerce-stores/store-reviews",
+  "specPath": "/store-reviews",
+  "operationId": "store-reviews",
+  "rustMethod": "woocommerce_stores().store_reviews",
+  "request": "StoreReviewsRequest",
+  "response": "StoreReviewsResponse",
+  "summary": "Get a store's reviews",
+  "docs": "https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/store-reviews",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "store": "otimos.co.uk",
+   "limit": 20
+  }
+ },
+ {
+  "platform": "woocommerce-stores",
+  "platformName": "WooCommerce stores",
+  "module": "woocommerce_stores",
+  "method": "GET",
+  "path": "/woocommerce-stores/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "woocommerce_stores().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download a product image",
+  "docs": "https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "woocommerce-stores",
+  "platformName": "WooCommerce stores",
+  "module": "woocommerce_stores",
+  "method": "POST",
+  "path": "/woocommerce-stores/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "woocommerce_stores().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a store URL",
+  "docs": "https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.weber.co.za/product/master-touch-57cm-slate-26/"
+  }
+ },
+ {
+  "platform": "amazon",
+  "platformName": "Amazon",
+  "module": "amazon",
+  "method": "POST",
+  "path": "/amazon/price-check",
+  "specPath": "/price-check",
+  "operationId": "price-check",
+  "rustMethod": "amazon().price_check",
+  "request": "PriceCheckRequest",
+  "response": "PriceCheckResponse",
+  "summary": "Check current prices for up to 20 products",
+  "docs": "https://fetchlayer.dev/documentation/amazon/endpoints/price-check",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "asins": [
+    "B09B8V1LZ3",
+    "B00FLYWNYQ",
+    "B07S98411N"
+   ],
+   "marketplace": "com"
+  }
+ },
+ {
+  "platform": "amazon",
+  "platformName": "Amazon",
+  "module": "amazon",
+  "method": "POST",
+  "path": "/amazon/product-details",
+  "specPath": "/product-details",
+  "operationId": "product-details",
+  "rustMethod": "amazon().product_details",
+  "request": "ProductDetailsRequest",
+  "response": "ProductDetailsResponse",
+  "summary": "Get one product in full",
+  "docs": "https://fetchlayer.dev/documentation/amazon/endpoints/product-details",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "product": "B09B8V1LZ3"
+  }
+ },
+ {
+  "platform": "amazon",
+  "platformName": "Amazon",
+  "module": "amazon",
+  "method": "POST",
+  "path": "/amazon/search-products",
+  "specPath": "/search-products",
+  "operationId": "search-products",
+  "rustMethod": "amazon().search_products",
+  "request": "SearchProductsRequest",
+  "response": "SearchProductsResponse",
+  "summary": "Search products by keyword",
+  "docs": "https://fetchlayer.dev/documentation/amazon/endpoints/search-products",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "mechanical keyboard",
+   "maxPrice": 100,
+   "marketplace": "com"
+  }
+ },
+ {
+  "platform": "amazon",
+  "platformName": "Amazon",
+  "module": "amazon",
+  "method": "POST",
+  "path": "/amazon/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "amazon().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse an Amazon URL",
+  "docs": "https://fetchlayer.dev/documentation/amazon/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.amazon.com/Instant-Pot-Multi-Use-Programmable-Pressure/dp/B00FLYWNYQ/ref=sr_1_3?keywords=instant+pot"
+  }
+ },
+ {
+  "platform": "ebay",
+  "platformName": "eBay",
+  "module": "ebay",
+  "method": "POST",
+  "path": "/ebay/search-listings",
+  "specPath": "/search-listings",
+  "operationId": "search-listings",
+  "rustMethod": "ebay().search_listings",
+  "request": "SearchListingsRequest",
+  "response": "SearchListingsResponse",
+  "summary": "Search live listings",
+  "docs": "https://fetchlayer.dev/documentation/ebay/endpoints/search-listings",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "anker usb c charger",
+   "condition": [
+    "new"
+   ],
+   "limit": 20
+  }
+ },
+ {
+  "platform": "ebay",
+  "platformName": "eBay",
+  "module": "ebay",
+  "method": "POST",
+  "path": "/ebay/listing-details",
+  "specPath": "/listing-details",
+  "operationId": "listing-details",
+  "rustMethod": "ebay().listing_details",
+  "request": "ListingDetailsRequest",
+  "response": "ListingDetailsResponse",
+  "summary": "Get one listing in full",
+  "docs": "https://fetchlayer.dev/documentation/ebay/endpoints/listing-details",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "listing": "334140575100"
+  }
+ },
+ {
+  "platform": "ebay",
+  "platformName": "eBay",
+  "module": "ebay",
+  "method": "POST",
+  "path": "/ebay/price-check",
+  "specPath": "/price-check",
+  "operationId": "price-check",
+  "rustMethod": "ebay().price_check",
+  "request": "PriceCheckRequest",
+  "response": "PriceCheckResponse",
+  "summary": "Check prices for many listings",
+  "docs": "https://fetchlayer.dev/documentation/ebay/endpoints/price-check",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "listings": [
+    "334140575100",
+    "326634081605",
+    "335571739480"
+   ]
+  }
+ },
+ {
+  "platform": "ebay",
+  "platformName": "eBay",
+  "module": "ebay",
+  "method": "POST",
+  "path": "/ebay/seller-feedback",
+  "specPath": "/seller-feedback",
+  "operationId": "seller-feedback",
+  "rustMethod": "ebay().seller_feedback",
+  "request": "SellerFeedbackRequest",
+  "response": "SellerFeedbackResponse",
+  "summary": "Read a seller's feedback",
+  "docs": "https://fetchlayer.dev/documentation/ebay/endpoints/seller-feedback",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "seller": "vipoutlet",
+   "includeAutomated": false,
+   "limit": 25
+  }
+ },
+ {
+  "platform": "ebay",
+  "platformName": "eBay",
+  "module": "ebay",
+  "method": "POST",
+  "path": "/ebay/product-reviews",
+  "specPath": "/product-reviews",
+  "operationId": "product-reviews",
+  "rustMethod": "ebay().product_reviews",
+  "request": "ProductReviewsRequest",
+  "response": "ProductReviewsResponse",
+  "summary": "Read product reviews",
+  "docs": "https://fetchlayer.dev/documentation/ebay/endpoints/product-reviews",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "product": "27061041202",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "ebay",
+  "platformName": "eBay",
+  "module": "ebay",
+  "method": "POST",
+  "path": "/ebay/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "ebay().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse an eBay URL",
+  "docs": "https://fetchlayer.dev/documentation/ebay/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.ebay.com/sch/i.html?_nkw=anker+usb+c+charger&_sacat=123417"
+  }
+ },
+ {
+  "platform": "aliexpress",
+  "platformName": "AliExpress",
+  "module": "aliexpress",
+  "method": "POST",
+  "path": "/aliexpress/search-products",
+  "specPath": "/search-products",
+  "operationId": "search-products",
+  "rustMethod": "aliexpress().search_products",
+  "request": "SearchProductsRequest",
+  "response": "SearchProductsResponse",
+  "summary": "Search products by keyword",
+  "docs": "https://fetchlayer.dev/documentation/aliexpress/endpoints/search-products",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "mechanical keyboard",
+   "shipTo": "US",
+   "currency": "USD",
+   "language": "en_US"
+  }
+ },
+ {
+  "platform": "aliexpress",
+  "platformName": "AliExpress",
+  "module": "aliexpress",
+  "method": "POST",
+  "path": "/aliexpress/category-products",
+  "specPath": "/category-products",
+  "operationId": "category-products",
+  "rustMethod": "aliexpress().category_products",
+  "request": "CategoryProductsRequest",
+  "response": "CategoryProductsResponse",
+  "summary": "List the products in a category",
+  "docs": "https://fetchlayer.dev/documentation/aliexpress/endpoints/category-products",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "category": "70802",
+   "sort": "orders",
+   "shipTo": "US",
+   "currency": "USD",
+   "language": "en_US"
+  }
+ },
+ {
+  "platform": "aliexpress",
+  "platformName": "AliExpress",
+  "module": "aliexpress",
+  "method": "POST",
+  "path": "/aliexpress/product-details",
+  "specPath": "/product-details",
+  "operationId": "product-details",
+  "rustMethod": "aliexpress().product_details",
+  "request": "ProductDetailsRequest",
+  "response": "ProductDetailsResponse",
+  "summary": "Get one product in full",
+  "docs": "https://fetchlayer.dev/documentation/aliexpress/endpoints/product-details",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "product": "1005009494458560",
+   "shipTo": "US",
+   "currency": "USD",
+   "language": "en_US"
+  }
+ },
+ {
+  "platform": "aliexpress",
+  "platformName": "AliExpress",
+  "module": "aliexpress",
+  "method": "POST",
+  "path": "/aliexpress/product-prices",
+  "specPath": "/product-prices",
+  "operationId": "product-prices",
+  "rustMethod": "aliexpress().product_prices",
+  "request": "ProductPricesRequest",
+  "response": "ProductPricesResponse",
+  "summary": "Check prices for up to 20 products",
+  "docs": "https://fetchlayer.dev/documentation/aliexpress/endpoints/product-prices",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "products": [
+    "1005009494458560",
+    "1005006994630464"
+   ],
+   "shipTo": "US",
+   "currency": "USD"
+  }
+ },
+ {
+  "platform": "aliexpress",
+  "platformName": "AliExpress",
+  "module": "aliexpress",
+  "method": "POST",
+  "path": "/aliexpress/product-reviews",
+  "specPath": "/product-reviews",
+  "operationId": "product-reviews",
+  "rustMethod": "aliexpress().product_reviews",
+  "request": "ProductReviewsRequest",
+  "response": "ProductReviewsResponse",
+  "summary": "Get buyer reviews for a product",
+  "docs": "https://fetchlayer.dev/documentation/aliexpress/endpoints/product-reviews",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "product": "1005005566622938",
+   "sort": "latest",
+   "shipTo": "US",
+   "language": "en_US"
+  }
+ },
+ {
+  "platform": "aliexpress",
+  "platformName": "AliExpress",
+  "module": "aliexpress",
+  "method": "POST",
+  "path": "/aliexpress/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "aliexpress().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse an AliExpress URL",
+  "docs": "https://fetchlayer.dev/documentation/aliexpress/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.aliexpress.com/w/wholesale-mechanical-keyboard.html?sortType=total_tranpro_desc"
+  }
+ },
+ {
+  "platform": "aliexpress",
+  "platformName": "AliExpress",
+  "module": "aliexpress",
+  "method": "GET",
+  "path": "/aliexpress/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "aliexpress().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download a product image or video",
+  "docs": "https://fetchlayer.dev/documentation/aliexpress/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "temu",
+  "platformName": "Temu",
+  "module": "temu",
+  "method": "POST",
+  "path": "/temu/product",
+  "specPath": "/product",
+  "operationId": "product",
+  "rustMethod": "temu().product",
+  "request": "ProductRequest",
+  "response": "ProductResponse",
+  "summary": "Get one product in full",
+  "docs": "https://fetchlayer.dev/documentation/temu/endpoints/product",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "product": "607033881415363",
+   "market": "US"
+  }
+ },
+ {
+  "platform": "temu",
+  "platformName": "Temu",
+  "module": "temu",
+  "method": "POST",
+  "path": "/temu/price-check",
+  "specPath": "/price-check",
+  "operationId": "price-check",
+  "rustMethod": "temu().price_check",
+  "request": "PriceCheckRequest",
+  "response": "PriceCheckResponse",
+  "summary": "Check current prices",
+  "docs": "https://fetchlayer.dev/documentation/temu/endpoints/price-check",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "market": "US",
+   "items": [
+    {
+     "goodsId": "607033881415363",
+     "skuId": "117585735607558"
+    },
+    {
+     "goodsId": "607033881415363",
+     "skuId": "117585735640326"
+    }
+   ]
+  }
+ },
+ {
+  "platform": "temu",
+  "platformName": "Temu",
+  "module": "temu",
+  "method": "POST",
+  "path": "/temu/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "temu().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Temu URL",
+  "docs": "https://fetchlayer.dev/documentation/temu/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://www.temu.com/uk/some-product-g-607033881415363.html?sku_id=117585735607558"
+  }
+ },
+ {
+  "platform": "facebook-marketplace",
+  "platformName": "Facebook Marketplace",
+  "module": "facebook_marketplace",
+  "method": "POST",
+  "path": "/facebook-marketplace/search-listings",
+  "specPath": "/search-listings",
+  "operationId": "search-listings",
+  "rustMethod": "facebook_marketplace().search_listings",
+  "request": "SearchListingsRequest",
+  "response": "SearchListingsResponse",
+  "summary": "Search listings",
+  "docs": "https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/search-listings",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "road bike",
+   "city": "london",
+   "maxPrice": 400,
+   "sortBy": "newest",
+   "limit": 24
+  }
+ },
+ {
+  "platform": "facebook-marketplace",
+  "platformName": "Facebook Marketplace",
+  "module": "facebook_marketplace",
+  "method": "POST",
+  "path": "/facebook-marketplace/category-listings",
+  "specPath": "/category-listings",
+  "operationId": "category-listings",
+  "rustMethod": "facebook_marketplace().category_listings",
+  "request": "CategoryListingsRequest",
+  "response": "CategoryListingsResponse",
+  "summary": "Browse a category",
+  "docs": "https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/category-listings",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "category": "vehicles",
+   "city": "la",
+   "maxPrice": 8000,
+   "limit": 24
+  }
+ },
+ {
+  "platform": "facebook-marketplace",
+  "platformName": "Facebook Marketplace",
+  "module": "facebook_marketplace",
+  "method": "POST",
+  "path": "/facebook-marketplace/listing-detail",
+  "specPath": "/listing-detail",
+  "operationId": "listing-detail",
+  "rustMethod": "facebook_marketplace().listing_detail",
+  "request": "ListingDetailRequest",
+  "response": "ListingDetailResponse",
+  "summary": "Read one listing in full",
+  "docs": "https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/listing-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "listing": "https://www.facebook.com/marketplace/item/1000000000000002/"
+  }
+ },
+ {
+  "platform": "facebook-marketplace",
+  "platformName": "Facebook Marketplace",
+  "module": "facebook_marketplace",
+  "method": "POST",
+  "path": "/facebook-marketplace/locations",
+  "specPath": "/locations",
+  "operationId": "locations",
+  "rustMethod": "facebook_marketplace().locations",
+  "request": "LocationsRequest",
+  "response": "LocationsResponse",
+  "summary": "Places to search around",
+  "docs": "https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/locations",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "san",
+   "country": "US",
+   "limit": 2
+  }
+ },
+ {
+  "platform": "facebook-marketplace",
+  "platformName": "Facebook Marketplace",
+  "module": "facebook_marketplace",
+  "method": "POST",
+  "path": "/facebook-marketplace/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "facebook_marketplace().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Marketplace link",
+  "docs": "https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://www.facebook.com/marketplace/nyc/search/?query=bike&maxPrice=200"
+  }
+ },
+ {
+  "platform": "facebook-marketplace",
+  "platformName": "Facebook Marketplace",
+  "module": "facebook_marketplace",
+  "method": "GET",
+  "path": "/facebook-marketplace/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "facebook_marketplace().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download a photo",
+  "docs": "https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "airbnb",
+  "platformName": "Airbnb",
+  "module": "airbnb",
+  "method": "POST",
+  "path": "/airbnb/search-listings",
+  "specPath": "/search-listings",
+  "operationId": "search-listings",
+  "rustMethod": "airbnb().search_listings",
+  "request": "SearchListingsRequest",
+  "response": "SearchListingsResponse",
+  "summary": "Search listings by location",
+  "docs": "https://fetchlayer.dev/documentation/airbnb/endpoints/search-listings",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "location": "Lisbon, Portugal"
+  }
+ },
+ {
+  "platform": "airbnb",
+  "platformName": "Airbnb",
+  "module": "airbnb",
+  "method": "POST",
+  "path": "/airbnb/listing-detail",
+  "specPath": "/listing-detail",
+  "operationId": "listing-detail",
+  "rustMethod": "airbnb().listing_detail",
+  "request": "ListingDetailRequest",
+  "response": "ListingDetailResponse",
+  "summary": "Read one listing in full",
+  "docs": "https://fetchlayer.dev/documentation/airbnb/endpoints/listing-detail",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "listing": "33579922",
+   "checkIn": "2027-01-19",
+   "checkOut": "2027-01-23",
+   "adults": 2
+  }
+ },
+ {
+  "platform": "airbnb",
+  "platformName": "Airbnb",
+  "module": "airbnb",
+  "method": "POST",
+  "path": "/airbnb/listing-reviews",
+  "specPath": "/listing-reviews",
+  "operationId": "listing-reviews",
+  "rustMethod": "airbnb().listing_reviews",
+  "request": "ListingReviewsRequest",
+  "response": "ListingReviewsResponse",
+  "summary": "Read a listing’s guest reviews",
+  "docs": "https://fetchlayer.dev/documentation/airbnb/endpoints/listing-reviews",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "listing": "1695539435866678513",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "airbnb",
+  "platformName": "Airbnb",
+  "module": "airbnb",
+  "method": "POST",
+  "path": "/airbnb/listing-availability",
+  "specPath": "/listing-availability",
+  "operationId": "listing-availability",
+  "rustMethod": "airbnb().listing_availability",
+  "request": "ListingAvailabilityRequest",
+  "response": "ListingAvailabilityResponse",
+  "summary": "Read a listing’s availability calendar",
+  "docs": "https://fetchlayer.dev/documentation/airbnb/endpoints/listing-availability",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "listing": "33579922"
+  }
+ },
+ {
+  "platform": "airbnb",
+  "platformName": "Airbnb",
+  "module": "airbnb",
+  "method": "POST",
+  "path": "/airbnb/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "airbnb().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Read an Airbnb link",
+  "docs": "https://fetchlayer.dev/documentation/airbnb/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://www.airbnb.com/rooms/7743405?check_in=2026-11-10&check_out=2026-11-14"
+  }
+ },
+ {
+  "platform": "booking",
+  "platformName": "Booking.com",
+  "module": "booking",
+  "method": "POST",
+  "path": "/booking/search-hotels",
+  "specPath": "/search-hotels",
+  "operationId": "search-hotels",
+  "rustMethod": "booking().search_hotels",
+  "request": "SearchHotelsRequest",
+  "response": "SearchHotelsResponse",
+  "summary": "Search properties by destination",
+  "docs": "https://fetchlayer.dev/documentation/booking/endpoints/search-hotels",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "destination": "Lisbon, Portugal",
+   "checkIn": "2027-01-18",
+   "checkOut": "2027-01-21"
+  }
+ },
+ {
+  "platform": "booking",
+  "platformName": "Booking.com",
+  "module": "booking",
+  "method": "POST",
+  "path": "/booking/hotel-detail",
+  "specPath": "/hotel-detail",
+  "operationId": "hotel-detail",
+  "rustMethod": "booking().hotel_detail",
+  "request": "HotelDetailRequest",
+  "response": "HotelDetailResponse",
+  "summary": "Read one property in full",
+  "docs": "https://fetchlayer.dev/documentation/booking/endpoints/hotel-detail",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "hotel": "fr/du-printemps-paris"
+  }
+ },
+ {
+  "platform": "booking",
+  "platformName": "Booking.com",
+  "module": "booking",
+  "method": "POST",
+  "path": "/booking/hotel-reviews",
+  "specPath": "/hotel-reviews",
+  "operationId": "hotel-reviews",
+  "rustMethod": "booking().hotel_reviews",
+  "request": "HotelReviewsRequest",
+  "response": "HotelReviewsResponse",
+  "summary": "Read a property’s guest reviews",
+  "docs": "https://fetchlayer.dev/documentation/booking/endpoints/hotel-reviews",
+  "paginated": true,
+  "timeoutMs": false,
+  "requestExample": {
+   "hotel": "fr/du-printemps-paris",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "booking",
+  "platformName": "Booking.com",
+  "module": "booking",
+  "method": "POST",
+  "path": "/booking/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "booking().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Read a Booking.com link",
+  "docs": "https://fetchlayer.dev/documentation/booking/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://www.booking.com/hotel/fr/du-printemps-paris.html"
+  }
+ },
+ {
+  "platform": "flights",
+  "platformName": "Flights",
+  "module": "flights",
+  "method": "POST",
+  "path": "/flights/search",
+  "specPath": "/search",
+  "operationId": "search",
+  "rustMethod": "flights().search",
+  "request": "SearchRequest",
+  "response": "SearchResponse",
+  "summary": "Search flights by route and date",
+  "docs": "https://fetchlayer.dev/documentation/flights/endpoints/search",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "origin": "JFK",
+   "destination": "LHR",
+   "departureDate": "2027-01-18"
+  }
+ },
+ {
+  "platform": "upwork",
+  "platformName": "Upwork",
+  "module": "upwork",
+  "method": "POST",
+  "path": "/upwork/search-jobs",
+  "specPath": "/search-jobs",
+  "operationId": "search-jobs",
+  "rustMethod": "upwork().search_jobs",
+  "request": "SearchJobsRequest",
+  "response": "SearchJobsResponse",
+  "summary": "Search job postings",
+  "docs": "https://fetchlayer.dev/documentation/upwork/endpoints/search-jobs",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "query": "python developer",
+   "limit": 5
+  }
+ },
+ {
+  "platform": "upwork",
+  "platformName": "Upwork",
+  "module": "upwork",
+  "method": "POST",
+  "path": "/upwork/job-detail",
+  "specPath": "/job-detail",
+  "operationId": "job-detail",
+  "rustMethod": "upwork().job_detail",
+  "request": "JobDetailRequest",
+  "response": "JobDetailResponse",
+  "summary": "Read one posting in full",
+  "docs": "https://fetchlayer.dev/documentation/upwork/endpoints/job-detail",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "jobUrl": "https://www.upwork.com/jobs/Digital-Skills-Teacher_~022100291793583666591/"
+  }
+ },
+ {
+  "platform": "upwork",
+  "platformName": "Upwork",
+  "module": "upwork",
+  "method": "POST",
+  "path": "/upwork/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "upwork().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse an Upwork address",
+  "docs": "https://fetchlayer.dev/documentation/upwork/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "url": "https://www.upwork.com/nx/search/jobs/?q=python"
+  }
+ },
+ {
+  "platform": "makerworld",
+  "platformName": "MakerWorld",
+  "module": "makerworld",
+  "method": "POST",
+  "path": "/makerworld/search-models",
+  "specPath": "/search-models",
+  "operationId": "search-models",
+  "rustMethod": "makerworld().search_models",
+  "request": "SearchModelsRequest",
+  "response": "SearchModelsResponse",
+  "summary": "Search models by keyword",
+  "docs": "https://fetchlayer.dev/documentation/makerworld/endpoints/search-models",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "cable management",
+   "sortBy": "trending",
+   "licenses": [
+    "CC0",
+    "BY"
+   ],
+   "printableOnly": true,
+   "limit": 30
+  }
+ },
+ {
+  "platform": "makerworld",
+  "platformName": "MakerWorld",
+  "module": "makerworld",
+  "method": "POST",
+  "path": "/makerworld/model-detail",
+  "specPath": "/model-detail",
+  "operationId": "model-detail",
+  "rustMethod": "makerworld().model_detail",
+  "request": "ModelDetailRequest",
+  "response": "ModelDetailResponse",
+  "summary": "Get one model in full",
+  "docs": "https://fetchlayer.dev/documentation/makerworld/endpoints/model-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "model": "https://makerworld.com/en/models/412809-macbook-cable-savior-protect-saver",
+   "printProfileLimit": 20
+  }
+ },
+ {
+  "platform": "makerworld",
+  "platformName": "MakerWorld",
+  "module": "makerworld",
+  "method": "POST",
+  "path": "/makerworld/search-designers",
+  "specPath": "/search-designers",
+  "operationId": "search-designers",
+  "rustMethod": "makerworld().search_designers",
+  "request": "SearchDesignersRequest",
+  "response": "SearchDesignersResponse",
+  "summary": "Find designers by name",
+  "docs": "https://fetchlayer.dev/documentation/makerworld/endpoints/search-designers",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "benchylabs",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "makerworld",
+  "platformName": "MakerWorld",
+  "module": "makerworld",
+  "method": "POST",
+  "path": "/makerworld/designer-profile",
+  "specPath": "/designer-profile",
+  "operationId": "designer-profile",
+  "rustMethod": "makerworld().designer_profile",
+  "request": "DesignerProfileRequest",
+  "response": "DesignerProfileResponse",
+  "summary": "Get a designer's profile",
+  "docs": "https://fetchlayer.dev/documentation/makerworld/endpoints/designer-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "designer": "@benchylabs"
+  }
+ },
+ {
+  "platform": "makerworld",
+  "platformName": "MakerWorld",
+  "module": "makerworld",
+  "method": "POST",
+  "path": "/makerworld/search-collections",
+  "specPath": "/search-collections",
+  "operationId": "search-collections",
+  "rustMethod": "makerworld().search_collections",
+  "request": "SearchCollectionsRequest",
+  "response": "SearchCollectionsResponse",
+  "summary": "Search collections by keyword",
+  "docs": "https://fetchlayer.dev/documentation/makerworld/endpoints/search-collections",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "desk organisation",
+   "sortBy": "likes",
+   "limit": 20
+  }
+ },
+ {
+  "platform": "makerworld",
+  "platformName": "MakerWorld",
+  "module": "makerworld",
+  "method": "POST",
+  "path": "/makerworld/collection-detail",
+  "specPath": "/collection-detail",
+  "operationId": "collection-detail",
+  "rustMethod": "makerworld().collection_detail",
+  "request": "CollectionDetailRequest",
+  "response": "CollectionDetailResponse",
+  "summary": "Get one collection and its models",
+  "docs": "https://fetchlayer.dev/documentation/makerworld/endpoints/collection-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "collection": "1776684",
+   "limit": 50,
+   "pages": 2
+  }
+ },
+ {
+  "platform": "makerworld",
+  "platformName": "MakerWorld",
+  "module": "makerworld",
+  "method": "POST",
+  "path": "/makerworld/categories",
+  "specPath": "/categories",
+  "operationId": "categories",
+  "rustMethod": "makerworld().categories",
+  "request": "CategoriesRequest",
+  "response": "CategoriesResponse",
+  "summary": "List model categories",
+  "docs": "https://fetchlayer.dev/documentation/makerworld/endpoints/categories",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {}
+ },
+ {
+  "platform": "makerworld",
+  "platformName": "MakerWorld",
+  "module": "makerworld",
+  "method": "POST",
+  "path": "/makerworld/contests",
+  "specPath": "/contests",
+  "operationId": "contests",
+  "rustMethod": "makerworld().contests",
+  "request": "ContestsRequest",
+  "response": "ContestsResponse",
+  "summary": "List design contests",
+  "docs": "https://fetchlayer.dev/documentation/makerworld/endpoints/contests",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "status": "running",
+   "limit": 20
+  }
+ },
+ {
+  "platform": "makerworld",
+  "platformName": "MakerWorld",
+  "module": "makerworld",
+  "method": "POST",
+  "path": "/makerworld/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "makerworld().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a MakerWorld URL",
+  "docs": "https://fetchlayer.dev/documentation/makerworld/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://makerworld.com/en/models/412809-macbook-cable-savior-protect-saver"
+  }
+ },
+ {
+  "platform": "makerworld",
+  "platformName": "MakerWorld",
+  "module": "makerworld",
+  "method": "GET",
+  "path": "/makerworld/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "makerworld().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download a model image",
+  "docs": "https://fetchlayer.dev/documentation/makerworld/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "POST",
+  "path": "/printables/search-models",
+  "specPath": "/search-models",
+  "operationId": "search-models",
+  "rustMethod": "printables().search_models",
+  "request": "SearchModelsRequest",
+  "response": "SearchModelsResponse",
+  "summary": "Search models by keyword",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/search-models",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "cable management",
+   "sort": "popular",
+   "price": "free",
+   "hasMake": true,
+   "limit": 30
+  }
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "POST",
+  "path": "/printables/browse-models",
+  "specPath": "/browse-models",
+  "operationId": "browse-models",
+  "rustMethod": "printables().browse_models",
+  "request": "BrowseModelsRequest",
+  "response": "BrowseModelsResponse",
+  "summary": "Browse models without a keyword",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/browse-models",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "sort": "trending",
+   "categoryId": "1",
+   "price": "free",
+   "limit": 50,
+   "pages": 2
+  }
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "POST",
+  "path": "/printables/model-detail",
+  "specPath": "/model-detail",
+  "operationId": "model-detail",
+  "rustMethod": "printables().model_detail",
+  "request": "ModelDetailRequest",
+  "response": "ModelDetailResponse",
+  "summary": "Get one model in full",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/model-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "model": "https://www.printables.com/model/512345-110-scale-rc-shock-spring-organizer"
+  }
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "POST",
+  "path": "/printables/user-profile",
+  "specPath": "/user-profile",
+  "operationId": "user-profile",
+  "rustMethod": "printables().user_profile",
+  "request": "UserProfileRequest",
+  "response": "UserProfileResponse",
+  "summary": "Get a designer's profile",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/user-profile",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "@Prusa3D"
+  }
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "POST",
+  "path": "/printables/user-models",
+  "specPath": "/user-models",
+  "operationId": "user-models",
+  "rustMethod": "printables().user_models",
+  "request": "UserModelsRequest",
+  "response": "UserModelsResponse",
+  "summary": "List a designer’s published models",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/user-models",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "Prusa3D",
+   "limit": 200,
+   "pages": 5
+  }
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "POST",
+  "path": "/printables/user-collections",
+  "specPath": "/user-collections",
+  "operationId": "user-collections",
+  "rustMethod": "printables().user_collections",
+  "request": "UserCollectionsRequest",
+  "response": "UserCollectionsResponse",
+  "summary": "List a designer's public collections",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/user-collections",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "user": "Prusa3D"
+  }
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "POST",
+  "path": "/printables/collection-detail",
+  "specPath": "/collection-detail",
+  "operationId": "collection-detail",
+  "rustMethod": "printables().collection_detail",
+  "request": "CollectionDetailRequest",
+  "response": "CollectionDetailResponse",
+  "summary": "Get one collection",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/collection-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "collection": "https://www.printables.com/collection/54487-original-prusa-printable-parts"
+  }
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "POST",
+  "path": "/printables/contests",
+  "specPath": "/contests",
+  "operationId": "contests",
+  "rustMethod": "printables().contests",
+  "request": "ContestsRequest",
+  "response": "ContestsResponse",
+  "summary": "List design contests",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/contests",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {}
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "POST",
+  "path": "/printables/contest-detail",
+  "specPath": "/contest-detail",
+  "operationId": "contest-detail",
+  "rustMethod": "printables().contest_detail",
+  "request": "ContestDetailRequest",
+  "response": "ContestDetailResponse",
+  "summary": "Get one contest and its winners",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/contest-detail",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "contest": "523"
+  }
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "POST",
+  "path": "/printables/filter-values",
+  "specPath": "/filter-values",
+  "operationId": "filter-values",
+  "rustMethod": "printables().filter_values",
+  "request": "FilterValuesRequest",
+  "response": "FilterValuesResponse",
+  "summary": "Get the ids the filters take",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/filter-values",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {}
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "POST",
+  "path": "/printables/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "printables().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Printables URL",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.printables.com/model/512345-110-scale-rc-shock-spring-organizer"
+  }
+ },
+ {
+  "platform": "printables",
+  "platformName": "Printables",
+  "module": "printables",
+  "method": "GET",
+  "path": "/printables/media",
+  "specPath": "/media",
+  "operationId": "media",
+  "rustMethod": "printables().media",
+  "request": "MediaRequest",
+  "response": "Media",
+  "summary": "Download an image or document",
+  "docs": "https://fetchlayer.dev/documentation/printables/endpoints/media",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ },
+ {
+  "platform": "google-search",
+  "platformName": "Google Search",
+  "module": "google_search",
+  "method": "POST",
+  "path": "/google-search/search",
+  "specPath": "/search",
+  "operationId": "search",
+  "rustMethod": "google_search().search",
+  "request": "SearchRequest",
+  "response": "SearchResponse",
+  "summary": "Search Google web results",
+  "docs": "https://fetchlayer.dev/documentation/google-search/endpoints/search",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "open source crm",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "google-search",
+  "platformName": "Google Search",
+  "module": "google_search",
+  "method": "POST",
+  "path": "/google-search/rank-check",
+  "specPath": "/rank-check",
+  "operationId": "rank-check",
+  "rustMethod": "google_search().rank_check",
+  "request": "RankCheckRequest",
+  "response": "RankCheckResponse",
+  "summary": "Check where a site ranks on Google",
+  "docs": "https://fetchlayer.dev/documentation/google-search/endpoints/rank-check",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "open source crm",
+   "target": "github.com",
+   "depth": 30
+  }
+ },
+ {
+  "platform": "google-search",
+  "platformName": "Google Search",
+  "module": "google_search",
+  "method": "POST",
+  "path": "/google-search/autocomplete",
+  "specPath": "/autocomplete",
+  "operationId": "autocomplete",
+  "rustMethod": "google_search().autocomplete",
+  "request": "AutocompleteRequest",
+  "response": "AutocompleteResponse",
+  "summary": "Get Google search suggestions",
+  "docs": "https://fetchlayer.dev/documentation/google-search/endpoints/autocomplete",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "fetchla"
+  }
+ },
+ {
+  "platform": "google-search",
+  "platformName": "Google Search",
+  "module": "google_search",
+  "method": "POST",
+  "path": "/google-search/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "google_search().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Google search URL",
+  "docs": "https://fetchlayer.dev/documentation/google-search/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.google.de/search?q=wetter+berlin&hl=de&start=10&tbs=qdr:w"
+  }
+ },
+ {
+  "platform": "bing",
+  "platformName": "Bing",
+  "module": "bing",
+  "method": "POST",
+  "path": "/bing/search",
+  "specPath": "/search",
+  "operationId": "search",
+  "rustMethod": "bing().search",
+  "request": "SearchRequest",
+  "response": "SearchResponse",
+  "summary": "Search Bing web results",
+  "docs": "https://fetchlayer.dev/documentation/bing/endpoints/search",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "open source crm",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "bing",
+  "platformName": "Bing",
+  "module": "bing",
+  "method": "POST",
+  "path": "/bing/rank-check",
+  "specPath": "/rank-check",
+  "operationId": "rank-check",
+  "rustMethod": "bing().rank_check",
+  "request": "RankCheckRequest",
+  "response": "RankCheckResponse",
+  "summary": "Check where a site ranks on Bing",
+  "docs": "https://fetchlayer.dev/documentation/bing/endpoints/rank-check",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "reddit api",
+   "target": "fetchlayer.dev",
+   "depth": 200
+  }
+ },
+ {
+  "platform": "bing",
+  "platformName": "Bing",
+  "module": "bing",
+  "method": "POST",
+  "path": "/bing/suggestions",
+  "specPath": "/suggestions",
+  "operationId": "suggestions",
+  "rustMethod": "bing().suggestions",
+  "request": "SuggestionsRequest",
+  "response": "SuggestionsResponse",
+  "summary": "Get Bing search suggestions",
+  "docs": "https://fetchlayer.dev/documentation/bing/endpoints/suggestions",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "fetchla"
+  }
+ },
+ {
+  "platform": "bing",
+  "platformName": "Bing",
+  "module": "bing",
+  "method": "POST",
+  "path": "/bing/news",
+  "specPath": "/news",
+  "operationId": "news",
+  "rustMethod": "bing().news",
+  "request": "NewsRequest",
+  "response": "NewsResponse",
+  "summary": "Search Bing News",
+  "docs": "https://fetchlayer.dev/documentation/bing/endpoints/news",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "openai",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "bing",
+  "platformName": "Bing",
+  "module": "bing",
+  "method": "POST",
+  "path": "/bing/videos",
+  "specPath": "/videos",
+  "operationId": "videos",
+  "rustMethod": "bing().videos",
+  "request": "VideosRequest",
+  "response": "VideosResponse",
+  "summary": "Search Bing Videos",
+  "docs": "https://fetchlayer.dev/documentation/bing/endpoints/videos",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "bun javascript runtime",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "bing",
+  "platformName": "Bing",
+  "module": "bing",
+  "method": "POST",
+  "path": "/bing/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "bing().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a Bing URL",
+  "docs": "https://fetchlayer.dev/documentation/bing/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://www.bing.com/search?q=reddit+api&mkt=en-GB&first=11"
+  }
+ },
+ {
+  "platform": "duckduckgo",
+  "platformName": "DuckDuckGo",
+  "module": "duckduckgo",
+  "method": "POST",
+  "path": "/duckduckgo/search",
+  "specPath": "/search",
+  "operationId": "search",
+  "rustMethod": "duckduckgo().search",
+  "request": "SearchRequest",
+  "response": "SearchResponse",
+  "summary": "Search DuckDuckGo web results",
+  "docs": "https://fetchlayer.dev/documentation/duckduckgo/endpoints/search",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "open source crm",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "duckduckgo",
+  "platformName": "DuckDuckGo",
+  "module": "duckduckgo",
+  "method": "POST",
+  "path": "/duckduckgo/rank-check",
+  "specPath": "/rank-check",
+  "operationId": "rank-check",
+  "rustMethod": "duckduckgo().rank_check",
+  "request": "RankCheckRequest",
+  "response": "RankCheckResponse",
+  "summary": "Check where a site ranks for a query",
+  "docs": "https://fetchlayer.dev/documentation/duckduckgo/endpoints/rank-check",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "reddit api",
+   "target": "fetchlayer.dev",
+   "depth": 200
+  }
+ },
+ {
+  "platform": "duckduckgo",
+  "platformName": "DuckDuckGo",
+  "module": "duckduckgo",
+  "method": "POST",
+  "path": "/duckduckgo/instant-answer",
+  "specPath": "/instant-answer",
+  "operationId": "instant-answer",
+  "rustMethod": "duckduckgo().instant_answer",
+  "request": "InstantAnswerRequest",
+  "response": "InstantAnswerResponse",
+  "summary": "Get the instant answer for a query",
+  "docs": "https://fetchlayer.dev/documentation/duckduckgo/endpoints/instant-answer",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "python programming language"
+  }
+ },
+ {
+  "platform": "duckduckgo",
+  "platformName": "DuckDuckGo",
+  "module": "duckduckgo",
+  "method": "POST",
+  "path": "/duckduckgo/suggestions",
+  "specPath": "/suggestions",
+  "operationId": "suggestions",
+  "rustMethod": "duckduckgo().suggestions",
+  "request": "SuggestionsRequest",
+  "response": "SuggestionsResponse",
+  "summary": "Get search suggestions for a partial query",
+  "docs": "https://fetchlayer.dev/documentation/duckduckgo/endpoints/suggestions",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "fetchla"
+  }
+ },
+ {
+  "platform": "duckduckgo",
+  "platformName": "DuckDuckGo",
+  "module": "duckduckgo",
+  "method": "POST",
+  "path": "/duckduckgo/news",
+  "specPath": "/news",
+  "operationId": "news",
+  "rustMethod": "duckduckgo().news",
+  "request": "NewsRequest",
+  "response": "NewsResponse",
+  "summary": "Search DuckDuckGo News",
+  "docs": "https://fetchlayer.dev/documentation/duckduckgo/endpoints/news",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "openai",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "duckduckgo",
+  "platformName": "DuckDuckGo",
+  "module": "duckduckgo",
+  "method": "POST",
+  "path": "/duckduckgo/videos",
+  "specPath": "/videos",
+  "operationId": "videos",
+  "rustMethod": "duckduckgo().videos",
+  "request": "VideosRequest",
+  "response": "VideosResponse",
+  "summary": "Search DuckDuckGo Videos",
+  "docs": "https://fetchlayer.dev/documentation/duckduckgo/endpoints/videos",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "bun javascript runtime",
+   "limit": 10
+  }
+ },
+ {
+  "platform": "duckduckgo",
+  "platformName": "DuckDuckGo",
+  "module": "duckduckgo",
+  "method": "POST",
+  "path": "/duckduckgo/images",
+  "specPath": "/images",
+  "operationId": "images",
+  "rustMethod": "duckduckgo().images",
+  "request": "ImagesRequest",
+  "response": "ImagesResponse",
+  "summary": "Search DuckDuckGo Images",
+  "docs": "https://fetchlayer.dev/documentation/duckduckgo/endpoints/images",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "query": "eiffel tower",
+   "limit": 50
+  }
+ },
+ {
+  "platform": "duckduckgo",
+  "platformName": "DuckDuckGo",
+  "module": "duckduckgo",
+  "method": "POST",
+  "path": "/duckduckgo/resolve-url",
+  "specPath": "/resolve-url",
+  "operationId": "resolve-url",
+  "rustMethod": "duckduckgo().resolve_url",
+  "request": "ResolveUrlRequest",
+  "response": "ResolveUrlResponse",
+  "summary": "Parse a DuckDuckGo URL",
+  "docs": "https://fetchlayer.dev/documentation/duckduckgo/endpoints/resolve-url",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://duckduckgo.com/?q=reddit+api&kl=uk-en&ia=web"
+  }
+ },
+ {
+  "platform": "chatgpt",
+  "platformName": "ChatGPT (AI visibility)",
+  "module": "chatgpt",
+  "method": "POST",
+  "path": "/chatgpt/mentions",
+  "specPath": "/mentions",
+  "operationId": "mentions",
+  "rustMethod": "chatgpt().mentions",
+  "request": "MentionsRequest",
+  "response": "MentionsResponse",
+  "summary": "Check brand mentions and citations",
+  "docs": "https://fetchlayer.dev/documentation/chatgpt/endpoints/mentions",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "prompt": "best reddit api alternatives",
+   "targets": [
+    {
+     "name": "FetchLayer",
+     "domains": [
+      "fetchlayer.dev"
+     ]
+    },
+    "Apify"
+   ]
+  }
+ },
+ {
+  "platform": "chatgpt",
+  "platformName": "ChatGPT (AI visibility)",
+  "module": "chatgpt",
+  "method": "POST",
+  "path": "/chatgpt/ai-rank",
+  "specPath": "/ai-rank",
+  "operationId": "ai-rank",
+  "rustMethod": "chatgpt().ai_rank",
+  "request": "AiRankRequest",
+  "response": "AiRankResponse",
+  "summary": "Track where a brand ranks in ChatGPT answers",
+  "docs": "https://fetchlayer.dev/documentation/chatgpt/endpoints/ai-rank",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "prompt": "best reddit api alternatives",
+   "target": {
+    "name": "FetchLayer",
+    "domains": [
+     "fetchlayer.dev"
+    ]
+   },
+   "competitors": [
+    "Apify"
+   ],
+   "runs": 2
+  }
+ },
+ {
+  "platform": "chatgpt",
+  "platformName": "ChatGPT (AI visibility)",
+  "module": "chatgpt",
+  "method": "POST",
+  "path": "/chatgpt/ask",
+  "specPath": "/ask",
+  "operationId": "ask",
+  "rustMethod": "chatgpt().ask",
+  "request": "AskRequest",
+  "response": "AskResponse",
+  "summary": "Ask ChatGPT and get the answer with its sources",
+  "docs": "https://fetchlayer.dev/documentation/chatgpt/endpoints/ask",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "prompt": "reddit api alternatives"
+  }
+ },
+ {
+  "platform": "chatgpt",
+  "platformName": "ChatGPT (AI visibility)",
+  "module": "chatgpt",
+  "method": "POST",
+  "path": "/chatgpt/prompt-discovery",
+  "specPath": "/prompt-discovery",
+  "operationId": "prompt-discovery",
+  "rustMethod": "chatgpt().prompt_discovery",
+  "request": "PromptDiscoveryRequest",
+  "response": "PromptDiscoveryResponse",
+  "summary": "Find the prompts and searches that lead to a topic",
+  "docs": "https://fetchlayer.dev/documentation/chatgpt/endpoints/prompt-discovery",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "seed": "reddit api alternatives",
+   "maxPrompts": 2
+  }
+ },
+ {
+  "platform": "chatgpt",
+  "platformName": "ChatGPT (AI visibility)",
+  "module": "chatgpt",
+  "method": "POST",
+  "path": "/chatgpt/visibility-report",
+  "specPath": "/visibility-report",
+  "operationId": "visibility-report",
+  "rustMethod": "chatgpt().visibility_report",
+  "request": "VisibilityReportRequest",
+  "response": "VisibilityReportResponse",
+  "summary": "Share of voice across prompts and brands",
+  "docs": "https://fetchlayer.dev/documentation/chatgpt/endpoints/visibility-report",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "prompts": [
+    "reddit api alternatives"
+   ],
+   "targets": [
+    "FetchLayer",
+    "Apify"
+   ],
+   "runs": 1
+  }
+ },
+ {
+  "platform": "chatgpt",
+  "platformName": "ChatGPT (AI visibility)",
+  "module": "chatgpt",
+  "method": "POST",
+  "path": "/chatgpt/end-thread",
+  "specPath": "/end-thread",
+  "operationId": "end-thread",
+  "rustMethod": "chatgpt().end_thread",
+  "request": "EndThreadRequest",
+  "response": "EndThreadResponse",
+  "summary": "End a follow-up conversation",
+  "docs": "https://fetchlayer.dev/documentation/chatgpt/endpoints/end-thread",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "threadId": "<thread.id from your previous ask>"
+  }
+ },
+ {
+  "platform": "chatgpt",
+  "platformName": "ChatGPT (AI visibility)",
+  "module": "chatgpt",
+  "method": "POST",
+  "path": "/chatgpt/report",
+  "specPath": "/report",
+  "operationId": "report",
+  "rustMethod": "chatgpt().report",
+  "request": "ReportRequest",
+  "response": "ReportResponse",
+  "summary": "The rest of a report handed off with waitSeconds",
+  "docs": "https://fetchlayer.dev/documentation/chatgpt/endpoints/report",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "reportId": "flr1.…"
+  }
+ },
+ {
+  "platform": "email-finder",
+  "platformName": "Email Finder",
+  "module": "email_finder",
+  "method": "POST",
+  "path": "/email-finder/find-email",
+  "specPath": "/find-email",
+  "operationId": "find-email",
+  "rustMethod": "email_finder().find_email",
+  "request": "FindEmailRequest",
+  "response": "FindEmailResponse",
+  "summary": "Find a contact email",
+  "docs": "https://fetchlayer.dev/documentation/email-finder/endpoints/find-email",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "target": "python.org"
+  }
+ },
+ {
+  "platform": "email-finder",
+  "platformName": "Email Finder",
+  "module": "email_finder",
+  "method": "POST",
+  "path": "/email-finder/resolve-target",
+  "specPath": "/resolve-target",
+  "operationId": "resolve-target",
+  "rustMethod": "email_finder().resolve_target",
+  "request": "ResolveTargetRequest",
+  "response": "ResolveTargetResponse",
+  "summary": "Parse a target",
+  "docs": "https://fetchlayer.dev/documentation/email-finder/endpoints/resolve-target",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": {
+   "target": "https://x.com/naval"
+  }
+ },
+ {
+  "platform": "web-unblocker",
+  "platformName": "Web Unblocker",
+  "module": "web_unblocker",
+  "method": "POST",
+  "path": "/web-unblocker/fetch",
+  "specPath": "/fetch",
+  "operationId": "fetch",
+  "rustMethod": "web_unblocker().fetch",
+  "request": "FetchRequest",
+  "response": "FetchResponse",
+  "summary": "Fetch a web page",
+  "docs": "https://fetchlayer.dev/documentation/web-unblocker/endpoints/fetch",
+  "paginated": true,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://news.ycombinator.com/",
+   "output": "readable"
+  }
+ },
+ {
+  "platform": "web-unblocker",
+  "platformName": "Web Unblocker",
+  "module": "web_unblocker",
+  "method": "POST",
+  "path": "/web-unblocker/screenshot",
+  "specPath": "/screenshot",
+  "operationId": "screenshot",
+  "rustMethod": "web_unblocker().screenshot",
+  "request": "ScreenshotRequest",
+  "response": "ScreenshotResponse",
+  "summary": "Screenshot a web page",
+  "docs": "https://fetchlayer.dev/documentation/web-unblocker/endpoints/screenshot",
+  "paginated": false,
+  "timeoutMs": true,
+  "requestExample": {
+   "url": "https://example.com/",
+   "imageFormat": "jpeg"
+  }
+ },
+ {
+  "platform": "fetchlayer",
+  "platformName": "Account",
+  "module": "fetchlayer",
+  "method": "GET",
+  "path": "/fetchlayer/me/credits",
+  "specPath": "/me/credits",
+  "operationId": "me-credits",
+  "rustMethod": "fetchlayer().me_credits",
+  "request": "MeCreditsRequest",
+  "response": "MeCreditsResponse",
+  "summary": "Available credits for the current API key owner",
+  "docs": "https://fetchlayer.dev/documentation/fetchlayer/endpoints/me-credits",
+  "paginated": false,
+  "timeoutMs": false,
+  "requestExample": null
+ }
+]

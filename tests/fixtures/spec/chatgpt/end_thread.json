@@ -1,0 +1,8 @@
+{
+ "resultType": "thread_end",
+ "transport": "chatgpt",
+ "threadId": "<thread.id from your previous ask>",
+ "ended": true,
+ "answersGenerated": 0,
+ "pagesScraped": 0
+}

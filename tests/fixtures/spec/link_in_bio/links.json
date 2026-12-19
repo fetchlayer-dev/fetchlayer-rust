@@ -1,0 +1,43 @@
+{
+ "requestedUrl": "https://linktr.ee/spotify",
+ "scrapedAt": "2026-09-16T20:41:44.119Z",
+ "transport": "link-in-bio",
+ "notes": [],
+ "resultType": "links",
+ "pagesFetched": 1,
+ "provider": "linktree",
+ "handle": "spotify",
+ "url": "https://linktr.ee/spotify",
+ "links": [
+  {
+   "id": "9964805",
+   "kind": "link",
+   "providerType": "classic",
+   "title": "Playlist 1",
+   "description": null,
+   "url": "https://open.spotify.com/user/0658h6ocit7uqryixhxt0uivc/playlist/4Zv9I6yJwjuPXZbB3e1Rx8?si=tQaQ38ioQRCrbS7k87rFhw",
+   "position": 0,
+   "parentId": null,
+   "thumbnail": null,
+   "tracked": false,
+   "monetized": false,
+   "product": null,
+   "gates": [],
+   "destination": {
+    "url": "https://open.spotify.com/playlist/4Zv9I6yJwjuPXZbB3e1Rx8?si=tQaQ38ioQRCrbS7k87rFhw",
+    "host": "open.spotify.com",
+    "status": 200,
+    "hops": [
+     "https://open.spotify.com/playlist/4Zv9I6yJwjuPXZbB3e1Rx8?si=tQaQ38ioQRCrbS7k87rFhw"
+    ],
+    "truncated": false,
+    "title": "Spotify",
+    "shortened": false,
+    "unresolvedReason": null
+   }
+  }
+ ],
+ "linkCount": 6,
+ "totalLinks": 6,
+ "destinationsResolved": true
+}

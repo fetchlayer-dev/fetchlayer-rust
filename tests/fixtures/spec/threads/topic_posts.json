@@ -1,0 +1,54 @@
+{
+ "transport": "threads",
+ "notes": [
+  "Topic pages return one page of posts (about 10)."
+ ],
+ "topic": {
+  "name": "gta6",
+  "id": null,
+  "url": "https://www.threads.com/search?q=gta6&serp_type=tags"
+ },
+ "postCount": 3,
+ "posts": [
+  {
+   "id": "4037040702714149359",
+   "code": "DgGcyFFEfnv",
+   "url": "https://www.threads.com/@meettheskrimps/post/DgGcyFFEfnv",
+   "author": {
+    "id": "63312627788",
+    "username": "meettheskrimps",
+    "fullName": "Meet the Skrimps",
+    "isVerified": true,
+    "isPrivate": false,
+    "profilePicUrl": "https://scontent-lax3-1.cdninstagram.com/v/t51.82787-19/531196224_17921171949109742_3030187237304853…",
+    "url": "https://www.threads.com/@meettheskrimps"
+   },
+   "text": "Grand Theft America.\n\nThe most realistic open-world crime game ever made. No cheat codes. No respawns.\n\nRated M for Maladministration.\n\nNext drop 12.7.2026\n\n#GTA6 #GrandTheftAuto #GTAVI #Skrimp Mee…",
+   "entities": [],
+   "createdAt": "2026-11-23T22:26:18.000Z",
+   "likeCount": 10,
+   "replyCount": 0,
+   "repostCount": 0,
+   "quoteCount": 0,
+   "shareCount": 1,
+   "mediaType": "video",
+   "media": [
+    {
+     "type": "video",
+     "url": "https://scontent-lax3-2.cdninstagram.com/v/t51.71878-15/922900381_1453646419636779_51149405203460122…",
+     "videoUrl": "https://scontent-lax3-2.cdninstagram.com/o1/v/t2/f2/m86/AQMdiLitSmryTN8YUCrvnmNaCIqZhaYOCN1lXuOkNEVP…",
+     "width": 640,
+     "height": 356,
+     "altText": null
+    }
+   ],
+   "linkPreview": null,
+   "topic": null,
+   "isReply": false,
+   "replyToUsername": null,
+   "isPinned": false,
+   "quotedPost": null,
+   "repostedPost": null
+  }
+ ]
+}

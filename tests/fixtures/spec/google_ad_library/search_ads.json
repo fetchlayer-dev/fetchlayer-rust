@@ -1,0 +1,34 @@
+{
+ "query": "Nike",
+ "adCount": 30,
+ "pagesScraped": 1,
+ "hasNextPage": true,
+ "approximateTotal": {
+  "min": 1000,
+  "max": 5000
+ },
+ "matchedAdvertisers": [
+  {
+   "advertiserId": "AR16735076323512287233",
+   "advertiserName": "Nike, Inc.",
+   "countryCode": "US",
+   "approximateAdCount": {
+    "min": 8000,
+    "max": 9000
+   }
+  }
+ ],
+ "ads": [
+  {
+   "adId": "CR01095486659304095745",
+   "advertiserId": "AR16735076323512287233",
+   "advertiserName": "Nike, Inc.",
+   "format": "video",
+   "firstShownDate": "2026-07-14",
+   "daysShown": 48,
+   "domain": "nike.com",
+   "variationCount": 2
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,20 @@
+{
+ "period": "daily",
+ "date": "2026-09-01",
+ "entryCount": 20,
+ "notes": [
+  "Dropped 3 promoted entries from the feed."
+ ],
+ "entries": [
+  {
+   "rank": 1,
+   "launch": {
+    "slug": "granola-2-0",
+    "name": "Granola 2.0",
+    "upvotes": 1842,
+    "commentsCount": 214,
+    "productSlug": "granola"
+   }
+  }
+ ]
+}

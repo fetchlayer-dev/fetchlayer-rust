@@ -1,0 +1,27 @@
+{
+ "modelCount": 30,
+ "pagesScraped": 1,
+ "hasNextPage": true,
+ "totalAvailable": 1840,
+ "notes": [],
+ "models": [
+  {
+   "modelId": "1596025",
+   "title": "PTFE & Cable Support Guide Snap On A1 A2L AMS",
+   "license": "CC0",
+   "isPrintable": true,
+   "designer": {
+    "uid": "1258993951",
+    "name": "FiftyFifty",
+    "handle": "fiftyfifty",
+    "followerCount": 0
+   },
+   "stats": {
+    "downloadCount": 8020,
+    "likeCount": 3215,
+    "printCount": 8665,
+    "boostCount": 265
+   }
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "profile": {
+  "name": "Weber South Africa",
+  "currency": "ZAR",
+  "currencySymbol": "R",
+  "locale": "en-US",
+  "productCount": 331,
+  "categoryCount": 48,
+  "socialLinks": [
+   "https://www.youtube.com/watch"
+  ],
+  "dataSource": "catalog-api"
+ },
+ "notes": []
+}

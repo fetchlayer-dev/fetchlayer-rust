@@ -1,0 +1,15 @@
+{
+ "query": "design tools",
+ "collectionCount": 20,
+ "hasNextPage": true,
+ "notes": [],
+ "collections": [
+  {
+   "name": "Design tools I actually use",
+   "productsCount": 34,
+   "curator": {
+    "username": "maya"
+   }
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "transport": "bluesky",
+ "notes": [],
+ "excludedCount": 0,
+ "feed": {
+  "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.generator/whats-hot",
+  "url": "https://bsky.app/profile/bsky.app/feed/whats-hot"
+ },
+ "entryCount": 5,
+ "entries": [
+  {
+   "post": {
+    "uri": "at://did:plc:example12/app.bsky.feed.post/3lexample12",
+    "cid": "bafyreiexample",
+    "url": "https://bsky.app/profile/example12.bsky.social/post/3lexample12",
+    "author": {
+     "did": "did:plc:example12",
+     "handle": "example12.bsky.social",
+     "displayName": "Example account 12",
+     "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:example/…@jpeg",
+     "url": "https://bsky.app/profile/example12.bsky.social",
+     "isVerified": true,
+     "labels": [],
+     "loggedOutVisibility": "public",
+     "createdAt": "2024-05-01T12:00:00.000Z"
+    },
+    "text": "Example post text.",
+    "entities": [],
+    "tags": [],
+    "langs": [
+     "en"
+    ],
+    "createdAt": "2026-11-25T10:46:47.250Z",
+    "indexedAt": "2026-11-25T10:46:48.443Z",
+    "likeCount": 282,
+    "replyCount": 6,
+    "repostCount": 32,
+    "quoteCount": 0,
+    "bookmarkCount": 4,
+    "media": [
+     {
+      "type": "image",
+      "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:example/…@jpeg",
+      "thumbnailUrl": "https://cdn.bsky.app/img/feed_thumbnail/plain/did:plc:example/…@jpeg",
+      "videoUrl": null,
+      "width": 526,
+      "height": 694,
+      "altText": null
+     }
+    ],
+    "linkCard": null,
+    "quotedPost": null,
+    "quotedUnavailable": null,
+    "replyTo": null,
+    "labels": [],
+    "loggedOutVisibility": "public"
+   },
+   "repostedBy": null,
+   "repostedAt": null,
+   "parent": null,
+   "isPinned": false
+  }
+ ],
+ "nextCursor": "eyJ2IjoxLCJrIjoiZmVlZC1wb3N0cyIsInMi…",
+ "hasMore": true
+}

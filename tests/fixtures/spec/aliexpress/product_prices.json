@@ -1,0 +1,31 @@
+{
+ "resultType": "product-prices",
+ "priceBasis": "anonymous_new_shopper",
+ "market": {
+  "shipTo": "US",
+  "currency": "USD",
+  "language": "en_US"
+ },
+ "notes": [],
+ "itemCount": 2,
+ "items": [
+  {
+   "productId": "1005009494458560",
+   "status": "ok",
+   "available": true,
+   "currency": "USD",
+   "price": 16.33,
+   "originalPrice": 41.14,
+   "variant": {}
+  },
+  {
+   "productId": "1005006994630464",
+   "status": "ok",
+   "available": true,
+   "currency": "USD",
+   "price": 28.48,
+   "originalPrice": 81.04,
+   "variant": {}
+  }
+ ]
+}

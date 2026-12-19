@@ -1,0 +1,37 @@
+{
+ "transport": "weibo",
+ "skippedRecords": [],
+ "scrapedAt": "2026-10-15T15:25:22.762Z",
+ "notes": [],
+ "pagesFetched": 1,
+ "postId": "5354374692867529",
+ "sort": "hot",
+ "totalCount": 234,
+ "comments": [
+  {
+   "id": "5354375000365421",
+   "text": "全天不允许按喇叭？那买喇叭是用来？",
+   "createdAt": "2026-10-15T12:05:42.000Z",
+   "postedFrom": "江苏",
+   "likes": 80,
+   "replyCount": 10,
+   "previewReplies": [],
+   "replyToCommentId": null,
+   "rootCommentId": "5354375000365421",
+   "author": {
+    "id": "7752365556",
+    "screenName": "半岛铁壳202204",
+    "url": "https://weibo.com/u/7752365556",
+    "verified": false,
+    "verifiedReason": null,
+    "followersCount": 177,
+    "followersCountText": "177"
+   },
+   "floor": 1,
+   "imageUrls": []
+  }
+ ],
+ "commentCount": 20,
+ "hasMore": true,
+ "nextCursor": "eyJ2IjoxLCJyIjoicG9zdC1jb21tZW50cyIs…"
+}

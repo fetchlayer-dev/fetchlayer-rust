@@ -1,0 +1,2036 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "YouTube API",
+  "version": "1.0.0",
+  "description": "YouTube comments extraction exposed through FetchLayer."
+ },
+ "servers": [
+  {
+   "url": "https://api.fetchlayer.dev/youtube"
+  }
+ ],
+ "security": [
+  {
+   "BearerAuth": []
+  }
+ ],
+ "components": {
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "description": "Every error, on every route. Branch on code and retryable rather than on the text; on a 5xx the text is generic. MCP tool errors carry the same fields in structuredContent, and as a JSON text block.",
+    "properties": {
+     "error": {
+      "type": "string",
+      "description": "What went wrong, in words. For a 400, what to change."
+     },
+     "status": {
+      "type": "integer",
+      "description": "The HTTP status, repeated in the body."
+     },
+     "code": {
+      "type": "string",
+      "description": "The kind of error, stable: invalid_input, unauthorized, insufficient_credits, forbidden, not_found, expired, quota_exceeded, spend_cap_reached, cancelled, time_limit, temporarily_unavailable, posts_unavailable, account_restricted, search_limited, accounts_unavailable, search_unavailable, results_not_ready, follow_up_not_sent, store_unreachable, upstream_error, target_blocked, target_error, internal_error, tool_error. A platform may add its own; more may be added. Treat a code you do not recognise by its retryable flag."
+     },
+     "retryable": {
+      "type": "boolean",
+      "description": "Whether asking again can succeed."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "This request’s id, the same as the X-Request-Id header every response carries. Quote it when reporting a problem."
+     },
+     "missing": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "With invalid_input when the request's parameters are refused before the request runs: the parameters that were missing. Always present on those errors, empty when nothing was missing."
+     }
+    },
+    "required": [
+     "error",
+     "code",
+     "retryable",
+     "requestId"
+    ]
+   }
+  },
+  "securitySchemes": {
+   "BearerAuth": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "API Key",
+    "description": "Send your FetchLayer key as Authorization: Bearer ss-your-key."
+   }
+  }
+ },
+ "paths": {
+  "/comments": {
+   "post": {
+    "operationId": "comments",
+    "tags": [
+     "Comments"
+    ],
+    "summary": "Extract YouTube comments",
+    "description": "Collects top-level comments from a YouTube video. Supports sorting by top or newest and pagination through the comment section. Use the separate replies endpoint to load a specific comment thread.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "videoUrl": {
+          "type": "string",
+          "description": "YouTube video URL or 11-character video ID. Also accepts youtube.com/live/ and /embed/ links, m.youtube.com and music.youtube.com links, and http://. A URL is echoed unchanged."
+         },
+         "sort": {
+          "type": "string",
+          "description": "Sort order: top (most liked) or newest. YouTube can reorder top comments between two requests; newest keeps a fixed order.",
+          "example": "top"
+         },
+         "limit": {
+          "type": "integer",
+          "description": "Maximum number of top-level comments to return. Defaults to no limit, in which case pages decides how many come back."
+         },
+         "pages": {
+          "type": "integer",
+          "description": "Number of comment batches to collect. More pages return more comments.",
+          "example": "1"
+         },
+         "cursor": {
+          "type": "string",
+          "description": "Continue where a previous response stopped: pass its nextCursor, with the same videoUrl and sort. It picks up right after the last comment returned and never repeats a comment already returned. With sort top, YouTube may reorder comments between requests, so a comment can move into the part already read and be missed; use newest for a complete walk."
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "videoUrl"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "sort": "top",
+          "limit": 1
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "comments": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+             "id": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "Comment ID, for the replies endpoint."
+             },
+             "username": {
+              "type": "string",
+              "description": "Comment author username (with @)."
+             },
+             "comment": {
+              "type": "string",
+              "description": "Full comment text."
+             },
+             "likes": {
+              "type": "number",
+              "description": "Number of likes, as YouTube shows it (rounded above 1,000)."
+             },
+             "hasReplies": {
+              "type": "boolean",
+              "description": "Whether this comment has replies."
+             },
+             "replyCount": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "description": "Number of replies YouTube shows for the comment."
+             },
+             "date": {
+              "type": "string",
+              "description": "When it was posted, as YouTube words it (e.g. \"1 day ago\"). YouTube shows no exact date for comments."
+             },
+             "authorChannelId": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "The commenter's channel ID (UC…)."
+             },
+             "authorIsVerified": {
+              "type": [
+               "boolean",
+               "null"
+              ],
+              "description": "Whether the commenter's channel is verified."
+             },
+             "authorIsChannelOwner": {
+              "type": [
+               "boolean",
+               "null"
+              ],
+              "description": "Whether the commenter is the channel that posted the video."
+             },
+             "isHearted": {
+              "type": [
+               "boolean",
+               "null"
+              ],
+              "description": "Whether the video owner hearted the comment."
+             }
+            }
+           },
+           "description": "Top-level comments, in the requested sort order."
+          },
+          "totalCommentCount": {
+           "type": [
+            "number",
+            "null"
+           ],
+           "description": "The video's total comment count, when YouTube shows it."
+          },
+          "fetchedCommentCount": {
+           "type": "number",
+           "description": "Comments returned in this response."
+          },
+          "pagesFetched": {
+           "type": "number",
+           "description": "Comment batches collected for this response."
+          },
+          "nextCursor": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Pass as cursor (same videoUrl and sort) for the next comments; null when there are no more."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "comments": [
+            {
+             "id": "UgyEnXfdC-umwvTt8JF4AaABAg",
+             "username": "@User123",
+             "comment": "Great video!",
+             "likes": 42,
+             "hasReplies": true,
+             "replyCount": 3,
+             "date": "1 day ago",
+             "authorChannelId": "UCdi6tGxvFvTRGe-7dAn7m7w",
+             "authorIsVerified": false,
+             "authorIsChannelOwner": false,
+             "isHearted": false
+            }
+           ],
+           "totalCommentCount": 2461470,
+           "fetchedCommentCount": 1,
+           "pagesFetched": 1,
+           "nextCursor": "flc1.…"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/transcript": {
+   "post": {
+    "operationId": "transcript",
+    "tags": [
+     "Transcript"
+    ],
+    "summary": "Extract YouTube transcript",
+    "description": "Returns the transcript as timestamped segments and joined plain text. Pick the caption language with a language code (default en; en also matches en-US or en-GB). A video with no captions in that language is a 404 naming the languages it has. When YouTube is not answering on every attempt (a bot check or a \"try again later\"), the answer is a retryable 503 temporarily_unavailable; ask again.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "videoUrl": {
+          "type": "string",
+          "description": "YouTube video URL or 11-character video ID. Also accepts youtube.com/live/ and /embed/ links, m.youtube.com and music.youtube.com links, and http://. A URL is echoed unchanged."
+         },
+         "language": {
+          "type": "string",
+          "description": "Transcript language code, such as en or en-US. Optional, defaults to en. A video with no captions in that language is a 404 naming the languages it has.",
+          "example": "en"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "videoUrl"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "language": "en"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "segments": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+             "start": {
+              "type": "number",
+              "description": "Start time in seconds."
+             },
+             "duration": {
+              "type": "number",
+              "description": "Duration in seconds."
+             },
+             "text": {
+              "type": "string",
+              "description": "Transcript text for this segment."
+             }
+            }
+           },
+           "description": "Array of timestamped transcript segments."
+          },
+          "text": {
+           "type": "string",
+           "description": "Full transcript as joined plain text."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "segments": [
+            {
+             "start": 0,
+             "duration": 3.5,
+             "text": "We're no strangers to love"
+            }
+           ],
+           "text": "We're no strangers to love..."
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/comments/replies": {
+   "post": {
+    "operationId": "replies",
+    "tags": [
+     "Comments"
+    ],
+    "summary": "Extract comment replies",
+    "description": "Returns a YouTube comment and its replies. Use a comment ID returned by the comments endpoint. A reply ID may also be used to return its parent thread. The ID must belong to the provided video.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "videoUrl": {
+          "type": "string",
+          "description": "YouTube video URL or 11-character video ID the comment belongs to. Also accepts youtube.com/live/ and /embed/ links, m.youtube.com and music.youtube.com links, and http://. A URL is echoed unchanged."
+         },
+         "commentId": {
+          "type": "string",
+          "description": "Comment ID returned by Get YouTube Comments. A reply ID may also be used to return its full thread."
+         },
+         "depth": {
+          "type": "number",
+          "description": "Number of reply levels to include. Defaults to direct replies only.",
+          "example": "0"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "videoUrl",
+         "commentId"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "videoUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+          "commentId": "Ugzge340dBgB75hWBm54AaABAg"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "username": {
+           "type": "string",
+           "description": "Comment author username (with @)."
+          },
+          "comment": {
+           "type": "string",
+           "description": "Full comment text."
+          },
+          "likes": {
+           "type": "number",
+           "description": "Number of likes."
+          },
+          "hasReplies": {
+           "type": "boolean",
+           "description": "Whether this comment has nested replies."
+          },
+          "date": {
+           "type": "string",
+           "description": "Relative date string (e.g. \"1 day ago\")."
+          },
+          "nestedReplies": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           },
+           "description": "Nested reply comments (same structure, recursive)."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "username": "@User123",
+           "comment": "Great video!",
+           "likes": 42,
+           "hasReplies": true,
+           "date": "1 day ago",
+           "nestedReplies": [
+            {
+             "username": "@ReplyUser",
+             "comment": "Agreed!",
+             "likes": 5,
+             "hasReplies": false,
+             "date": "1 day ago"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/search": {
+   "post": {
+    "operationId": "search",
+    "tags": [
+     "Search"
+    ],
+    "summary": "Search YouTube",
+    "description": "Search YouTube by keyword for videos, Shorts, channels, playlists or streams that are live now, with optional upload-date, duration and feature filters, relevance or popularity order, and the country and language of the results. Without maxItems a call returns one page, about 20 to 45 results. maxItems (up to 200) means about this many: pages are read until there are enough, up to 12, and the last page is returned whole, so more than asked for can come back (maxItems 5 can return a whole page). nextCursor always continues at a new page. One call never repeats a result. Continuing with a cursor rarely repeats a result; match on id if it matters. An empty items list means YouTube itself reported no results or, on a call with a cursor, that nothing new was left; either is a success. Billing: 1 credit per page read, reported as pagesFetched; a page counts whether it adds many results or few, and is never counted twice.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "query": {
+          "type": "string",
+          "description": "What to search YouTube for, 1 to 500 characters."
+         },
+         "type": {
+          "type": "string",
+          "description": "Return only this kind of result: video, short, channel, playlist, or live (streams that are live now). Omit for everything."
+         },
+         "uploadDate": {
+          "type": "string",
+          "description": "Only results uploaded in this period: today, week, month or year."
+         },
+         "duration": {
+          "type": "string",
+          "description": "Only videos of this length: under_3_minutes, 3_to_20_minutes or over_20_minutes."
+         },
+         "features": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          },
+          "description": "Ask YouTube for videos with these features: live, 4k, hd, subtitles, creative_commons, 360, vr180, 3d, hdr, location. YouTube applies some of them loosely, so check each result’s badges."
+         },
+         "sort": {
+          "type": "string",
+          "description": "relevance (YouTube’s own order) or popularity.",
+          "example": "relevance"
+         },
+         "country": {
+          "type": "string",
+          "description": "Two-letter country code whose results to return.",
+          "example": "US"
+         },
+         "language": {
+          "type": "string",
+          "description": "Language code for the result text. In languages other than English the text stays, but estimated dates and some counts are null.",
+          "example": "en"
+         },
+         "maxItems": {
+          "type": "integer",
+          "description": "About how many results to return, 1-200: pages are read until there are enough, and the last page is returned whole. One page holds up to about 45 mixed results, so more than asked for can come back, even with maxItems 5. Omit for one page."
+         },
+         "cursor": {
+          "type": "string",
+          "description": "Continue where a previous response stopped: pass its nextCursor, with the same query, filters, country and language."
+         },
+         "format": {
+          "type": "string",
+          "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+          "example": "json"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "query"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "query": "sourdough bread",
+          "type": "video",
+          "maxItems": 20
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "entityType": {
+           "type": "string",
+           "description": "Always \"youtube-search\"."
+          },
+          "query": {
+           "type": "string",
+           "description": "The search."
+          },
+          "filters": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "The filters applied."
+          },
+          "country / language": {
+           "type": "string",
+           "description": "The country and language the results are for."
+          },
+          "correction": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "additionalProperties": true,
+           "description": "When YouTube corrected the spelling: { query, applied }. null when it did not."
+          },
+          "estimatedTotal": {
+           "type": [
+            "number",
+            "null"
+           ],
+           "description": "YouTube’s own estimate of matching results. It varies widely between identical searches, so do not rely on it as a count."
+          },
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+             "type": {
+              "type": "string",
+              "description": "video, short, channel or playlist."
+             },
+             "id / url / title": {
+              "type": "string",
+              "description": "The result’s id, link and title."
+             },
+             "thumbnails": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              },
+              "description": "Thumbnail images: { url, width, height }."
+             },
+             "badges": {
+              "type": "array",
+              "items": {
+               "type": "string"
+              },
+              "description": "The badges YouTube shows on the result, such as 4K or CC. Check these when you used features."
+             },
+             "channel": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "{ id, name, handle, url, isVerified }. null on Shorts and automatic mixes."
+             },
+             "collaborators": {
+              "type": "array",
+              "items": {
+               "type": "object",
+               "additionalProperties": true
+              },
+              "description": "Every channel of a video published by several (channel is the first); otherwise empty."
+             },
+             "description": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "A snippet."
+             },
+             "publishedText": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "The published time as YouTube shows it, such as \"5 days ago\"."
+             },
+             "publishedAtEstimated": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "An estimate worked out from publishedText, only as exact as publishedAtPrecision (hour, day, year…). English only. For the exact date, read the video’s details."
+             },
+             "publishedAtPrecision": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "description": "The precision of publishedAtEstimated: hour, day, year and so on."
+             },
+             "scheduledStartAt / isUpcoming": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "For a stream or premiere that has not started."
+             },
+             "durationSeconds / durationText": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "The length."
+             },
+             "viewCount / viewCountText / viewCountIsRounded": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "Views. viewCountIsRounded is true where YouTube shows a rounded figure, as on Shorts."
+             },
+             "isLive / liveViewerCount": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "A live stream has viewers, not views."
+             },
+             "isShort": {
+              "type": "boolean",
+              "description": "Whether the result is a Short."
+             },
+             "subscriberCount / subscriberCountText": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "For a channel: subscribers, as YouTube rounds them."
+             },
+             "playlistKind / itemCount / itemCountText": {
+              "type": [
+               "object",
+               "null"
+              ],
+              "additionalProperties": true,
+              "description": "For a playlist: its kind (playlist, mix, course, show, podcast or album) and how many items it holds."
+             }
+            }
+           },
+           "description": "The results. Every item has the same fields; those that do not apply are null, empty or false."
+          },
+          "itemCount": {
+           "type": "number",
+           "description": "How many results are in this response."
+          },
+          "pagesFetched": {
+           "type": "number",
+           "description": "Pages read for this response, at least 1 and at most 12, and what it is billed at: 1 credit per page."
+          },
+          "hasMore": {
+           "type": "boolean",
+           "description": "Whether more results can be read with nextCursor."
+          },
+          "nextCursor": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "Pass back as cursor, with the same query, filters, country and language, to continue at a new page. Continuing with a cursor rarely repeats a result; match on id if it matters. When a later page could not be read, the response keeps the results already read, hasMore is true and the cursor retries that page; a note says so."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats you can act on."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "When the results were read (ISO 8601)."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "entityType": "youtube-search",
+           "query": "sourdough bread",
+           "filters": {
+            "type": "video"
+           },
+           "country": "US",
+           "language": "en",
+           "correction": null,
+           "estimatedTotal": 1200000,
+           "items": [
+            {
+             "type": "video",
+             "id": "dQw4w9WgXcQ",
+             "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+             "title": "Example video title",
+             "thumbnails": [
+              {
+               "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
+               "width": 480,
+               "height": 360
+              }
+             ],
+             "badges": [
+              "4K"
+             ],
+             "channel": {
+              "id": "UCuAXFkgsw1L7xaCfnd5JJOw",
+              "name": "Example channel",
+              "handle": "@example",
+              "url": "https://www.youtube.com/@example",
+              "isVerified": false
+             },
+             "collaborators": [],
+             "description": "Example description snippet.",
+             "publishedText": "5 days ago",
+             "publishedAtEstimated": "2026-11-20T00:00:00.000Z",
+             "publishedAtPrecision": "day",
+             "scheduledStartAt": null,
+             "isUpcoming": false,
+             "durationSeconds": 754,
+             "durationText": "12:34",
+             "viewCount": 48211,
+             "viewCountText": "48,211 views",
+             "viewCountIsRounded": false,
+             "isLive": false,
+             "liveViewerCount": null,
+             "isShort": false,
+             "subscriberCount": null,
+             "subscriberCountText": null,
+             "playlistKind": null,
+             "itemCount": null,
+             "itemCountText": null
+            }
+           ],
+           "itemCount": 20,
+           "pagesFetched": 1,
+           "hasMore": true,
+           "nextCursor": "eyJ2IjoxLCJx…",
+           "notes": [],
+           "scrapedAt": "2026-11-25T12:00:00.000Z"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/video": {
+   "post": {
+    "operationId": "video",
+    "tags": [
+     "Videos and channels"
+    ],
+    "summary": "Get YouTube video details",
+    "description": "Full details for one video by ID or URL: title, description, tags, channel, exact view/like/comment counts, publish date, duration, thumbnails and availability (unlisted, age-restricted, members-only, live/upcoming, countries). A private, deleted or unknown video is a 404, never an empty record.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "video": {
+          "type": "string",
+          "description": "A YouTube video ID (e.g. dQw4w9WgXcQ) or any video URL, including youtu.be and Shorts links."
+         },
+         "format": {
+          "type": "string",
+          "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+          "example": "json"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "video"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "video": "dQw4w9WgXcQ"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "entityType": {
+           "type": "string",
+           "description": "Always youtube-video."
+          },
+          "videoId": {
+           "type": "string",
+           "description": "The 11-character video ID."
+          },
+          "url": {
+           "type": "string",
+           "description": "The video’s watch URL."
+          },
+          "title": {
+           "type": "string",
+           "description": "The video title."
+          },
+          "description": {
+           "type": "string",
+           "description": "The full description."
+          },
+          "keywords": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "The tags the uploader set; [] when none."
+          },
+          "category": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "YouTube’s category for the video, e.g. Music."
+          },
+          "channel": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "The channel that published it: id, name, handle (or null) and url."
+          },
+          "viewCount": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "description": "Exact view count."
+          },
+          "likeCount": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "description": "Exact like count; null when the owner hides likes."
+          },
+          "commentCount": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "description": "Exact comment count; null when comments are turned off or the count is not shown."
+          },
+          "publishedAt": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "When the video was published (ISO 8601, with a UTC offset)."
+          },
+          "uploadedAt": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "When the video was uploaded (ISO 8601, with a UTC offset)."
+          },
+          "durationSeconds": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "description": "Length in seconds; null for a live stream in progress."
+          },
+          "thumbnails": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           },
+           "description": "Thumbnail images, each with url, width and height."
+          },
+          "availability": {
+           "type": "object",
+           "additionalProperties": true,
+           "description": "Who can watch it and how.",
+           "properties": {
+            "visibility": {
+             "type": "string",
+             "description": "public or unlisted. Private and deleted videos are a 404."
+            },
+            "isAgeRestricted": {
+             "type": "boolean",
+             "description": "Viewers must sign in and confirm their age."
+            },
+            "isMembersOnly": {
+             "type": "boolean",
+             "description": "Only paying channel members can watch."
+            },
+            "isFamilySafe": {
+             "type": "boolean",
+             "description": "Marked suitable for all audiences."
+            },
+            "isRegionRestricted": {
+             "type": "boolean",
+             "description": "Not available in every country; see availableCountries."
+            },
+            "availableCountries": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "ISO 3166-1 alpha-2 codes of the countries where it can be watched."
+            },
+            "isLiveContent": {
+             "type": "boolean",
+             "description": "A live stream or premiere, past, current or scheduled."
+            },
+            "isLiveNow": {
+             "type": "boolean",
+             "description": "Live right now."
+            },
+            "isUpcoming": {
+             "type": "boolean",
+             "description": "Scheduled and not started yet."
+            },
+            "commentsVisible": {
+             "type": "boolean",
+             "description": "The comment section is publicly visible (false when turned off or members-only)."
+            },
+            "ratingsEnabled": {
+             "type": "boolean",
+             "description": "Likes can be given."
+            }
+           }
+          },
+          "live": {
+           "type": [
+            "object",
+            "null"
+           ],
+           "additionalProperties": true,
+           "description": "For live content: scheduledStartAt, startedAt and endedAt (ISO 8601, each null when not known); null for an ordinary video."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats about this result; [] when none."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "When the result was produced (ISO 8601)."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "entityType": "youtube-video",
+           "videoId": "dQw4w9WgXcQ",
+           "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+           "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
+           "keywords": [
+            "rick astley",
+            "Never Gonna Give You Up",
+            "nggyu"
+           ],
+           "category": "Music",
+           "channel": {
+            "id": "UCuAXFkgsw1L7xaCfnd5JJOw",
+            "name": "Rick Astley",
+            "handle": "@RickAstleyYT",
+            "url": "https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw"
+           },
+           "viewCount": 1828910987,
+           "likeCount": 19491707,
+           "commentCount": 2460215,
+           "publishedAt": "2009-10-24T23:57:33-07:00",
+           "uploadedAt": "2009-10-24T23:57:33-07:00",
+           "durationSeconds": 213,
+           "thumbnails": [
+            {
+             "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
+             "width": 168,
+             "height": 94
+            }
+           ],
+           "availability": {
+            "visibility": "public",
+            "isAgeRestricted": false,
+            "isMembersOnly": false,
+            "isFamilySafe": true,
+            "isRegionRestricted": false,
+            "availableCountries": [
+             "US",
+             "GB"
+            ],
+            "isLiveContent": false,
+            "isLiveNow": false,
+            "isUpcoming": false,
+            "commentsVisible": true,
+            "ratingsEnabled": true
+           },
+           "live": null,
+           "notes": []
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  },
+  "/channel": {
+   "post": {
+    "operationId": "channel",
+    "tags": [
+     "Videos and channels"
+    ],
+    "summary": "Get YouTube channel details",
+    "description": "A channel’s profile and about info by ID, @handle or URL: description, subscriber count (rounded by YouTube), exact total views and video count, country, join date, verification, images and links. An unknown or terminated channel is a 404, never an empty record.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "channel": {
+          "type": "string",
+          "description": "A YouTube channel ID (starts with UC), @handle (e.g. @MrBeast) or channel URL."
+         },
+         "format": {
+          "type": "string",
+          "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+          "example": "json"
+         }
+        },
+        "additionalProperties": false,
+        "required": [
+         "channel"
+        ]
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "channel": "@MrBeast"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "headers": {
+       "X-Request-Id": {
+        "description": "This request’s id, on every response. Quote it when reporting a problem with this request.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "entityType": {
+           "type": "string",
+           "description": "Always youtube-channel."
+          },
+          "channelId": {
+           "type": "string",
+           "description": "The channel ID (starts with UC)."
+          },
+          "handle": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "The @handle, or null when the channel has none."
+          },
+          "url": {
+           "type": "string",
+           "description": "The channel URL."
+          },
+          "title": {
+           "type": "string",
+           "description": "The channel name."
+          },
+          "description": {
+           "type": "string",
+           "description": "The about text."
+          },
+          "country": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "The country as the channel shows it; null when it sets none."
+          },
+          "joinedDate": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "When the channel was created (YYYY-MM-DD)."
+          },
+          "subscriberCount": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "description": "Approximate: YouTube rounds public subscriber counts to three significant figures. Null when the channel hides it."
+          },
+          "subscriberCountText": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "description": "The rounded count as YouTube displays it, e.g. \"4.55M subscribers\"."
+          },
+          "viewCount": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "description": "Exact total views."
+          },
+          "videoCount": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "description": "Exact number of videos."
+          },
+          "isVerified": {
+           "type": "boolean",
+           "description": "Whether the channel is verified."
+          },
+          "isOfficialArtist": {
+           "type": "boolean",
+           "description": "Whether it is an official artist channel."
+          },
+          "isFamilySafe": {
+           "type": [
+            "boolean",
+            "null"
+           ],
+           "description": "Marked suitable for all audiences; null when not known."
+          },
+          "keywords": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "The channel’s keywords; [] when none."
+          },
+          "avatar": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           },
+           "description": "Avatar images, each with url, width and height."
+          },
+          "banner": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           },
+           "description": "Banner images, each with url, width and height."
+          },
+          "links": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "additionalProperties": true
+           },
+           "description": "External links on the channel, each with title and url."
+          },
+          "notes": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Caveats about this result; [] when none."
+          },
+          "scrapedAt": {
+           "type": "string",
+           "description": "When the result was produced (ISO 8601)."
+          }
+         },
+         "additionalProperties": true
+        },
+        "examples": {
+         "default": {
+          "value": {
+           "entityType": "youtube-channel",
+           "channelId": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+           "handle": "@MrBeast",
+           "url": "https://www.youtube.com/@MrBeast",
+           "title": "MrBeast",
+           "country": "United States",
+           "joinedDate": "2012-02-19",
+           "subscriberCount": 522000000,
+           "subscriberCountText": "522M subscribers",
+           "viewCount": 143700252369,
+           "videoCount": 1008,
+           "isVerified": true,
+           "isOfficialArtist": false,
+           "isFamilySafe": true,
+           "keywords": [
+            "mrbeast6000",
+            "beast",
+            "mrbeast"
+           ],
+           "links": [
+            {
+             "title": "Follow",
+             "url": "https://www.instagram.com/mrbeast/"
+            }
+           ],
+           "notes": []
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "invalid_input: the request needs fixing; error names the field.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "BearerAuth": []
+     }
+    ]
+   }
+  }
+ }
+}

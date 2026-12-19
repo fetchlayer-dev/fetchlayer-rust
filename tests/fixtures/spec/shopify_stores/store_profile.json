@@ -1,0 +1,19 @@
+{
+ "resultType": "store-profile",
+ "profile": {
+  "domain": "allbirds.com",
+  "name": "Allbirds",
+  "currency": "USD",
+  "locale": "en",
+  "country": "US",
+  "productCount": 412,
+  "collectionCount": 38,
+  "socialLinks": [
+   {
+    "platform": "instagram",
+    "url": "https://instagram.com/allbirds"
+   }
+  ]
+ },
+ "notes": []
+}

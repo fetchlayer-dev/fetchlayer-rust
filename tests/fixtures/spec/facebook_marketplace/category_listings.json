@@ -1,0 +1,60 @@
+{
+ "transport": "facebook-marketplace",
+ "notes": [],
+ "search": {
+  "query": null,
+  "category": "vehicles",
+  "latitude": 34.0522,
+  "longitude": -118.2437,
+  "radiusKm": 65
+ },
+ "listingCount": 24,
+ "listings": [
+  {
+   "id": "1000000000000002",
+   "url": "https://www.facebook.com/marketplace/item/1000000000000002/",
+   "title": "2016 Example Sedan LE",
+   "price": {
+    "amount": 7500,
+    "currency": "USD",
+    "formatted": "$7,500"
+   },
+   "originalPrice": null,
+   "priceRange": null,
+   "photo": {
+    "url": "https://scontent.xx.fbcdn.net/v/…/example.jpg",
+    "width": null,
+    "height": null,
+    "caption": null
+   },
+   "hasVideo": false,
+   "location": {
+    "city": "Los Angeles",
+    "state": "CA",
+    "postalCode": null,
+    "latitude": null,
+    "longitude": null,
+    "displayName": "Los Angeles, California"
+   },
+   "postedAt": "2026-11-24T09:15:00.000Z",
+   "categoryId": "1658310421102081",
+   "status": "available",
+   "delivery": {
+    "pickup": true,
+    "shipping": false,
+    "publicMeetup": true,
+    "doorPickup": false
+   },
+   "seller": {
+    "name": "Example Motors",
+    "id": "example-id"
+   },
+   "subtitles": [
+    "98K miles"
+   ],
+   "photos": null
+  }
+ ],
+ "hasMore": true,
+ "nextCursor": "z.eJyrVkrOzytJzSvRS…"
+}

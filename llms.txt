@@ -1,0 +1,551 @@
+# FetchLayer Rust SDK
+
+> The official Rust SDK for FetchLayer (https://fetchlayer.dev/), the public-data API for 41 platforms: Reddit, X/Twitter, TikTok, Instagram, YouTube, Threads, Bluesky, app stores, ad libraries, review sites, Shopify, Amazon, eBay, Google/Bing/DuckDuckGo search and more. Crate `fetchlayer` on crates.io: async (tokio + reqwest, rustls), a typed request and response struct for every endpoint, cursor pagination as streams, typed errors with automatic Retry-After retries, and an optional blocking client.
+
+No code needed: `npx fetchlayer` adds the FetchLayer MCP server (https://mcp.fetchlayer.dev) to Claude Code, Codex, Cursor, VS Code, Antigravity, OpenCode and Hermes, with free signup.
+
+## Install and auth
+
+- `cargo add fetchlayer` and `cargo add tokio --features full` (Rust 1.85+).
+- API key: https://fetchlayer.dev/signin (30 free requests, no card). Put it in the `FETCHLAYER_API_KEY` env var.
+- `let client = fetchlayer::Client::from_env()?;` sends `Authorization: Bearer <key>` to https://api.fetchlayer.dev.
+
+## The one pattern
+
+```rust
+let client = fetchlayer::Client::from_env()?;
+let page = client.reddit().search(fetchlayer::reddit::SearchRequest::new("rust async").limit(10)).await?;
+for post in &page.items { println!("{:?} {:?}", post.title, post.score); }
+```
+
+`client.<platform>()` returns the platform's endpoints; each endpoint is `method(XxxRequest) -> Result<XxxResponse>` in module `fetchlayer::<platform>`. `XxxRequest::new(required...)` plus one setter per optional parameter. Response fields are `Option<T>` / `Vec<T>`, snake_case of the API's camelCase names; unknown fields land in `extra`.
+Paginated endpoints add `method_pages(req)`: a stream of pages following `nextCursor`; `.items()` streams the items. Errors are `fetchlayer::Error`; `Error::Api` carries `code` (`ErrorCode`), `retryable`, `retry_after`, `request_id`. 429/503 are retried twice by default, honouring Retry-After.
+
+## Docs
+
+- README: https://github.com/fetchlayer-dev/fetchlayer-rust#readme
+- Agent guide: https://github.com/fetchlayer-dev/fetchlayer-rust/blob/main/AGENTS.md
+- API reference: https://docs.rs/fetchlayer
+- API docs: https://fetchlayer.dev/documentation
+- MCP server: https://fetchlayer.dev/mcp
+- Pricing: https://fetchlayer.dev/pricing ($1.99 per 1,000 requests pay-as-you-go; failed requests are not billed)
+
+## Endpoints
+
+Format: `client.<platform>().<method>(<Request>)` → `<Response>` (HTTP route): summary. Docs URL.
+
+### Reddit
+
+Module `fetchlayer::reddit`. Docs: https://fetchlayer.dev/documentation/reddit
+
+- `reddit().search(SearchRequest)` → `SearchResponse` (POST /reddit/search): Posts matching a keyword — globally or within a subreddit. Paginated: also `search_pages`. https://fetchlayer.dev/documentation/reddit/endpoints/search
+- `reddit().search_comments(SearchCommentsRequest)` → `SearchCommentsResponse` (POST /reddit/search-comments): Comments matching a keyword — globally or within a subreddit. Paginated: also `search_comments_pages`. https://fetchlayer.dev/documentation/reddit/endpoints/search-comments
+- `reddit().post(PostRequest)` → `PostResponse` (POST /reddit/post): Full post body + depth-limited comment tree. https://fetchlayer.dev/documentation/reddit/endpoints/post
+- `reddit().more_comments(MoreCommentsRequest)` → `MoreCommentsResponse` (POST /reddit/more-comments): Load the replies a post response left out. https://fetchlayer.dev/documentation/reddit/endpoints/more-comments
+- `reddit().community_posts(CommunityPostsRequest)` → `CommunityPostsResponse` (POST /reddit/community-posts): Posts from any subreddit — hot, new, top, rising. Paginated: also `community_posts_pages`. https://fetchlayer.dev/documentation/reddit/endpoints/community-posts
+- `reddit().domain_posts(DomainPostsRequest)` → `DomainPostsResponse` (POST /reddit/domain-posts): Posts that link to a site — hot, new, top, rising. Paginated: also `domain_posts_pages`. https://fetchlayer.dev/documentation/reddit/endpoints/domain-posts
+- `reddit().community_details(CommunityDetailsRequest)` → `CommunityDetailsResponse` (POST /reddit/community-details): Subreddit metadata and rules — activity, description, rules, and branding. https://fetchlayer.dev/documentation/reddit/endpoints/community-details
+- `reddit().user_profile(UserProfileRequest)` → `UserProfileResponse` (POST /reddit/user-profile): Karma, bio, account age, and public profile info. https://fetchlayer.dev/documentation/reddit/endpoints/user-profile
+- `reddit().user_posts(UserPostsRequest)` → `UserPostsResponse` (POST /reddit/user-posts): All public posts submitted by a user. https://fetchlayer.dev/documentation/reddit/endpoints/user-posts
+- `reddit().user_comments(UserCommentsRequest)` → `UserCommentsResponse` (POST /reddit/user-comments): Comment history for any public user. https://fetchlayer.dev/documentation/reddit/endpoints/user-comments
+- `reddit().community_comments(CommunityCommentsRequest)` → `CommunityCommentsResponse` (POST /reddit/community-comments): The latest comments in a subreddit. Paginated: also `community_comments_pages`. https://fetchlayer.dev/documentation/reddit/endpoints/community-comments
+- `reddit().search_communities(SearchCommunitiesRequest)` → `SearchCommunitiesResponse` (POST /reddit/search-communities): Find subreddits by keyword. Paginated: also `search_communities_pages`. https://fetchlayer.dev/documentation/reddit/endpoints/search-communities
+- `reddit().search_users(SearchUsersRequest)` → `SearchUsersResponse` (POST /reddit/search-users): Find Reddit users by name. Paginated: also `search_users_pages`. https://fetchlayer.dev/documentation/reddit/endpoints/search-users
+- `reddit().comment_permalink(CommentPermalinkRequest)` → `CommentPermalinkResponse` (POST /reddit/comment-permalink): Single comment with parent context and replies. https://fetchlayer.dev/documentation/reddit/endpoints/comment-permalink
+- `reddit().popular(PopularRequest)` → `PopularResponse` (POST /reddit/popular): r/popular — trending posts across Reddit right now. https://fetchlayer.dev/documentation/reddit/endpoints/popular
+- `reddit().leaderboard(LeaderboardRequest)` → `LeaderboardResponse` (POST /reddit/leaderboard): Popular communities leaderboard. https://fetchlayer.dev/documentation/reddit/endpoints/leaderboard
+- `reddit().resolve_url_type(ResolveUrlTypeRequest)` → `ResolveUrlTypeResponse` (POST /reddit/resolve-url-type): Identify what a Reddit URL points to. https://fetchlayer.dev/documentation/reddit/endpoints/resolve-url-type
+- `reddit().explore(ExploreRequest)` → `ExploreResponse` (POST /reddit/explore): Browse communities grouped by topic. https://fetchlayer.dev/documentation/reddit/endpoints/explore
+
+### X / Twitter
+
+Module `fetchlayer::twitter`. Docs: https://fetchlayer.dev/documentation/twitter
+
+- `twitter().search(SearchRequest)` → `SearchResponse` (POST /twitter/search): Search X/Twitter by keyword. Paginated: also `search_pages`. https://fetchlayer.dev/documentation/twitter/endpoints/search
+- `twitter().tweet_detail(TweetDetailRequest)` → `TweetDetailResponse` (POST /twitter/tweet-detail): Fetch a tweet by ID. https://fetchlayer.dev/documentation/twitter/endpoints/tweet-detail
+- `twitter().tweet_replies(TweetRepliesRequest)` → `TweetRepliesResponse` (POST /twitter/tweet-replies): Fetch replies for a tweet. Paginated: also `tweet_replies_pages`. https://fetchlayer.dev/documentation/twitter/endpoints/tweet-replies
+- `twitter().tweet_quotes(TweetQuotesRequest)` → `TweetQuotesResponse` (POST /twitter/tweet-quotes): Get the posts that quote a post. Paginated: also `tweet_quotes_pages`. https://fetchlayer.dev/documentation/twitter/endpoints/tweet-quotes
+- `twitter().tweet_thread(TweetThreadRequest)` → `TweetThreadResponse` (POST /twitter/tweet-thread): Get a whole thread from any post in it. Paginated: also `tweet_thread_pages`. https://fetchlayer.dev/documentation/twitter/endpoints/tweet-thread
+- `twitter().video_transcript(VideoTranscriptRequest)` → `VideoTranscriptResponse` (POST /twitter/video-transcript): Get a post’s video transcript. https://fetchlayer.dev/documentation/twitter/endpoints/video-transcript
+- `twitter().user_profile_details(UserProfileDetailsRequest)` → `UserProfileDetailsResponse` (POST /twitter/user-profile-details): Fetch a user profile by handle. https://fetchlayer.dev/documentation/twitter/endpoints/user-profile-details
+- `twitter().about_profile(AboutProfileRequest)` → `AboutProfileResponse` (POST /twitter/about-profile): Fetch “about this profile” metadata. https://fetchlayer.dev/documentation/twitter/endpoints/about-profile
+- `twitter().user_tweets(UserTweetsRequest)` → `UserTweetsResponse` (POST /twitter/user-tweets): Fetch tweets for a user. Paginated: also `user_tweets_pages`. https://fetchlayer.dev/documentation/twitter/endpoints/user-tweets
+- `twitter().user_replies(UserRepliesRequest)` → `UserRepliesResponse` (POST /twitter/user-replies): Fetch replies by a user. Paginated: also `user_replies_pages`. https://fetchlayer.dev/documentation/twitter/endpoints/user-replies
+- `twitter().following(FollowingRequest)` → `FollowingResponse` (POST /twitter/following): Fetch following list. Paginated: also `following_pages`. https://fetchlayer.dev/documentation/twitter/endpoints/following
+- `twitter().followers(FollowersRequest)` → `FollowersResponse` (POST /twitter/followers): Fetch followers list. Paginated: also `followers_pages`. https://fetchlayer.dev/documentation/twitter/endpoints/followers
+- `twitter().verified_followers(VerifiedFollowersRequest)` → `VerifiedFollowersResponse` (POST /twitter/verified-followers): Fetch blue-verified followers. Paginated: also `verified_followers_pages`. https://fetchlayer.dev/documentation/twitter/endpoints/verified-followers
+
+### TikTok
+
+Module `fetchlayer::tiktok`. Docs: https://fetchlayer.dev/documentation/tiktok
+
+- `tiktok().user_profile(UserProfileRequest)` → `UserProfileResponse` (POST /tiktok/user-profile): Get a TikTok account profile. https://fetchlayer.dev/documentation/tiktok/endpoints/user-profile
+- `tiktok().user_videos(UserVideosRequest)` → `UserVideosResponse` (POST /tiktok/user-videos): List an account’s videos. Paginated: also `user_videos_pages`. https://fetchlayer.dev/documentation/tiktok/endpoints/user-videos
+- `tiktok().video_detail(VideoDetailRequest)` → `VideoDetailResponse` (POST /tiktok/video-detail): Get one video in full. https://fetchlayer.dev/documentation/tiktok/endpoints/video-detail
+- `tiktok().comments(CommentsRequest)` → `CommentsResponse` (POST /tiktok/comments): Read a video’s comments. Paginated: also `comments_pages`. https://fetchlayer.dev/documentation/tiktok/endpoints/comments
+- `tiktok().video_transcript(VideoTranscriptRequest)` → `VideoTranscriptResponse` (POST /tiktok/video-transcript): Get a video’s transcript. https://fetchlayer.dev/documentation/tiktok/endpoints/video-transcript
+- `tiktok().search_videos(SearchVideosRequest)` → `SearchVideosResponse` (POST /tiktok/search-videos): Search TikTok videos. Paginated: also `search_videos_pages`. https://fetchlayer.dev/documentation/tiktok/endpoints/search-videos
+- `tiktok().hashtag_videos(HashtagVideosRequest)` → `HashtagVideosResponse` (POST /tiktok/hashtag-videos): List videos under a hashtag. Paginated: also `hashtag_videos_pages`. https://fetchlayer.dev/documentation/tiktok/endpoints/hashtag-videos
+- `tiktok().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /tiktok/resolve-url): Parse a TikTok URL (free). https://fetchlayer.dev/documentation/tiktok/endpoints/resolve-url
+- `tiktok().media(MediaRequest)` → `Media` (GET /tiktok/media): Download a video, image or cover. https://fetchlayer.dev/documentation/tiktok/endpoints/media
+
+### Instagram
+
+Module `fetchlayer::instagram`. Docs: https://fetchlayer.dev/documentation/instagram
+
+- `instagram().user_profile(UserProfileRequest)` → `UserProfileResponse` (POST /instagram/user-profile): Get an Instagram account profile. https://fetchlayer.dev/documentation/instagram/endpoints/user-profile
+- `instagram().user_posts(UserPostsRequest)` → `UserPostsResponse` (POST /instagram/user-posts): List an account’s posts. Paginated: also `user_posts_pages`. https://fetchlayer.dev/documentation/instagram/endpoints/user-posts
+- `instagram().hashtag_posts(HashtagPostsRequest)` → `HashtagPostsResponse` (POST /instagram/hashtag-posts): List the posts for a hashtag. Paginated: also `hashtag_posts_pages`. https://fetchlayer.dev/documentation/instagram/endpoints/hashtag-posts
+- `instagram().tagged_posts(TaggedPostsRequest)` → `TaggedPostsResponse` (POST /instagram/tagged-posts): List the posts an account is tagged in. Paginated: also `tagged_posts_pages`. https://fetchlayer.dev/documentation/instagram/endpoints/tagged-posts
+- `instagram().user_reels(UserReelsRequest)` → `UserReelsResponse` (POST /instagram/user-reels): List an account’s reels. Paginated: also `user_reels_pages`. https://fetchlayer.dev/documentation/instagram/endpoints/user-reels
+- `instagram().trial_reels(TrialReelsRequest)` → `TrialReelsResponse` (POST /instagram/trial-reels): List an account’s trial reels. https://fetchlayer.dev/documentation/instagram/endpoints/trial-reels
+- `instagram().user_stories(UserStoriesRequest)` → `UserStoriesResponse` (POST /instagram/user-stories): Read an account’s active stories. https://fetchlayer.dev/documentation/instagram/endpoints/user-stories
+- `instagram().post_detail(PostDetailRequest)` → `PostDetailResponse` (POST /instagram/post-detail): Get one post or reel in full. https://fetchlayer.dev/documentation/instagram/endpoints/post-detail
+- `instagram().post_comments(PostCommentsRequest)` → `PostCommentsResponse` (POST /instagram/post-comments): Read a post’s comments. Paginated: also `post_comments_pages`. https://fetchlayer.dev/documentation/instagram/endpoints/post-comments
+- `instagram().comment_replies(CommentRepliesRequest)` → `CommentRepliesResponse` (POST /instagram/comment-replies): Read the replies to a comment. Paginated: also `comment_replies_pages`. https://fetchlayer.dev/documentation/instagram/endpoints/comment-replies
+- `instagram().reels_feed(ReelsFeedRequest)` → `ReelsFeedResponse` (POST /instagram/reels-feed): Browse popular reels. Paginated: also `reels_feed_pages`. https://fetchlayer.dev/documentation/instagram/endpoints/reels-feed
+- `instagram().reels_search(ReelsSearchRequest)` → `ReelsSearchResponse` (POST /instagram/reels-search): Search reels by keyword. Paginated: also `reels_search_pages`. https://fetchlayer.dev/documentation/instagram/endpoints/reels-search
+- `instagram().trending_searches(TrendingSearchesRequest)` → `TrendingSearchesResponse` (POST /instagram/trending-searches): List what Instagram is trending. https://fetchlayer.dev/documentation/instagram/endpoints/trending-searches
+- `instagram().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /instagram/resolve-url): Parse an Instagram URL (free). https://fetchlayer.dev/documentation/instagram/endpoints/resolve-url
+- `instagram().media(MediaRequest)` → `Media` (GET /instagram/media): Stream an image or video asset. https://fetchlayer.dev/documentation/instagram/endpoints/media
+
+### YouTube
+
+Module `fetchlayer::youtube`. Docs: https://fetchlayer.dev/documentation/youtube
+
+- `youtube().comments(CommentsRequest)` → `CommentsResponse` (POST /youtube/comments): Extract YouTube comments. Paginated: also `comments_pages`. https://fetchlayer.dev/documentation/youtube/endpoints/comments
+- `youtube().transcript(TranscriptRequest)` → `TranscriptResponse` (POST /youtube/transcript): Extract YouTube transcript. https://fetchlayer.dev/documentation/youtube/endpoints/transcript
+- `youtube().replies(RepliesRequest)` → `RepliesResponse` (POST /youtube/replies): Extract comment replies. https://fetchlayer.dev/documentation/youtube/endpoints/replies
+- `youtube().search(SearchRequest)` → `SearchResponse` (POST /youtube/search): Search YouTube. Paginated: also `search_pages`. https://fetchlayer.dev/documentation/youtube/endpoints/search
+- `youtube().video(VideoRequest)` → `VideoResponse` (POST /youtube/video): Get YouTube video details. https://fetchlayer.dev/documentation/youtube/endpoints/video
+- `youtube().channel(ChannelRequest)` → `ChannelResponse` (POST /youtube/channel): Get YouTube channel details. https://fetchlayer.dev/documentation/youtube/endpoints/channel
+
+### Threads
+
+Module `fetchlayer::threads`. Docs: https://fetchlayer.dev/documentation/threads
+
+- `threads().post_detail(PostDetailRequest)` → `PostDetailResponse` (POST /threads/post-detail): Get one post in full. https://fetchlayer.dev/documentation/threads/endpoints/post-detail
+- `threads().post_replies(PostRepliesRequest)` → `PostRepliesResponse` (POST /threads/post-replies): Read the replies to a post. Paginated: also `post_replies_pages`. https://fetchlayer.dev/documentation/threads/endpoints/post-replies
+- `threads().user_profile(UserProfileRequest)` → `UserProfileResponse` (POST /threads/user-profile): Get an account’s profile. https://fetchlayer.dev/documentation/threads/endpoints/user-profile
+- `threads().user_threads(UserThreadsRequest)` → `UserThreadsResponse` (POST /threads/user-threads): List an account’s posts. Paginated: also `user_threads_pages`. https://fetchlayer.dev/documentation/threads/endpoints/user-threads
+- `threads().search_posts(SearchPostsRequest)` → `SearchPostsResponse` (POST /threads/search-posts): Search posts. https://fetchlayer.dev/documentation/threads/endpoints/search-posts
+- `threads().search_users(SearchUsersRequest)` → `SearchUsersResponse` (POST /threads/search-users): Search accounts. https://fetchlayer.dev/documentation/threads/endpoints/search-users
+- `threads().topic_posts(TopicPostsRequest)` → `TopicPostsResponse` (POST /threads/topic-posts): Read the posts under a topic. https://fetchlayer.dev/documentation/threads/endpoints/topic-posts
+- `threads().trending_topics(TrendingTopicsRequest)` → `TrendingTopicsResponse` (POST /threads/trending-topics): See what is trending. https://fetchlayer.dev/documentation/threads/endpoints/trending-topics
+- `threads().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /threads/resolve-url): Parse a Threads link. https://fetchlayer.dev/documentation/threads/endpoints/resolve-url
+- `threads().media(MediaRequest)` → `Media` (GET /threads/media): Download an image or video. https://fetchlayer.dev/documentation/threads/endpoints/media
+
+### Bluesky
+
+Module `fetchlayer::bluesky`. Docs: https://fetchlayer.dev/documentation/bluesky
+
+- `bluesky().post_detail(PostDetailRequest)` → `PostDetailResponse` (POST /bluesky/post-detail): Get one post in full. https://fetchlayer.dev/documentation/bluesky/endpoints/post-detail
+- `bluesky().post_replies(PostRepliesRequest)` → `PostRepliesResponse` (POST /bluesky/post-replies): Read the replies to a post. https://fetchlayer.dev/documentation/bluesky/endpoints/post-replies
+- `bluesky().post_quotes(PostQuotesRequest)` → `PostQuotesResponse` (POST /bluesky/post-quotes): List the posts that quote a post. Paginated: also `post_quotes_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/post-quotes
+- `bluesky().post_likes(PostLikesRequest)` → `PostLikesResponse` (POST /bluesky/post-likes): List the accounts that liked a post. Paginated: also `post_likes_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/post-likes
+- `bluesky().post_reposts(PostRepostsRequest)` → `PostRepostsResponse` (POST /bluesky/post-reposts): List the accounts that reposted a post. Paginated: also `post_reposts_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/post-reposts
+- `bluesky().user_profile(UserProfileRequest)` → `UserProfileResponse` (POST /bluesky/user-profile): Get an account’s profile. https://fetchlayer.dev/documentation/bluesky/endpoints/user-profile
+- `bluesky().user_posts(UserPostsRequest)` → `UserPostsResponse` (POST /bluesky/user-posts): List an account’s posts. Paginated: also `user_posts_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/user-posts
+- `bluesky().user_likes(UserLikesRequest)` → `UserLikesResponse` (POST /bluesky/user-likes): List the posts an account liked. Paginated: also `user_likes_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/user-likes
+- `bluesky().user_followers(UserFollowersRequest)` → `UserFollowersResponse` (POST /bluesky/user-followers): List an account’s followers. Paginated: also `user_followers_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/user-followers
+- `bluesky().user_following(UserFollowingRequest)` → `UserFollowingResponse` (POST /bluesky/user-following): List the accounts an account follows. Paginated: also `user_following_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/user-following
+- `bluesky().search_posts(SearchPostsRequest)` → `SearchPostsResponse` (POST /bluesky/search-posts): Search posts. Paginated: also `search_posts_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/search-posts
+- `bluesky().hashtag_posts(HashtagPostsRequest)` → `HashtagPostsResponse` (POST /bluesky/hashtag-posts): Posts carrying a hashtag. Paginated: also `hashtag_posts_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/hashtag-posts
+- `bluesky().search_users(SearchUsersRequest)` → `SearchUsersResponse` (POST /bluesky/search-users): Search accounts. Paginated: also `search_users_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/search-users
+- `bluesky().trending_topics(TrendingTopicsRequest)` → `TrendingTopicsResponse` (POST /bluesky/trending-topics): What is trending now. https://fetchlayer.dev/documentation/bluesky/endpoints/trending-topics
+- `bluesky().topic_posts(TopicPostsRequest)` → `TopicPostsResponse` (POST /bluesky/topic-posts): The posts behind a trending topic. Paginated: also `topic_posts_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/topic-posts
+- `bluesky().feed_posts(FeedPostsRequest)` → `FeedPostsResponse` (POST /bluesky/feed-posts): Read a custom feed. Paginated: also `feed_posts_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/feed-posts
+- `bluesky().feed_detail(FeedDetailRequest)` → `FeedDetailResponse` (POST /bluesky/feed-detail): Describe a custom feed. Paginated: also `feed_detail_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/feed-detail
+- `bluesky().list_detail(ListDetailRequest)` → `ListDetailResponse` (POST /bluesky/list-detail): Read a list and its members. Paginated: also `list_detail_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/list-detail
+- `bluesky().list_posts(ListPostsRequest)` → `ListPostsResponse` (POST /bluesky/list-posts): Recent posts by a list’s members. Paginated: also `list_posts_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/list-posts
+- `bluesky().starter_pack(StarterPackRequest)` → `StarterPackResponse` (POST /bluesky/starter-pack): Read a starter pack. Paginated: also `starter_pack_pages`. https://fetchlayer.dev/documentation/bluesky/endpoints/starter-pack
+- `bluesky().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /bluesky/resolve-url): Parse a Bluesky link. https://fetchlayer.dev/documentation/bluesky/endpoints/resolve-url
+- `bluesky().media(MediaRequest)` → `Media` (GET /bluesky/media): Download an image or video. https://fetchlayer.dev/documentation/bluesky/endpoints/media
+
+### Weibo
+
+Module `fetchlayer::weibo`. Docs: https://fetchlayer.dev/documentation/weibo
+
+- `weibo().post_detail(PostDetailRequest)` → `PostDetailResponse` (POST /weibo/post-detail): Get one post in full. https://fetchlayer.dev/documentation/weibo/endpoints/post-detail
+- `weibo().post_comments(PostCommentsRequest)` → `PostCommentsResponse` (POST /weibo/post-comments): Read the comments on a post. Paginated: also `post_comments_pages`. https://fetchlayer.dev/documentation/weibo/endpoints/post-comments
+- `weibo().comment_replies(CommentRepliesRequest)` → `CommentRepliesResponse` (POST /weibo/comment-replies): Read the replies to a comment. Paginated: also `comment_replies_pages`. https://fetchlayer.dev/documentation/weibo/endpoints/comment-replies
+- `weibo().user_profile(UserProfileRequest)` → `UserProfileResponse` (POST /weibo/user-profile): Get an account’s profile. https://fetchlayer.dev/documentation/weibo/endpoints/user-profile
+- `weibo().user_posts(UserPostsRequest)` → `UserPostsResponse` (POST /weibo/user-posts): List an account’s posts. Paginated: also `user_posts_pages`. https://fetchlayer.dev/documentation/weibo/endpoints/user-posts
+- `weibo().search_posts(SearchPostsRequest)` → `SearchPostsResponse` (POST /weibo/search-posts): Search posts. Paginated: also `search_posts_pages`. https://fetchlayer.dev/documentation/weibo/endpoints/search-posts
+- `weibo().search_users(SearchUsersRequest)` → `SearchUsersResponse` (POST /weibo/search-users): Search accounts. https://fetchlayer.dev/documentation/weibo/endpoints/search-users
+- `weibo().trending(TrendingRequest)` → `TrendingResponse` (POST /weibo/trending): Get the hot-search list. https://fetchlayer.dev/documentation/weibo/endpoints/trending
+- `weibo().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /weibo/resolve-url): Parse a Weibo link. https://fetchlayer.dev/documentation/weibo/endpoints/resolve-url
+- `weibo().media(MediaRequest)` → `Media` (GET /weibo/media): Download a photo or video. https://fetchlayer.dev/documentation/weibo/endpoints/media
+
+### Douyin
+
+Module `fetchlayer::douyin`. Docs: https://fetchlayer.dev/documentation/douyin
+
+- `douyin().video_detail(VideoDetailRequest)` → `VideoDetailResponse` (POST /douyin/video-detail): Get one video in full. https://fetchlayer.dev/documentation/douyin/endpoints/video-detail
+- `douyin().video_comments(VideoCommentsRequest)` → `VideoCommentsResponse` (POST /douyin/video-comments): Read the comments on a video. https://fetchlayer.dev/documentation/douyin/endpoints/video-comments
+- `douyin().comment_replies(CommentRepliesRequest)` → `CommentRepliesResponse` (POST /douyin/comment-replies): Read the replies to a comment. https://fetchlayer.dev/documentation/douyin/endpoints/comment-replies
+- `douyin().related_videos(RelatedVideosRequest)` → `RelatedVideosResponse` (POST /douyin/related-videos): Videos recommended alongside a video. https://fetchlayer.dev/documentation/douyin/endpoints/related-videos
+- `douyin().collection_videos(CollectionVideosRequest)` → `CollectionVideosResponse` (POST /douyin/collection-videos): Every video in a collection. https://fetchlayer.dev/documentation/douyin/endpoints/collection-videos
+- `douyin().user_profile(UserProfileRequest)` → `UserProfileResponse` (POST /douyin/user-profile): Get an account’s profile. https://fetchlayer.dev/documentation/douyin/endpoints/user-profile
+- `douyin().user_videos(UserVideosRequest)` → `UserVideosResponse` (POST /douyin/user-videos): List an account’s recent videos. https://fetchlayer.dev/documentation/douyin/endpoints/user-videos
+- `douyin().trending(TrendingRequest)` → `TrendingResponse` (POST /douyin/trending): Get the hot-search board. https://fetchlayer.dev/documentation/douyin/endpoints/trending
+- `douyin().hashtag_detail(HashtagDetailRequest)` → `HashtagDetailResponse` (POST /douyin/hashtag-detail): Get a hashtag’s summary. https://fetchlayer.dev/documentation/douyin/endpoints/hashtag-detail
+- `douyin().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /douyin/resolve-url): Parse a Douyin link. https://fetchlayer.dev/documentation/douyin/endpoints/resolve-url
+
+### Link in Bio
+
+Module `fetchlayer::link_in_bio`. Docs: https://fetchlayer.dev/documentation/link-in-bio
+
+- `link_in_bio().profile(ProfileRequest)` → `ProfileResponse` (POST /link-in-bio/profile): Get a link-in-bio page in full. https://fetchlayer.dev/documentation/link-in-bio/endpoints/profile
+- `link_in_bio().links(LinksRequest)` → `LinksResponse` (POST /link-in-bio/links): List the links on a page. https://fetchlayer.dev/documentation/link-in-bio/endpoints/links
+- `link_in_bio().unwrap_link(UnwrapLinkRequest)` → `UnwrapLinkResponse` (POST /link-in-bio/unwrap-link): Follow one link to where it really goes. https://fetchlayer.dev/documentation/link-in-bio/endpoints/unwrap-link
+- `link_in_bio().detect_provider(DetectProviderRequest)` → `DetectProviderResponse` (POST /link-in-bio/detect-provider): Identify which service an address belongs to. https://fetchlayer.dev/documentation/link-in-bio/endpoints/detect-provider
+- `link_in_bio().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /link-in-bio/resolve-url): Parse a link-page address (free). https://fetchlayer.dev/documentation/link-in-bio/endpoints/resolve-url
+
+### Apple App Store
+
+Module `fetchlayer::appstore`. Docs: https://fetchlayer.dev/documentation/appstore
+
+- `appstore().search(SearchRequest)` → `SearchResponse` (POST /appstore/search): Search the App Store. https://fetchlayer.dev/documentation/appstore/endpoints/search
+- `appstore().reviews(ReviewsRequest)` → `ReviewsResponse` (POST /appstore/reviews): Fetch app reviews. https://fetchlayer.dev/documentation/appstore/endpoints/reviews
+
+### Google Play Store
+
+Module `fetchlayer::playstore`. Docs: https://fetchlayer.dev/documentation/playstore
+
+- `playstore().search(SearchRequest)` → `SearchResponse` (POST /playstore/search): Search Google Play apps. https://fetchlayer.dev/documentation/playstore/endpoints/search
+- `playstore().reviews(ReviewsRequest)` → `ReviewsResponse` (POST /playstore/reviews): Fetch app reviews. https://fetchlayer.dev/documentation/playstore/endpoints/reviews
+
+### Facebook Ad Library
+
+Module `fetchlayer::facebook_ad_library`. Docs: https://fetchlayer.dev/documentation/facebook-ad-library
+
+- `facebook_ad_library().search_ads(SearchAdsRequest)` → `SearchAdsResponse` (POST /facebook-ad-library/search-ads): Search ads by keyword. Paginated: also `search_ads_pages`. https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/search-ads
+- `facebook_ad_library().advertiser_ads(AdvertiserAdsRequest)` → `AdvertiserAdsResponse` (POST /facebook-ad-library/advertiser-ads): Get every ad one advertiser runs. Paginated: also `advertiser_ads_pages`. https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/advertiser-ads
+- `facebook_ad_library().search_advertisers(SearchAdvertisersRequest)` → `SearchAdvertisersResponse` (POST /facebook-ad-library/search-advertisers): Find advertisers by name. https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/search-advertisers
+- `facebook_ad_library().advertiser_profile(AdvertiserProfileRequest)` → `AdvertiserProfileResponse` (POST /facebook-ad-library/advertiser-profile): Get an advertiser's profile. https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/advertiser-profile
+- `facebook_ad_library().ad_detail(AdDetailRequest)` → `AdDetailResponse` (POST /facebook-ad-library/ad-detail): Get one ad in full. https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/ad-detail
+- `facebook_ad_library().ad_media(AdMediaRequest)` → `AdMediaResponse` (POST /facebook-ad-library/ad-media): Get an ad's videos and images. https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/ad-media
+- `facebook_ad_library().media(MediaRequest)` → `Media` (GET /facebook-ad-library/media): Download an ad media file. https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/media
+- `facebook_ad_library().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /facebook-ad-library/resolve-url): Parse an Ad Library URL. https://fetchlayer.dev/documentation/facebook-ad-library/endpoints/resolve-url
+
+### Google Ad Library
+
+Module `fetchlayer::google_ad_library`. Docs: https://fetchlayer.dev/documentation/google-ad-library
+
+- `google_ad_library().search_ads(SearchAdsRequest)` → `SearchAdsResponse` (POST /google-ad-library/search-ads): Find the ads a brand is running. Paginated: also `search_ads_pages`. https://fetchlayer.dev/documentation/google-ad-library/endpoints/search-ads
+- `google_ad_library().advertiser_ads(AdvertiserAdsRequest)` → `AdvertiserAdsResponse` (POST /google-ad-library/advertiser-ads): Get every ad one advertiser runs. Paginated: also `advertiser_ads_pages`. https://fetchlayer.dev/documentation/google-ad-library/endpoints/advertiser-ads
+- `google_ad_library().search_advertisers(SearchAdvertisersRequest)` → `SearchAdvertisersResponse` (POST /google-ad-library/search-advertisers): Find advertisers by name. https://fetchlayer.dev/documentation/google-ad-library/endpoints/search-advertisers
+- `google_ad_library().advertiser_profile(AdvertiserProfileRequest)` → `AdvertiserProfileResponse` (POST /google-ad-library/advertiser-profile): Get an advertiser's verified identity. https://fetchlayer.dev/documentation/google-ad-library/endpoints/advertiser-profile
+- `google_ad_library().ad_detail(AdDetailRequest)` → `AdDetailResponse` (POST /google-ad-library/ad-detail): Get one ad in full. https://fetchlayer.dev/documentation/google-ad-library/endpoints/ad-detail
+- `google_ad_library().ad_media(AdMediaRequest)` → `AdMediaResponse` (POST /google-ad-library/ad-media): Get an ad's videos and images. https://fetchlayer.dev/documentation/google-ad-library/endpoints/ad-media
+- `google_ad_library().media(MediaRequest)` → `Media` (GET /google-ad-library/media): Download an ad media file. https://fetchlayer.dev/documentation/google-ad-library/endpoints/media
+- `google_ad_library().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /google-ad-library/resolve-url): Parse an Ad Library URL. https://fetchlayer.dev/documentation/google-ad-library/endpoints/resolve-url
+
+### LinkedIn Ad Library
+
+Module `fetchlayer::linkedin_ad_library`. Docs: https://fetchlayer.dev/documentation/linkedin-ad-library
+
+- `linkedin_ad_library().search_ads(SearchAdsRequest)` → `SearchAdsResponse` (POST /linkedin-ad-library/search-ads): Search ads by keyword. Paginated: also `search_ads_pages`. https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/search-ads
+- `linkedin_ad_library().advertiser_ads(AdvertiserAdsRequest)` → `AdvertiserAdsResponse` (POST /linkedin-ad-library/advertiser-ads): Get every ad one advertiser runs. Paginated: also `advertiser_ads_pages`. https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/advertiser-ads
+- `linkedin_ad_library().search_advertisers(SearchAdvertisersRequest)` → `SearchAdvertisersResponse` (POST /linkedin-ad-library/search-advertisers): Find advertisers by name. https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/search-advertisers
+- `linkedin_ad_library().ad_detail(AdDetailRequest)` → `AdDetailResponse` (POST /linkedin-ad-library/ad-detail): Get one ad in full. https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/ad-detail
+- `linkedin_ad_library().ad_media(AdMediaRequest)` → `AdMediaResponse` (POST /linkedin-ad-library/ad-media): Get an ad's videos and images. https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/ad-media
+- `linkedin_ad_library().media(MediaRequest)` → `Media` (GET /linkedin-ad-library/media): Download an ad media file. https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/media
+- `linkedin_ad_library().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /linkedin-ad-library/resolve-url): Parse an Ad Library URL. https://fetchlayer.dev/documentation/linkedin-ad-library/endpoints/resolve-url
+
+### TikTok Ad Library
+
+Module `fetchlayer::tiktok_ad_library`. Docs: https://fetchlayer.dev/documentation/tiktok-ad-library
+
+- `tiktok_ad_library().search_ads(SearchAdsRequest)` → `SearchAdsResponse` (POST /tiktok-ad-library/search-ads): Search ads by keyword. Paginated: also `search_ads_pages`. https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/search-ads
+- `tiktok_ad_library().advertiser_ads(AdvertiserAdsRequest)` → `AdvertiserAdsResponse` (POST /tiktok-ad-library/advertiser-ads): Get every ad one advertiser has run. Paginated: also `advertiser_ads_pages`. https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/advertiser-ads
+- `tiktok_ad_library().search_advertisers(SearchAdvertisersRequest)` → `SearchAdvertisersResponse` (POST /tiktok-ad-library/search-advertisers): Find advertisers by name. https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/search-advertisers
+- `tiktok_ad_library().advertiser_profile(AdvertiserProfileRequest)` → `AdvertiserProfileResponse` (POST /tiktok-ad-library/advertiser-profile): Get an advertiser's profile. https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/advertiser-profile
+- `tiktok_ad_library().ad_detail(AdDetailRequest)` → `AdDetailResponse` (POST /tiktok-ad-library/ad-detail): Get one ad in full. https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/ad-detail
+- `tiktok_ad_library().ad_media(AdMediaRequest)` → `AdMediaResponse` (POST /tiktok-ad-library/ad-media): Get an ad's videos and images. https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/ad-media
+- `tiktok_ad_library().media(MediaRequest)` → `Media` (GET /tiktok-ad-library/media): Download an ad media file. https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/media
+- `tiktok_ad_library().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /tiktok-ad-library/resolve-url): Parse a TikTok Ad Library URL. https://fetchlayer.dev/documentation/tiktok-ad-library/endpoints/resolve-url
+
+### Trustpilot
+
+Module `fetchlayer::trustpilot`. Docs: https://fetchlayer.dev/documentation/trustpilot
+
+- `trustpilot().search_companies(SearchCompaniesRequest)` → `SearchCompaniesResponse` (POST /trustpilot/search-companies): Find companies by name. Paginated: also `search_companies_pages`. https://fetchlayer.dev/documentation/trustpilot/endpoints/search-companies
+- `trustpilot().company_profile(CompanyProfileRequest)` → `CompanyProfileResponse` (POST /trustpilot/company-profile): Get a company’s rating summary. https://fetchlayer.dev/documentation/trustpilot/endpoints/company-profile
+- `trustpilot().company_reviews(CompanyReviewsRequest)` → `CompanyReviewsResponse` (POST /trustpilot/company-reviews): Get a company’s reviews. Paginated: also `company_reviews_pages`. https://fetchlayer.dev/documentation/trustpilot/endpoints/company-reviews
+- `trustpilot().review(ReviewRequest)` → `ReviewResponse` (POST /trustpilot/review): Get one review by id. https://fetchlayer.dev/documentation/trustpilot/endpoints/review
+- `trustpilot().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /trustpilot/resolve-url): Parse a Trustpilot URL. https://fetchlayer.dev/documentation/trustpilot/endpoints/resolve-url
+
+### Tripadvisor
+
+Module `fetchlayer::tripadvisor`. Docs: https://fetchlayer.dev/documentation/tripadvisor
+
+- `tripadvisor().search_locations(SearchLocationsRequest)` → `SearchLocationsResponse` (POST /tripadvisor/search-locations): Find places by name. https://fetchlayer.dev/documentation/tripadvisor/endpoints/search-locations
+- `tripadvisor().location_profile(LocationProfileRequest)` → `LocationProfileResponse` (POST /tripadvisor/location-profile): Get a place's profile. https://fetchlayer.dev/documentation/tripadvisor/endpoints/location-profile
+- `tripadvisor().location_reviews(LocationReviewsRequest)` → `LocationReviewsResponse` (POST /tripadvisor/location-reviews): Get a place's reviews. Paginated: also `location_reviews_pages`. https://fetchlayer.dev/documentation/tripadvisor/endpoints/location-reviews
+- `tripadvisor().location_photos(LocationPhotosRequest)` → `LocationPhotosResponse` (POST /tripadvisor/location-photos): Get a place's photos. Paginated: also `location_photos_pages`. https://fetchlayer.dev/documentation/tripadvisor/endpoints/location-photos
+- `tripadvisor().media(MediaRequest)` → `Media` (GET /tripadvisor/media): Download a place photo. https://fetchlayer.dev/documentation/tripadvisor/endpoints/media
+- `tripadvisor().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /tripadvisor/resolve-url): Parse a Tripadvisor URL. https://fetchlayer.dev/documentation/tripadvisor/endpoints/resolve-url
+
+### Glassdoor
+
+Module `fetchlayer::glassdoor`. Docs: https://fetchlayer.dev/documentation/glassdoor
+
+- `glassdoor().search_companies(SearchCompaniesRequest)` → `SearchCompaniesResponse` (POST /glassdoor/search-companies): Find companies by name. https://fetchlayer.dev/documentation/glassdoor/endpoints/search-companies
+- `glassdoor().company_profile(CompanyProfileRequest)` → `CompanyProfileResponse` (POST /glassdoor/company-profile): Get a company's ratings profile. https://fetchlayer.dev/documentation/glassdoor/endpoints/company-profile
+- `glassdoor().company_reviews(CompanyReviewsRequest)` → `CompanyReviewsResponse` (POST /glassdoor/company-reviews): Get a company's employee reviews. Paginated: also `company_reviews_pages`. https://fetchlayer.dev/documentation/glassdoor/endpoints/company-reviews
+- `glassdoor().company_salaries(CompanySalariesRequest)` → `CompanySalariesResponse` (POST /glassdoor/company-salaries): Get reported pay by role. https://fetchlayer.dev/documentation/glassdoor/endpoints/company-salaries
+- `glassdoor().interview_reports(InterviewReportsRequest)` → `InterviewReportsResponse` (POST /glassdoor/interview-reports): Get candidate interview reports. Paginated: also `interview_reports_pages`. https://fetchlayer.dev/documentation/glassdoor/endpoints/interview-reports
+- `glassdoor().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /glassdoor/resolve-url): Parse a Glassdoor URL. https://fetchlayer.dev/documentation/glassdoor/endpoints/resolve-url
+
+### Goodreads
+
+Module `fetchlayer::goodreads`. Docs: https://fetchlayer.dev/documentation/goodreads
+
+- `goodreads().book_detail(BookDetailRequest)` → `BookDetailResponse` (POST /goodreads/book-detail): Get one book in full. https://fetchlayer.dev/documentation/goodreads/endpoints/book-detail
+- `goodreads().book_reviews(BookReviewsRequest)` → `BookReviewsResponse` (POST /goodreads/book-reviews): Read a book’s reviews. Paginated: also `book_reviews_pages`. https://fetchlayer.dev/documentation/goodreads/endpoints/book-reviews
+- `goodreads().review_comments(ReviewCommentsRequest)` → `ReviewCommentsResponse` (POST /goodreads/review-comments): Read the comments under a review. Paginated: also `review_comments_pages`. https://fetchlayer.dev/documentation/goodreads/endpoints/review-comments
+- `goodreads().book_editions(BookEditionsRequest)` → `BookEditionsResponse` (POST /goodreads/book-editions): List every edition of a book. Paginated: also `book_editions_pages`. https://fetchlayer.dev/documentation/goodreads/endpoints/book-editions
+- `goodreads().search_books(SearchBooksRequest)` → `SearchBooksResponse` (POST /goodreads/search-books): Search books. Paginated: also `search_books_pages`. https://fetchlayer.dev/documentation/goodreads/endpoints/search-books
+- `goodreads().search_authors(SearchAuthorsRequest)` → `SearchAuthorsResponse` (POST /goodreads/search-authors): Search authors. Paginated: also `search_authors_pages`. https://fetchlayer.dev/documentation/goodreads/endpoints/search-authors
+- `goodreads().author_profile(AuthorProfileRequest)` → `AuthorProfileResponse` (POST /goodreads/author-profile): Get an author’s profile. https://fetchlayer.dev/documentation/goodreads/endpoints/author-profile
+- `goodreads().author_books(AuthorBooksRequest)` → `AuthorBooksResponse` (POST /goodreads/author-books): List every book by an author. Paginated: also `author_books_pages`. https://fetchlayer.dev/documentation/goodreads/endpoints/author-books
+- `goodreads().quotes(QuotesRequest)` → `QuotesResponse` (POST /goodreads/quotes): Read quotes. Paginated: also `quotes_pages`. https://fetchlayer.dev/documentation/goodreads/endpoints/quotes
+- `goodreads().series(SeriesRequest)` → `SeriesResponse` (POST /goodreads/series): Get a series in reading order. https://fetchlayer.dev/documentation/goodreads/endpoints/series
+- `goodreads().list(ListRequest)` → `ListResponse` (POST /goodreads/list): Read a Listopia list. Paginated: also `list_pages`. https://fetchlayer.dev/documentation/goodreads/endpoints/list
+- `goodreads().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /goodreads/resolve-url): Resolve a Goodreads link. https://fetchlayer.dev/documentation/goodreads/endpoints/resolve-url
+
+### Product Hunt
+
+Module `fetchlayer::producthunt`. Docs: https://fetchlayer.dev/documentation/producthunt
+
+- `producthunt().search_products(SearchProductsRequest)` → `SearchProductsResponse` (POST /producthunt/search-products): Search products by keyword. Paginated: also `search_products_pages`. https://fetchlayer.dev/documentation/producthunt/endpoints/search-products
+- `producthunt().product_detail(ProductDetailRequest)` → `ProductDetailResponse` (POST /producthunt/product-detail): Read a product and its launch. https://fetchlayer.dev/documentation/producthunt/endpoints/product-detail
+- `producthunt().product_comments(ProductCommentsRequest)` → `ProductCommentsResponse` (POST /producthunt/product-comments): Get a launch's comment threads. Paginated: also `product_comments_pages`. https://fetchlayer.dev/documentation/producthunt/endpoints/product-comments
+- `producthunt().leaderboard(LeaderboardRequest)` → `LeaderboardResponse` (POST /producthunt/leaderboard): Ranked launches for a period. Paginated: also `leaderboard_pages`. https://fetchlayer.dev/documentation/producthunt/endpoints/leaderboard
+- `producthunt().topic_products(TopicProductsRequest)` → `TopicProductsResponse` (POST /producthunt/topic-products): Products in a topic. Paginated: also `topic_products_pages`. https://fetchlayer.dev/documentation/producthunt/endpoints/topic-products
+- `producthunt().collections(CollectionsRequest)` → `CollectionsResponse` (POST /producthunt/collections): Search or browse collections. Paginated: also `collections_pages`. https://fetchlayer.dev/documentation/producthunt/endpoints/collections
+- `producthunt().user_profile(UserProfileRequest)` → `UserProfileResponse` (POST /producthunt/user-profile): Get a maker or hunter profile. https://fetchlayer.dev/documentation/producthunt/endpoints/user-profile
+- `producthunt().media(MediaRequest)` → `Media` (GET /producthunt/media): Download a product or launch image. https://fetchlayer.dev/documentation/producthunt/endpoints/media
+- `producthunt().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /producthunt/resolve-url): Parse a Product Hunt URL. https://fetchlayer.dev/documentation/producthunt/endpoints/resolve-url
+
+### Google Maps
+
+Module `fetchlayer::google_maps`. Docs: https://fetchlayer.dev/documentation/google-maps
+
+- `google_maps().place_search(PlaceSearchRequest)` → `PlaceSearchResponse` (POST /google-maps/place-search): Search Google Maps for places. Paginated: also `place_search_pages`. https://fetchlayer.dev/documentation/google-maps/endpoints/place-search
+- `google_maps().place_details(PlaceDetailsRequest)` → `PlaceDetailsResponse` (POST /google-maps/place-details): Get one Google Maps place in full. https://fetchlayer.dev/documentation/google-maps/endpoints/place-details
+- `google_maps().place_contacts(PlaceContactsRequest)` → `PlaceContactsResponse` (POST /google-maps/place-contacts): Collect contact details from place websites. https://fetchlayer.dev/documentation/google-maps/endpoints/place-contacts
+- `google_maps().reviews(ReviewsRequest)` → `ReviewsResponse` (POST /google-maps/reviews): Fetch place reviews. https://fetchlayer.dev/documentation/google-maps/endpoints/reviews
+
+### Shopify stores
+
+Module `fetchlayer::shopify_stores`. Docs: https://fetchlayer.dev/documentation/shopify-stores
+
+- `shopify_stores().detect_store(DetectStoreRequest)` → `DetectStoreResponse` (POST /shopify-stores/detect-store): Check whether a domain is Shopify. https://fetchlayer.dev/documentation/shopify-stores/endpoints/detect-store
+- `shopify_stores().store_profile(StoreProfileRequest)` → `StoreProfileResponse` (POST /shopify-stores/store-profile): Get a store's profile. https://fetchlayer.dev/documentation/shopify-stores/endpoints/store-profile
+- `shopify_stores().products(ProductsRequest)` → `ProductsResponse` (POST /shopify-stores/products): List a store's products. Paginated: also `products_pages`. https://fetchlayer.dev/documentation/shopify-stores/endpoints/products
+- `shopify_stores().product_detail(ProductDetailRequest)` → `ProductDetailResponse` (POST /shopify-stores/product-detail): Get one product in full. https://fetchlayer.dev/documentation/shopify-stores/endpoints/product-detail
+- `shopify_stores().collections(CollectionsRequest)` → `CollectionsResponse` (POST /shopify-stores/collections): List collections, or one collection's products. Paginated: also `collections_pages`. https://fetchlayer.dev/documentation/shopify-stores/endpoints/collections
+- `shopify_stores().review_providers(ReviewProvidersRequest)` → `ReviewProvidersResponse` (POST /shopify-stores/review-providers): Find the review service a store uses. https://fetchlayer.dev/documentation/shopify-stores/endpoints/review-providers
+- `shopify_stores().product_reviews(ProductReviewsRequest)` → `ProductReviewsResponse` (POST /shopify-stores/product-reviews): Get a product's reviews. Paginated: also `product_reviews_pages`. https://fetchlayer.dev/documentation/shopify-stores/endpoints/product-reviews
+- `shopify_stores().store_reviews(StoreReviewsRequest)` → `StoreReviewsResponse` (POST /shopify-stores/store-reviews): Get a store's reviews. Paginated: also `store_reviews_pages`. https://fetchlayer.dev/documentation/shopify-stores/endpoints/store-reviews
+- `shopify_stores().media(MediaRequest)` → `Media` (GET /shopify-stores/media): Download a product image. https://fetchlayer.dev/documentation/shopify-stores/endpoints/media
+- `shopify_stores().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /shopify-stores/resolve-url): Parse a store URL. https://fetchlayer.dev/documentation/shopify-stores/endpoints/resolve-url
+
+### WooCommerce stores
+
+Module `fetchlayer::woocommerce_stores`. Docs: https://fetchlayer.dev/documentation/woocommerce-stores
+
+- `woocommerce_stores().detect_store(DetectStoreRequest)` → `DetectStoreResponse` (POST /woocommerce-stores/detect-store): Check a domain runs WooCommerce. https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/detect-store
+- `woocommerce_stores().store_profile(StoreProfileRequest)` → `StoreProfileResponse` (POST /woocommerce-stores/store-profile): Get a store's details. https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/store-profile
+- `woocommerce_stores().products(ProductsRequest)` → `ProductsResponse` (POST /woocommerce-stores/products): List a store's products. Paginated: also `products_pages`. https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/products
+- `woocommerce_stores().product_detail(ProductDetailRequest)` → `ProductDetailResponse` (POST /woocommerce-stores/product-detail): Get one product in full. https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/product-detail
+- `woocommerce_stores().categories(CategoriesRequest)` → `CategoriesResponse` (POST /woocommerce-stores/categories): List a store's categories. Paginated: also `categories_pages`. https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/categories
+- `woocommerce_stores().review_providers(ReviewProvidersRequest)` → `ReviewProvidersResponse` (POST /woocommerce-stores/review-providers): Find where a store's reviews come from. https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/review-providers
+- `woocommerce_stores().product_reviews(ProductReviewsRequest)` → `ProductReviewsResponse` (POST /woocommerce-stores/product-reviews): Get a product's reviews. Paginated: also `product_reviews_pages`. https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/product-reviews
+- `woocommerce_stores().store_reviews(StoreReviewsRequest)` → `StoreReviewsResponse` (POST /woocommerce-stores/store-reviews): Get a store's reviews. Paginated: also `store_reviews_pages`. https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/store-reviews
+- `woocommerce_stores().media(MediaRequest)` → `Media` (GET /woocommerce-stores/media): Download a product image. https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/media
+- `woocommerce_stores().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /woocommerce-stores/resolve-url): Parse a store URL. https://fetchlayer.dev/documentation/woocommerce-stores/endpoints/resolve-url
+
+### Amazon
+
+Module `fetchlayer::amazon`. Docs: https://fetchlayer.dev/documentation/amazon
+
+- `amazon().price_check(PriceCheckRequest)` → `PriceCheckResponse` (POST /amazon/price-check): Check current prices for up to 20 products. https://fetchlayer.dev/documentation/amazon/endpoints/price-check
+- `amazon().product_details(ProductDetailsRequest)` → `ProductDetailsResponse` (POST /amazon/product-details): Get one product in full. https://fetchlayer.dev/documentation/amazon/endpoints/product-details
+- `amazon().search_products(SearchProductsRequest)` → `SearchProductsResponse` (POST /amazon/search-products): Search products by keyword. Paginated: also `search_products_pages`. https://fetchlayer.dev/documentation/amazon/endpoints/search-products
+- `amazon().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /amazon/resolve-url): Parse an Amazon URL. https://fetchlayer.dev/documentation/amazon/endpoints/resolve-url
+
+### eBay
+
+Module `fetchlayer::ebay`. Docs: https://fetchlayer.dev/documentation/ebay
+
+- `ebay().search_listings(SearchListingsRequest)` → `SearchListingsResponse` (POST /ebay/search-listings): Search live listings. Paginated: also `search_listings_pages`. https://fetchlayer.dev/documentation/ebay/endpoints/search-listings
+- `ebay().listing_details(ListingDetailsRequest)` → `ListingDetailsResponse` (POST /ebay/listing-details): Get one listing in full. https://fetchlayer.dev/documentation/ebay/endpoints/listing-details
+- `ebay().price_check(PriceCheckRequest)` → `PriceCheckResponse` (POST /ebay/price-check): Check prices for many listings. https://fetchlayer.dev/documentation/ebay/endpoints/price-check
+- `ebay().seller_feedback(SellerFeedbackRequest)` → `SellerFeedbackResponse` (POST /ebay/seller-feedback): Read a seller's feedback. Paginated: also `seller_feedback_pages`. https://fetchlayer.dev/documentation/ebay/endpoints/seller-feedback
+- `ebay().product_reviews(ProductReviewsRequest)` → `ProductReviewsResponse` (POST /ebay/product-reviews): Read product reviews. Paginated: also `product_reviews_pages`. https://fetchlayer.dev/documentation/ebay/endpoints/product-reviews
+- `ebay().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /ebay/resolve-url): Parse an eBay URL. https://fetchlayer.dev/documentation/ebay/endpoints/resolve-url
+
+### AliExpress
+
+Module `fetchlayer::aliexpress`. Docs: https://fetchlayer.dev/documentation/aliexpress
+
+- `aliexpress().search_products(SearchProductsRequest)` → `SearchProductsResponse` (POST /aliexpress/search-products): Search products by keyword. Paginated: also `search_products_pages`. https://fetchlayer.dev/documentation/aliexpress/endpoints/search-products
+- `aliexpress().category_products(CategoryProductsRequest)` → `CategoryProductsResponse` (POST /aliexpress/category-products): List the products in a category. Paginated: also `category_products_pages`. https://fetchlayer.dev/documentation/aliexpress/endpoints/category-products
+- `aliexpress().product_details(ProductDetailsRequest)` → `ProductDetailsResponse` (POST /aliexpress/product-details): Get one product in full. https://fetchlayer.dev/documentation/aliexpress/endpoints/product-details
+- `aliexpress().product_prices(ProductPricesRequest)` → `ProductPricesResponse` (POST /aliexpress/product-prices): Check prices for up to 20 products. https://fetchlayer.dev/documentation/aliexpress/endpoints/product-prices
+- `aliexpress().product_reviews(ProductReviewsRequest)` → `ProductReviewsResponse` (POST /aliexpress/product-reviews): Get buyer reviews for a product. Paginated: also `product_reviews_pages`. https://fetchlayer.dev/documentation/aliexpress/endpoints/product-reviews
+- `aliexpress().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /aliexpress/resolve-url): Parse an AliExpress URL. https://fetchlayer.dev/documentation/aliexpress/endpoints/resolve-url
+- `aliexpress().media(MediaRequest)` → `Media` (GET /aliexpress/media): Download a product image or video. https://fetchlayer.dev/documentation/aliexpress/endpoints/media
+
+### Temu
+
+Module `fetchlayer::temu`. Docs: https://fetchlayer.dev/documentation/temu
+
+- `temu().product(ProductRequest)` → `ProductResponse` (POST /temu/product): Get one product in full. https://fetchlayer.dev/documentation/temu/endpoints/product
+- `temu().price_check(PriceCheckRequest)` → `PriceCheckResponse` (POST /temu/price-check): Check current prices. https://fetchlayer.dev/documentation/temu/endpoints/price-check
+- `temu().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /temu/resolve-url): Parse a Temu URL. https://fetchlayer.dev/documentation/temu/endpoints/resolve-url
+
+### Facebook Marketplace
+
+Module `fetchlayer::facebook_marketplace`. Docs: https://fetchlayer.dev/documentation/facebook-marketplace
+
+- `facebook_marketplace().search_listings(SearchListingsRequest)` → `SearchListingsResponse` (POST /facebook-marketplace/search-listings): Search listings. Paginated: also `search_listings_pages`. https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/search-listings
+- `facebook_marketplace().category_listings(CategoryListingsRequest)` → `CategoryListingsResponse` (POST /facebook-marketplace/category-listings): Browse a category. Paginated: also `category_listings_pages`. https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/category-listings
+- `facebook_marketplace().listing_detail(ListingDetailRequest)` → `ListingDetailResponse` (POST /facebook-marketplace/listing-detail): Read one listing in full. https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/listing-detail
+- `facebook_marketplace().locations(LocationsRequest)` → `LocationsResponse` (POST /facebook-marketplace/locations): Places to search around. https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/locations
+- `facebook_marketplace().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /facebook-marketplace/resolve-url): Parse a Marketplace link. https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/resolve-url
+- `facebook_marketplace().media(MediaRequest)` → `Media` (GET /facebook-marketplace/media): Download a photo. https://fetchlayer.dev/documentation/facebook-marketplace/endpoints/media
+
+### Airbnb
+
+Module `fetchlayer::airbnb`. Docs: https://fetchlayer.dev/documentation/airbnb
+
+- `airbnb().search_listings(SearchListingsRequest)` → `SearchListingsResponse` (POST /airbnb/search-listings): Search listings by location. Paginated: also `search_listings_pages`. https://fetchlayer.dev/documentation/airbnb/endpoints/search-listings
+- `airbnb().listing_detail(ListingDetailRequest)` → `ListingDetailResponse` (POST /airbnb/listing-detail): Read one listing in full. https://fetchlayer.dev/documentation/airbnb/endpoints/listing-detail
+- `airbnb().listing_reviews(ListingReviewsRequest)` → `ListingReviewsResponse` (POST /airbnb/listing-reviews): Read a listing’s guest reviews. Paginated: also `listing_reviews_pages`. https://fetchlayer.dev/documentation/airbnb/endpoints/listing-reviews
+- `airbnb().listing_availability(ListingAvailabilityRequest)` → `ListingAvailabilityResponse` (POST /airbnb/listing-availability): Read a listing’s availability calendar. https://fetchlayer.dev/documentation/airbnb/endpoints/listing-availability
+- `airbnb().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /airbnb/resolve-url): Read an Airbnb link. https://fetchlayer.dev/documentation/airbnb/endpoints/resolve-url
+
+### Booking.com
+
+Module `fetchlayer::booking`. Docs: https://fetchlayer.dev/documentation/booking
+
+- `booking().search_hotels(SearchHotelsRequest)` → `SearchHotelsResponse` (POST /booking/search-hotels): Search properties by destination. Paginated: also `search_hotels_pages`. https://fetchlayer.dev/documentation/booking/endpoints/search-hotels
+- `booking().hotel_detail(HotelDetailRequest)` → `HotelDetailResponse` (POST /booking/hotel-detail): Read one property in full. https://fetchlayer.dev/documentation/booking/endpoints/hotel-detail
+- `booking().hotel_reviews(HotelReviewsRequest)` → `HotelReviewsResponse` (POST /booking/hotel-reviews): Read a property’s guest reviews. Paginated: also `hotel_reviews_pages`. https://fetchlayer.dev/documentation/booking/endpoints/hotel-reviews
+- `booking().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /booking/resolve-url): Read a Booking.com link. https://fetchlayer.dev/documentation/booking/endpoints/resolve-url
+
+### Flights
+
+Module `fetchlayer::flights`. Docs: https://fetchlayer.dev/documentation/flights
+
+- `flights().search(SearchRequest)` → `SearchResponse` (POST /flights/search): Search flights by route and date. https://fetchlayer.dev/documentation/flights/endpoints/search
+
+### Upwork
+
+Module `fetchlayer::upwork`. Docs: https://fetchlayer.dev/documentation/upwork
+
+- `upwork().search_jobs(SearchJobsRequest)` → `SearchJobsResponse` (POST /upwork/search-jobs): Search job postings. https://fetchlayer.dev/documentation/upwork/endpoints/search-jobs
+- `upwork().job_detail(JobDetailRequest)` → `JobDetailResponse` (POST /upwork/job-detail): Read one posting in full. https://fetchlayer.dev/documentation/upwork/endpoints/job-detail
+- `upwork().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /upwork/resolve-url): Parse an Upwork address. https://fetchlayer.dev/documentation/upwork/endpoints/resolve-url
+
+### MakerWorld
+
+Module `fetchlayer::makerworld`. Docs: https://fetchlayer.dev/documentation/makerworld
+
+- `makerworld().search_models(SearchModelsRequest)` → `SearchModelsResponse` (POST /makerworld/search-models): Search models by keyword. Paginated: also `search_models_pages`. https://fetchlayer.dev/documentation/makerworld/endpoints/search-models
+- `makerworld().model_detail(ModelDetailRequest)` → `ModelDetailResponse` (POST /makerworld/model-detail): Get one model in full. https://fetchlayer.dev/documentation/makerworld/endpoints/model-detail
+- `makerworld().search_designers(SearchDesignersRequest)` → `SearchDesignersResponse` (POST /makerworld/search-designers): Find designers by name. Paginated: also `search_designers_pages`. https://fetchlayer.dev/documentation/makerworld/endpoints/search-designers
+- `makerworld().designer_profile(DesignerProfileRequest)` → `DesignerProfileResponse` (POST /makerworld/designer-profile): Get a designer's profile. https://fetchlayer.dev/documentation/makerworld/endpoints/designer-profile
+- `makerworld().search_collections(SearchCollectionsRequest)` → `SearchCollectionsResponse` (POST /makerworld/search-collections): Search collections by keyword. Paginated: also `search_collections_pages`. https://fetchlayer.dev/documentation/makerworld/endpoints/search-collections
+- `makerworld().collection_detail(CollectionDetailRequest)` → `CollectionDetailResponse` (POST /makerworld/collection-detail): Get one collection and its models. https://fetchlayer.dev/documentation/makerworld/endpoints/collection-detail
+- `makerworld().categories(CategoriesRequest)` → `CategoriesResponse` (POST /makerworld/categories): List model categories. https://fetchlayer.dev/documentation/makerworld/endpoints/categories
+- `makerworld().contests(ContestsRequest)` → `ContestsResponse` (POST /makerworld/contests): List design contests. https://fetchlayer.dev/documentation/makerworld/endpoints/contests
+- `makerworld().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /makerworld/resolve-url): Parse a MakerWorld URL. https://fetchlayer.dev/documentation/makerworld/endpoints/resolve-url
+- `makerworld().media(MediaRequest)` → `Media` (GET /makerworld/media): Download a model image. https://fetchlayer.dev/documentation/makerworld/endpoints/media
+
+### Printables
+
+Module `fetchlayer::printables`. Docs: https://fetchlayer.dev/documentation/printables
+
+- `printables().search_models(SearchModelsRequest)` → `SearchModelsResponse` (POST /printables/search-models): Search models by keyword. Paginated: also `search_models_pages`. https://fetchlayer.dev/documentation/printables/endpoints/search-models
+- `printables().browse_models(BrowseModelsRequest)` → `BrowseModelsResponse` (POST /printables/browse-models): Browse models without a keyword. Paginated: also `browse_models_pages`. https://fetchlayer.dev/documentation/printables/endpoints/browse-models
+- `printables().model_detail(ModelDetailRequest)` → `ModelDetailResponse` (POST /printables/model-detail): Get one model in full. https://fetchlayer.dev/documentation/printables/endpoints/model-detail
+- `printables().user_profile(UserProfileRequest)` → `UserProfileResponse` (POST /printables/user-profile): Get a designer's profile. https://fetchlayer.dev/documentation/printables/endpoints/user-profile
+- `printables().user_models(UserModelsRequest)` → `UserModelsResponse` (POST /printables/user-models): List a designer’s published models. Paginated: also `user_models_pages`. https://fetchlayer.dev/documentation/printables/endpoints/user-models
+- `printables().user_collections(UserCollectionsRequest)` → `UserCollectionsResponse` (POST /printables/user-collections): List a designer's public collections. https://fetchlayer.dev/documentation/printables/endpoints/user-collections
+- `printables().collection_detail(CollectionDetailRequest)` → `CollectionDetailResponse` (POST /printables/collection-detail): Get one collection. https://fetchlayer.dev/documentation/printables/endpoints/collection-detail
+- `printables().contests(ContestsRequest)` → `ContestsResponse` (POST /printables/contests): List design contests. https://fetchlayer.dev/documentation/printables/endpoints/contests
+- `printables().contest_detail(ContestDetailRequest)` → `ContestDetailResponse` (POST /printables/contest-detail): Get one contest and its winners. https://fetchlayer.dev/documentation/printables/endpoints/contest-detail
+- `printables().filter_values(FilterValuesRequest)` → `FilterValuesResponse` (POST /printables/filter-values): Get the ids the filters take. https://fetchlayer.dev/documentation/printables/endpoints/filter-values
+- `printables().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /printables/resolve-url): Parse a Printables URL. https://fetchlayer.dev/documentation/printables/endpoints/resolve-url
+- `printables().media(MediaRequest)` → `Media` (GET /printables/media): Download an image or document. https://fetchlayer.dev/documentation/printables/endpoints/media
+
+### Google Search
+
+Module `fetchlayer::google_search`. Docs: https://fetchlayer.dev/documentation/google-search
+
+- `google_search().search(SearchRequest)` → `SearchResponse` (POST /google-search/search): Search Google web results. Paginated: also `search_pages`. https://fetchlayer.dev/documentation/google-search/endpoints/search
+- `google_search().rank_check(RankCheckRequest)` → `RankCheckResponse` (POST /google-search/rank-check): Check where a site ranks on Google. https://fetchlayer.dev/documentation/google-search/endpoints/rank-check
+- `google_search().autocomplete(AutocompleteRequest)` → `AutocompleteResponse` (POST /google-search/autocomplete): Get Google search suggestions. https://fetchlayer.dev/documentation/google-search/endpoints/autocomplete
+- `google_search().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /google-search/resolve-url): Parse a Google search URL. https://fetchlayer.dev/documentation/google-search/endpoints/resolve-url
+
+### Bing
+
+Module `fetchlayer::bing`. Docs: https://fetchlayer.dev/documentation/bing
+
+- `bing().search(SearchRequest)` → `SearchResponse` (POST /bing/search): Search Bing web results. Paginated: also `search_pages`. https://fetchlayer.dev/documentation/bing/endpoints/search
+- `bing().rank_check(RankCheckRequest)` → `RankCheckResponse` (POST /bing/rank-check): Check where a site ranks on Bing. https://fetchlayer.dev/documentation/bing/endpoints/rank-check
+- `bing().suggestions(SuggestionsRequest)` → `SuggestionsResponse` (POST /bing/suggestions): Get Bing search suggestions. https://fetchlayer.dev/documentation/bing/endpoints/suggestions
+- `bing().news(NewsRequest)` → `NewsResponse` (POST /bing/news): Search Bing News. https://fetchlayer.dev/documentation/bing/endpoints/news
+- `bing().videos(VideosRequest)` → `VideosResponse` (POST /bing/videos): Search Bing Videos. https://fetchlayer.dev/documentation/bing/endpoints/videos
+- `bing().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /bing/resolve-url): Parse a Bing URL. https://fetchlayer.dev/documentation/bing/endpoints/resolve-url
+
+### DuckDuckGo
+
+Module `fetchlayer::duckduckgo`. Docs: https://fetchlayer.dev/documentation/duckduckgo
+
+- `duckduckgo().search(SearchRequest)` → `SearchResponse` (POST /duckduckgo/search): Search DuckDuckGo web results. Paginated: also `search_pages`. https://fetchlayer.dev/documentation/duckduckgo/endpoints/search
+- `duckduckgo().rank_check(RankCheckRequest)` → `RankCheckResponse` (POST /duckduckgo/rank-check): Check where a site ranks for a query. https://fetchlayer.dev/documentation/duckduckgo/endpoints/rank-check
+- `duckduckgo().instant_answer(InstantAnswerRequest)` → `InstantAnswerResponse` (POST /duckduckgo/instant-answer): Get the instant answer for a query. https://fetchlayer.dev/documentation/duckduckgo/endpoints/instant-answer
+- `duckduckgo().suggestions(SuggestionsRequest)` → `SuggestionsResponse` (POST /duckduckgo/suggestions): Get search suggestions for a partial query. https://fetchlayer.dev/documentation/duckduckgo/endpoints/suggestions
+- `duckduckgo().news(NewsRequest)` → `NewsResponse` (POST /duckduckgo/news): Search DuckDuckGo News. https://fetchlayer.dev/documentation/duckduckgo/endpoints/news
+- `duckduckgo().videos(VideosRequest)` → `VideosResponse` (POST /duckduckgo/videos): Search DuckDuckGo Videos. https://fetchlayer.dev/documentation/duckduckgo/endpoints/videos
+- `duckduckgo().images(ImagesRequest)` → `ImagesResponse` (POST /duckduckgo/images): Search DuckDuckGo Images. https://fetchlayer.dev/documentation/duckduckgo/endpoints/images
+- `duckduckgo().resolve_url(ResolveUrlRequest)` → `ResolveUrlResponse` (POST /duckduckgo/resolve-url): Parse a DuckDuckGo URL. https://fetchlayer.dev/documentation/duckduckgo/endpoints/resolve-url
+
+### ChatGPT (AI visibility)
+
+Module `fetchlayer::chatgpt`. Docs: https://fetchlayer.dev/documentation/chatgpt
+
+- `chatgpt().mentions(MentionsRequest)` → `MentionsResponse` (POST /chatgpt/mentions): Check brand mentions and citations. https://fetchlayer.dev/documentation/chatgpt/endpoints/mentions
+- `chatgpt().ai_rank(AiRankRequest)` → `AiRankResponse` (POST /chatgpt/ai-rank): Track where a brand ranks in ChatGPT answers. https://fetchlayer.dev/documentation/chatgpt/endpoints/ai-rank
+- `chatgpt().ask(AskRequest)` → `AskResponse` (POST /chatgpt/ask): Ask ChatGPT and get the answer with its sources. https://fetchlayer.dev/documentation/chatgpt/endpoints/ask
+- `chatgpt().prompt_discovery(PromptDiscoveryRequest)` → `PromptDiscoveryResponse` (POST /chatgpt/prompt-discovery): Find the prompts and searches that lead to a topic. https://fetchlayer.dev/documentation/chatgpt/endpoints/prompt-discovery
+- `chatgpt().visibility_report(VisibilityReportRequest)` → `VisibilityReportResponse` (POST /chatgpt/visibility-report): Share of voice across prompts and brands. https://fetchlayer.dev/documentation/chatgpt/endpoints/visibility-report
+- `chatgpt().end_thread(EndThreadRequest)` → `EndThreadResponse` (POST /chatgpt/end-thread): End a follow-up conversation. https://fetchlayer.dev/documentation/chatgpt/endpoints/end-thread
+- `chatgpt().report(ReportRequest)` → `ReportResponse` (POST /chatgpt/report): The rest of a report handed off with waitSeconds. https://fetchlayer.dev/documentation/chatgpt/endpoints/report
+
+### Email Finder
+
+Module `fetchlayer::email_finder`. Docs: https://fetchlayer.dev/documentation/email-finder
+
+- `email_finder().find_email(FindEmailRequest)` → `FindEmailResponse` (POST /email-finder/find-email): Find a contact email. https://fetchlayer.dev/documentation/email-finder/endpoints/find-email
+- `email_finder().resolve_target(ResolveTargetRequest)` → `ResolveTargetResponse` (POST /email-finder/resolve-target): Parse a target. https://fetchlayer.dev/documentation/email-finder/endpoints/resolve-target
+
+### Web Unblocker
+
+Module `fetchlayer::web_unblocker`. Docs: https://fetchlayer.dev/documentation/web-unblocker
+
+- `web_unblocker().fetch(FetchRequest)` → `FetchResponse` (POST /web-unblocker/fetch): Fetch a web page. Paginated: also `fetch_pages`. https://fetchlayer.dev/documentation/web-unblocker/endpoints/fetch
+- `web_unblocker().screenshot(ScreenshotRequest)` → `ScreenshotResponse` (POST /web-unblocker/screenshot): Screenshot a web page. https://fetchlayer.dev/documentation/web-unblocker/endpoints/screenshot
+
+### Account
+
+Module `fetchlayer::fetchlayer`. Docs: https://fetchlayer.dev/documentation/fetchlayer
+
+- `fetchlayer().me_credits(MeCreditsRequest)` → `MeCreditsResponse` (GET /fetchlayer/me/credits): Available credits for the current API key owner. https://fetchlayer.dev/documentation/fetchlayer/endpoints/me-credits

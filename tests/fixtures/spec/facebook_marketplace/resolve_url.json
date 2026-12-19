@@ -1,0 +1,17 @@
+{
+ "transport": "facebook-marketplace",
+ "notes": [],
+ "type": "search",
+ "listingId": null,
+ "city": "nyc",
+ "category": null,
+ "query": "bike",
+ "next": {
+  "tool": "facebook_marketplace_search_listings",
+  "arguments": {
+   "query": "bike",
+   "city": "nyc",
+   "maxPrice": 200
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "resultType": "resolve-url",
+ "url": "https://www.bing.com/search?q=reddit+api&mkt=en-GB&first=11",
+ "query": "reddit api",
+ "market": "en-GB",
+ "country": null,
+ "language": null,
+ "safeSearch": null,
+ "timeRange": null,
+ "offset": 11,
+ "targetUrl": null,
+ "kind": "search"
+}

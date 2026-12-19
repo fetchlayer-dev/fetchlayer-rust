@@ -1,0 +1,13 @@
+{
+ "resultType": "model-browse",
+ "modelCount": 50,
+ "pagesScraped": 2,
+ "hasNextPage": true,
+ "notes": [],
+ "filters": {
+  "sort": "trending",
+  "categoryId": "1",
+  "price": "free"
+ },
+ "models": []
+}

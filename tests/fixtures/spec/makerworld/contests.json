@@ -1,0 +1,20 @@
+{
+ "contestCount": 3,
+ "notes": [],
+ "contests": [
+  {
+   "contestId": "188",
+   "name": "Desk Upgrade Contest",
+   "theme": "Workspace",
+   "status": "running",
+   "startsAt": "2026-09-01",
+   "endsAt": "2026-09-30",
+   "entryCount": 412,
+   "participantCount": 288,
+   "allowedLicenses": [
+    "CC0",
+    "BY"
+   ]
+  }
+ ]
+}

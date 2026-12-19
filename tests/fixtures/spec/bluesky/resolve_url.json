@@ -1,0 +1,12 @@
+{
+ "transport": "bluesky",
+ "notes": [],
+ "kind": "post",
+ "url": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+ "account": "bsky.app",
+ "rkey": "3l6oveex3ii2l",
+ "tool": "bluesky_post_detail",
+ "arguments": {
+  "post": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "resultType": "user-collections",
+ "userId": "16",
+ "collectionCount": 52,
+ "notes": [],
+ "collections": [
+  {
+   "id": "54487",
+   "name": "Original Prusa printable parts",
+   "modelCount": 39,
+   "likes": 200
+  }
+ ]
+}

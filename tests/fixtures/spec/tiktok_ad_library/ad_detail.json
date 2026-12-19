@@ -1,0 +1,20 @@
+{
+ "adId": "1874672994333698",
+ "ad": {
+  "creative": {
+   "title": "Share across different devices with ease. Quick Share makes sharing easy and seamless.",
+   "callToAction": "Shop now",
+   "landingPageUrl": "https://www.samsung.com/uk/smartphones/galaxy-z-fold8/",
+   "advertisingObjective": "Reach",
+   "mediaType": "video"
+  }
+ },
+ "targeting": {
+  "totalRegions": 1,
+  "totalImpressions": "10K-100K",
+  "targetAudienceSize": "35.9M-43.9M",
+  "countries": [
+   "GB"
+  ]
+ }
+}

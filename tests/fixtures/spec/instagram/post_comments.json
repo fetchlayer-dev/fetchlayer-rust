@@ -1,0 +1,32 @@
+{
+ "transport": "instagram",
+ "notes": [
+  "More comments are available. Continue with nextCursor."
+ ],
+ "pagesFetched": 2,
+ "shortcode": "DcOX3hWFiey",
+ "comments": [
+  {
+   "id": "18041736590218845",
+   "text": "The colours in this one are unreal 🔭",
+   "kind": "text",
+   "mediaUrl": null,
+   "createdAt": "2026-09-16T17:16:25.000Z",
+   "likeCount": 2,
+   "replyCount": 3,
+   "author": {
+    "id": "61873402291",
+    "username": "example.stargazer",
+    "fullName": null,
+    "profilePicUrl": "https://scontent-dus1-1.cdninstagram.com/v/t51.82787-19/...",
+    "verified": false,
+    "privateAccount": null,
+    "profileUrl": "https://www.instagram.com/example.stargazer/"
+   }
+  }
+ ],
+ "commentCount": 26,
+ "totalCount": 4349,
+ "nextCursor": "c1.WyI0MDA3MDAwNzg1ODc4NjgyNDgxIiwie1wiaXNfc2VydmVyX2N1cnNvcl9pbnZlcnNlXCI6dHJ1ZSxcInNlcnZlcl9jdXJzb3JcIjpcIkFRSFRobTQybUlCaHZzN0dGd2JyVFNLNC14QUZPc1V2eHdLLXBuT2xxcHZUQlZsaEtWS2wxV0pIa0xhazh5SlhjMFZLV1lZQzVfME9lQXl5ancxWHdEbnp3Z1wifSIsbnVsbCw0ODNd",
+ "hasMore": true
+}

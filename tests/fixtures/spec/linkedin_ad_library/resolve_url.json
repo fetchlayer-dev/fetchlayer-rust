@@ -1,0 +1,11 @@
+{
+ "kind": "search",
+ "query": null,
+ "advertiser": "Adobe for Business",
+ "countries": [
+  "US"
+ ],
+ "dateRange": "last-30-days",
+ "includedTargeting": [],
+ "excludedTargeting": []
+}

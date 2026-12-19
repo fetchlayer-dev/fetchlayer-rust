@@ -1,0 +1,33 @@
+{
+ "launchSlug": "notion-3-0",
+ "commentsCount": 312,
+ "threadCount": 128,
+ "returnedCount": 50,
+ "hasNextPage": true,
+ "notes": [
+  "Reply walk stopped at depth 3 on 2 threads."
+ ],
+ "comments": [
+  {
+   "body": "Congrats on the launch! How does this handle offline edits?",
+   "author": {
+    "username": "jane"
+   },
+   "badges": [],
+   "votes": 24,
+   "repliesCount": 2,
+   "replies": [
+    {
+     "body": "Offline edits sync on reconnect.",
+     "author": {
+      "username": "ivan"
+     },
+     "badges": [
+      "maker"
+     ],
+     "replies": []
+    }
+   ]
+  }
+ ]
+}

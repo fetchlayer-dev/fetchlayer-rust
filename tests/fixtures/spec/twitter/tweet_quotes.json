@@ -1,0 +1,35 @@
+{
+ "listingType": "twitter-tweet-quotes",
+ "quotedTweetId": "2113776971603689874",
+ "product": "Latest",
+ "query": "quoted_tweet_id:2113776971603689874",
+ "effectiveQuery": "quoted_tweet_id:2113776971603689874",
+ "itemCount": 17,
+ "nextCursor": "DAADDAABCgABHWCqp7yXYQAKAAIdVaZLPpewEQAIAAIAAAACCAADAAAAAAgABAAAAAAKAAUdaLBTBAAnEAoABh1osFMD_9jwCwAHAAAA0EVtUEM2d0FBQWZRL2dHSk4wdkdwL0FBQUFCRWRWbUs3Q0ZjZ2FSMVd3WnR1bWtFNkhWYkpsRlFhRWFVZFlLcW52SmRoQUIxVnpjS2VHNUhKSFZZeE1vMGFVVDRkVmFaTFBwZXdFUjFYUUcxWVd1R0JIVldudHZsV2NRZ2RWZkExTWR2QVRoMVdOZ0Y1bTVBK0hWYmJaME1iY1djZFZ0T09lWmJRaXgxV2ZPL3oya0VzSFZZZlU1OWFRQWNkVmFyV1Y5ZlJpaDFWN0g3QVdxR04AAA",
+ "tweets": [
+  {
+   "id": "2113790412873064448",
+   "createdAt": "Sat Oct 24 00:39:41 +0000 2026",
+   "text": "Watching this crew train is the best thing on my feed this week. Go Artemis II!",
+   "url": "https://x.com/spacefan/status/2113790412873064448",
+   "author": {
+    "id": "1520000000000000000",
+    "name": "Space Fan",
+    "handle": "spacefan"
+   },
+   "counts": {
+    "replies": 2,
+    "reposts": 1,
+    "likes": 14,
+    "quotes": 0,
+    "bookmarks": 0,
+    "views": 812
+   },
+   "isQuote": true,
+   "quotedTweetId": "2113776971603689874"
+  }
+ ],
+ "profiles": [],
+ "scrapedAt": "2026-11-07T18:38:47.483Z",
+ "transport": "twitter"
+}

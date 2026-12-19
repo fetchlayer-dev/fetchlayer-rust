@@ -1,0 +1,33 @@
+{
+ "transport": "instagram",
+ "notes": [
+  "More replies are available. Continue with nextCursor."
+ ],
+ "pagesFetched": 1,
+ "shortcode": "DcOX3hWFiey",
+ "commentId": "18041736590218845",
+ "replies": [
+  {
+   "id": "17892230514162087",
+   "text": "Same here, that blue is unreal",
+   "kind": "text",
+   "mediaUrl": null,
+   "createdAt": "2026-09-16T18:02:41.000Z",
+   "likeCount": 1,
+   "replyCount": null,
+   "author": {
+    "id": "62240918735",
+    "username": "example.nightsky",
+    "fullName": null,
+    "profilePicUrl": "https://scontent-dus1-1.cdninstagram.com/v/t51.82787-19/...",
+    "verified": false,
+    "privateAccount": null,
+    "profileUrl": "https://www.instagram.com/example.nightsky/"
+   }
+  }
+ ],
+ "replyCount": 8,
+ "totalCount": 23,
+ "hasMore": true,
+ "nextCursor": "r1.WyIxODA0MTczNjU5MDIxODg0NSIsIlFWRlNiR..."
+}

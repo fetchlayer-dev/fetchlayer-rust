@@ -1,0 +1,44 @@
+{
+ "resultType": "search-listings",
+ "requestedUrl": "https://www.ebay.com/sch/i.html?_nkw=anker+usb+c+charger&LH_ItemCondition=1000&_fcid=1&_ul=US",
+ "transport": "ebay",
+ "notes": [],
+ "query": "anker usb c charger",
+ "totalResults": 4600,
+ "totalResultsIsLowerBound": true,
+ "listings": [
+  {
+   "itemId": "334140575100",
+   "title": "Anker Nano Pro 20W USB C Charger PIQ 3.0 Fast Charging for iPhone 14 13 iPad Pro",
+   "url": "https://www.ebay.com/itm/334140575100",
+   "imageUrl": "https://i.ebayimg.com/images/g/n4AAAOSwsOthODVm/s-l500.jpg",
+   "condition": "Brand New",
+   "price": {
+    "amount": 11.99,
+    "currency": "USD"
+   },
+   "priceMax": null,
+   "originalPrice": null,
+   "buyingFormat": "fixed_price",
+   "acceptsOffers": false,
+   "bidCount": null,
+   "timeLeft": null,
+   "shippingCost": null,
+   "freeShipping": true,
+   "shippingText": "Free delivery",
+   "location": "United States",
+   "soldCount": 405,
+   "watcherCount": null,
+   "seller": {
+    "username": "ankerdirect",
+    "positivePercent": 99.8,
+    "feedbackScore": 282000
+   }
+  }
+ ],
+ "listingCount": 20,
+ "pagesScraped": 1,
+ "pagesRequested": 1,
+ "nextCursor": "eyJ2IjoxLCJwIjoxLCJvIjoyMCwicyI6NjAsImIiOiIyZjRiZGY1MzkxZWMifQ",
+ "hasNextPage": true
+}

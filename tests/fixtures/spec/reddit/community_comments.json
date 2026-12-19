@@ -1,0 +1,35 @@
+{
+ "listingType": "community-comments",
+ "subreddit": "python",
+ "subredditPrefixed": "r/python",
+ "listingTitle": "Python",
+ "items": [
+  {
+   "id": "abc123",
+   "fullname": "t1_abc123",
+   "subreddit": "Python",
+   "subredditPrefixed": "r/Python",
+   "author": "coder123",
+   "parentPostTitle": "What are you building this week?",
+   "parentPostAuthor": "AutoModerator",
+   "parentPostUrl": "https://www.reddit.com/r/Python/comments/xyz/what_are_you_building_this_week/",
+   "permalink": "https://www.reddit.com/r/Python/comments/xyz/what_are_you_building_this_week/abc123/",
+   "contextUrl": "https://www.reddit.com/r/Python/comments/xyz/what_are_you_building_this_week/abc123/?context=3",
+   "createdAt": "2026-11-13T09:00:00.000Z",
+   "score": null,
+   "bodyText": "A small CLI that renames photos by date.",
+   "authorFlair": null,
+   "removed": null,
+   "removedBy": null,
+   "postFullname": "t3_xyz",
+   "parentFullname": null
+  }
+ ],
+ "itemCount": 1,
+ "nextCursor": "t1_abc123",
+ "pagesRequested": 1,
+ "pagesScraped": 1,
+ "notes": [],
+ "scrapedAt": "2026-11-13T09:00:05.000Z",
+ "transport": "reddit"
+}

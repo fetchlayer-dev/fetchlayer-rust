@@ -1,0 +1,73 @@
+{
+ "entityType": "gmaps-place-contacts",
+ "itemCount": 2,
+ "items": [
+  {
+   "input": {
+    "type": "place",
+    "value": "ChIJ4YBYuiB5bIcR4CF00Xm9cC0"
+   },
+   "place": {
+    "placeId": "ChIJ4YBYuiB5bIcR4CF00Xm9cC0",
+    "name": "Little Owl Coffee - Tremont",
+    "website": "http://littleowlcoffee.com/"
+   },
+   "website": "http://littleowlcoffee.com/",
+   "contacts": {
+    "emails": [],
+    "phones": [],
+    "socials": {
+     "facebook": [],
+     "instagram": [
+      "https://instagram.com/littleowlcoffee"
+     ],
+     "linkedin": [],
+     "x": [],
+     "youtube": [],
+     "tiktok": [],
+     "pinterest": []
+    },
+    "sourcePages": [
+     "https://www.littleowlcoffee.com/",
+     "https://www.littleowlcoffee.com/contact"
+    ]
+   },
+   "status": "found"
+  },
+  {
+   "input": {
+    "type": "website",
+    "value": "http://www.scr3amnsugar.com/"
+   },
+   "place": null,
+   "website": "http://www.scr3amnsugar.com/",
+   "contacts": {
+    "emails": [],
+    "phones": [],
+    "socials": {
+     "facebook": [
+      "https://facebook.com/scr3amnsugar"
+     ],
+     "instagram": [
+      "https://instagram.com/scr3amnsugar"
+     ],
+     "linkedin": [],
+     "x": [],
+     "youtube": [],
+     "tiktok": [
+      "https://tiktok.com/@scr3amnsugar"
+     ],
+     "pinterest": []
+    },
+    "sourcePages": [
+     "https://www.scr3amnsugar.com/"
+    ]
+   },
+   "status": "found"
+  }
+ ],
+ "websitesFetched": 2,
+ "placeLookups": 1,
+ "pagesScraped": 3,
+ "scrapedAt": "2026-09-15T21:31:02.121Z"
+}

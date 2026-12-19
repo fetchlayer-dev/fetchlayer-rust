@@ -1,0 +1,111 @@
+{
+ "requestedUrl": "https://www.google.com/search?q=open+source+crm&hl=en&gl=us&pws=0&safe=off",
+ "scrapedAt": "2026-09-15T20:59:33.616Z",
+ "transport": "google-search",
+ "notes": [],
+ "resultType": "search",
+ "parameters": {
+  "query": "open source crm",
+  "country": "us",
+  "language": "en",
+  "location": null,
+  "device": "mobile",
+  "safeSearch": "off",
+  "timeRange": "any"
+ },
+ "page": 1,
+ "pagesScraped": 1,
+ "pagesRequested": 1,
+ "organicResults": [
+  {
+   "position": 1,
+   "page": 1,
+   "pagePosition": 1,
+   "title": "Twenty | #1 Open Source CRM",
+   "url": "https://twenty.com/",
+   "domain": "twenty.com",
+   "displayedUrl": "https://twenty.com",
+   "source": "Twenty",
+   "snippet": "Twenty gives technical teams the building blocks for a custom CRM that meets complex business needs and quickly adapts as the business evolves.",
+   "date": null,
+   "extensions": [],
+   "sitelinks": []
+  },
+  {
+   "position": 2,
+   "page": 1,
+   "pagePosition": 2,
+   "title": "Free Open Source CRM Software | Download EspoCRM",
+   "url": "https://www.espocrm.com/download/",
+   "domain": "www.espocrm.com",
+   "displayedUrl": "https://www.espocrm.com › download",
+   "source": "EspoCRM",
+   "snippet": "EspoCRM is a free, open-source CRM you host on your own server. Track contacts, manage deals, handle support cases with a built-in customer portal, and run ...",
+   "date": null,
+   "extensions": [],
+   "sitelinks": []
+  },
+  {
+   "position": 3,
+   "page": 1,
+   "pagePosition": 3,
+   "title": "SuiteCRM - Open source CRM for the world",
+   "url": "https://github.com/SuiteCRM/SuiteCRM",
+   "domain": "github.com",
+   "displayedUrl": "https://github.com › SuiteCRM › SuiteCRM",
+   "source": "GitHub",
+   "snippet": "SuiteCRM is the award-winning open-source, enterprise-ready Customer Relationship Management (CRM) software application. Our vision is to be the most adopted ...",
+   "date": null,
+   "extensions": [],
+   "sitelinks": []
+  },
+  {
+   "position": 4,
+   "page": 1,
+   "pagePosition": 4,
+   "title": "What’s the Best Open-Source CRM for Small and Medium ...",
+   "url": "https://www.reddit.com/r/CRM/comments/1ij3e8h/whats_the_best_opensource_crm_for_small_and/",
+   "domain": "www.reddit.com",
+   "displayedUrl": null,
+   "source": "Reddit · r/CRM",
+   "snippet": "I work for a small company (20 people), and we’ve been looking for a CRM that is both customizable and developer-friendly. After spending a lot ...",
+   "date": null,
+   "extensions": [
+    "30+ comments · 1 year ago"
+   ],
+   "sitelinks": [
+    {
+     "title": "Self hosted open source CRM for business purposes ...",
+     "url": "https://www.reddit.com/r/selfhosted/comments/14xzd2v/self_hosted_open_source_crm_for_business_purposes/"
+    }
+   ]
+  }
+ ],
+ "organicCount": 9,
+ "ads": [],
+ "answerBox": null,
+ "peopleAlsoAsk": [
+  "What is the best open source CRM?",
+  "Will CRM be replaced by AI?",
+  "Is there a free CRM I can use?",
+  "Is there a 100% free CRM?"
+ ],
+ "relatedSearches": [
+  "Open source crm github",
+  "Open source crm free",
+  "Best open source CRM",
+  "Open source crm reddit",
+  "Open source CRM self-hosted",
+  "Open source crm docker",
+  "Open source crm list",
+  "Open source crm free download"
+ ],
+ "topStories": [],
+ "videos": [],
+ "discussions": [],
+ "localResults": [],
+ "knowledgePanel": null,
+ "noResults": false,
+ "hasNextPage": true,
+ "nextCursor": "eyJ2IjoxLCJxIjoib3BlbiBzb3VyY2UgY3JtIiwiZ2wiOiJ1cyIs…"
+}

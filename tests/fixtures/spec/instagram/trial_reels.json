@@ -1,0 +1,211 @@
+{
+ "transport": "instagram",
+ "notes": [
+  "Trial reels a creator is currently testing (or has tested), newest first.",
+  "Collaborations another account published are not counted as this account's trial reels."
+ ],
+ "pagesFetched": 8,
+ "username": "secret_skg",
+ "userId": "46511419622",
+ "trialReels": [
+  {
+   "id": "4032545535485711226",
+   "shortcode": "Df2esyXNpN6",
+   "url": "https://www.instagram.com/reel/Df2esyXNpN6/",
+   "kind": "video",
+   "productType": "clips",
+   "caption": "Η μεγαλύτερη νεκρόπολη των Βαλκανίων βρίσκεται στη Θεσσαλονίκη! 🪦\n\nΑπό το Ζέιτενλικ, όπου αναπαύονται χιλιάδες στρατιώτες του Α’ Παγκοσμίου Πολέμου, μέχρι το Γεντί Κουλέ και τις παλιές φυλακές του Επταπυργίου, ανακαλύπτουμε δύο από τα πιο σκοτεινά ιστορικά σημεία της πόλης.\n\nΙστορίες πολέμου, φυλακί…",
+   "createdAt": "2026-11-17T17:38:41.000Z",
+   "likeCount": 408,
+   "commentCount": 1,
+   "instagramCommentCount": null,
+   "facebookCommentCount": null,
+   "commentCountUnavailableReason": {
+    "code": "not-provided",
+    "retryable": false
+   },
+   "playCount": 14723,
+   "videoDuration": 72.233,
+   "shareCount": null,
+   "repostCount": null,
+   "saveCount": null,
+   "countsHidden": false,
+   "width": 720,
+   "height": 1280,
+   "altText": "Video by Secret Thessaloniki on November 17, 2026. May be an image of monument and text.",
+   "thumbnailUrl": "https://scontent-fra5-1.cdninstagram.com/v/t51.82787-15/902954...",
+   "assets": [
+    {
+     "kind": "video",
+     "url": "https://scontent-muc2-1.cdninstagram.com/o1/v/t2/f2/m86/AQPMdI...",
+     "width": null,
+     "height": null,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media..."
+    },
+    {
+     "kind": "image",
+     "url": "https://scontent-muc2-1.cdninstagram.com/v/t51.82787-15/902954...",
+     "width": 720,
+     "height": 1280,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media..."
+    }
+   ],
+   "carousel": [],
+   "author": {
+    "id": "46511419622",
+    "username": "secret_skg",
+    "fullName": "Secret Thessaloniki",
+    "profilePicUrl": "https://scontent-muc2-1.cdninstagram.com/v/t51.2885-19/2799157...",
+    "verified": false,
+    "privateAccount": false,
+    "profileUrl": "https://www.instagram.com/secret_skg/"
+   },
+   "coauthors": [],
+   "taggedUsers": [],
+   "location": null,
+   "hashtags": [
+    "thessaloniki",
+    "skg",
+    "θεσσαλονίκη",
+    "greece",
+    "thessalonikimou"
+   ],
+   "mentions": [],
+   "topics": [
+    "dark tourism",
+    "thessaloniki landmarks",
+    "greek history"
+   ],
+   "hasAudio": true,
+   "audio": {
+    "type": null,
+    "originalSoundTitle": "Original audio",
+    "artistUsername": "secret_skg",
+    "durationMs": null,
+    "audioAssetId": "29687884634170259",
+    "canonicalId": null,
+    "songTitle": null,
+    "songArtist": null,
+    "isExplicit": null,
+    "audioClusterId": null
+   },
+   "fullId": "4032545535485711226_46511419622",
+   "videoDownloadUrl": "https://api.fetchlayer.dev/instagram/media...",
+   "thumbnailDownloadUrl": "https://api.fetchlayer.dev/instagram/media...",
+   "brandedContent": {
+    "isPaidPartnership": null,
+    "paidPartnershipStatus": "not-looked-up",
+    "coauthorsStatus": "not-published",
+    "taggedUsersStatus": "not-published",
+    "captionTagsStatus": "found"
+   },
+   "fieldsFrom": "listing_full",
+   "isPinned": false,
+   "trial": true
+  },
+  {
+   "id": "4029690254796882395",
+   "shortcode": "DfsVe_ABYHb",
+   "url": "https://www.instagram.com/reel/DfsVe_ABYHb/",
+   "kind": "video",
+   "productType": "clips",
+   "caption": "🌯 Οι πιο θρυλικές καντίνες στη Θεσσαλονίκη! 🌯\n\n📍 Καντίνα Πανσετάκι\n📍 Καντίνα Τούλα\n📍 Καντίνα Μαμά Τερέζα\n\n#thessaloniki #skg #θεσσαλονίκη #greece #thessalonikimou",
+   "createdAt": "2026-11-13T19:04:15.000Z",
+   "likeCount": 488,
+   "commentCount": 7,
+   "instagramCommentCount": null,
+   "facebookCommentCount": null,
+   "commentCountUnavailableReason": {
+    "code": "not-provided",
+    "retryable": false
+   },
+   "playCount": 27067,
+   "videoDuration": 71.2,
+   "shareCount": null,
+   "repostCount": null,
+   "saveCount": null,
+   "countsHidden": false,
+   "width": 720,
+   "height": 1280,
+   "altText": "Video by Secret Thessaloniki on November 13, 2026. May be an image of hotdog, gyro, burrito, sandwich, pastrami and text.",
+   "thumbnailUrl": "https://scontent-fra3-1.cdninstagram.com/v/t51.82787-15/904824...",
+   "assets": [
+    {
+     "kind": "video",
+     "url": "https://scontent-ham3-1.cdninstagram.com/o1/v/t2/f2/m86/AQO62X...",
+     "width": null,
+     "height": null,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media..."
+    },
+    {
+     "kind": "image",
+     "url": "https://scontent-ham3-1.cdninstagram.com/v/t51.82787-15/904824...",
+     "width": 720,
+     "height": 1280,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media..."
+    }
+   ],
+   "carousel": [],
+   "author": {
+    "id": "46511419622",
+    "username": "secret_skg",
+    "fullName": "Secret Thessaloniki",
+    "profilePicUrl": "https://scontent-ham3-1.cdninstagram.com/v/t51.2885-19/2799157...",
+    "verified": false,
+    "privateAccount": false,
+    "profileUrl": "https://www.instagram.com/secret_skg/"
+   },
+   "coauthors": [],
+   "taggedUsers": [],
+   "location": null,
+   "hashtags": [
+    "thessaloniki",
+    "skg",
+    "θεσσαλονίκη",
+    "greece",
+    "thessalonikimou"
+   ],
+   "mentions": [],
+   "topics": [
+    "thessaloniki street food",
+    "greek food trucks",
+    "pancetta sandwich",
+    "best food in greece"
+   ],
+   "hasAudio": true,
+   "audio": {
+    "type": null,
+    "originalSoundTitle": "Sto Lefko Ton Pirgo Mix",
+    "artistUsername": "secret_skg",
+    "durationMs": null,
+    "audioAssetId": "29306403858971479",
+    "canonicalId": null,
+    "songTitle": null,
+    "songArtist": null,
+    "isExplicit": null,
+    "audioClusterId": null
+   },
+   "fullId": "4029690254796882395_46511419622",
+   "videoDownloadUrl": "https://api.fetchlayer.dev/instagram/media...",
+   "thumbnailDownloadUrl": "https://api.fetchlayer.dev/instagram/media...",
+   "brandedContent": {
+    "isPaidPartnership": null,
+    "paidPartnershipStatus": "not-looked-up",
+    "coauthorsStatus": "not-published",
+    "taggedUsersStatus": "not-published",
+    "captionTagsStatus": "found"
+   },
+   "fieldsFrom": "listing_full",
+   "isPinned": false,
+   "trial": true
+  }
+ ],
+ "trialReelCount": 5,
+ "since": "2026-09-02T16:57:03.822Z",
+ "checkedThrough": "2026-09-02T16:57:03.822Z",
+ "complete": true,
+ "status": "ok",
+ "partialReasons": [],
+ "restricted": false,
+ "minimumAge": null
+}

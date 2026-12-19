@@ -1,0 +1,37 @@
+{
+ "resultType": "company-reviews",
+ "domain": "hellofresh.com",
+ "displayName": "HelloFresh",
+ "trustScore": 4.2,
+ "totalReviewCount": 97539,
+ "filteredReviewCount": 1842,
+ "filters": {
+  "stars": [
+   1,
+   2
+  ],
+  "language": "en",
+  "dateWindow": "last3months",
+  "sort": "recency",
+  "verifiedOnly": false,
+  "repliedOnly": false,
+  "search": null
+ },
+ "reviewCount": 200,
+ "pagesScraped": 10,
+ "hasNextPage": false,
+ "notes": [
+  "Trustpilot served the maximum 200 reviews for this filter combination. Narrow the filters (star rating, language, or date window) and run several requests to read more."
+ ],
+ "reviews": [
+  {
+   "reviewId": "6aacabb3d3f1adf0be67d112",
+   "rating": 1,
+   "title": "This is my first order",
+   "text": "I ordered the side dish of fresh asparagus and lemons…",
+   "language": "en",
+   "experiencedAt": "2026-09-16",
+   "reply": null
+  }
+ ]
+}

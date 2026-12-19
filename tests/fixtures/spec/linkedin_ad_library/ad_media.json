@@ -1,0 +1,15 @@
+{
+ "adId": "1624146516",
+ "assetCount": 2,
+ "notes": [],
+ "assets": [
+  {
+   "kind": "video",
+   "quality": "hd",
+   "label": "mp4-720p-30fp-crf28",
+   "bitrate": 1284000,
+   "contentType": "video/mp4",
+   "contentLength": 4182773
+  }
+ ]
+}

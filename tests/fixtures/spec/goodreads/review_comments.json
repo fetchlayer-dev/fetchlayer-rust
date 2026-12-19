@@ -1,0 +1,26 @@
+{
+ "transport": "goodreads",
+ "notes": [],
+ "reviewId": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.K57x5TdipsgcUAYo53Udhg",
+ "totalCount": 155,
+ "commentCount": 3,
+ "comments": [
+  {
+   "id": "kca://comment/amzn1.gr.comment.v1.W175yXONYZEgfNbrVgo16g",
+   "text": "Just checking in on comments today, so missed several since my last check-in.\n\nThanks Ashley. Hope you were able to get around to reading this one to your son.\n\nJohn, this one is a wonderful read for any times.\n\nJay, we…",
+   "textHtml": "Just checking in on comments today, so missed several since my last check-in.<br /><br />Thanks Ashley. Hope you were able to get around to reading this one to your son. <br /><br />John, this one is a wonderful read for…",
+   "createdAt": "2026-10-17T05:45:58.000Z",
+   "updatedAt": "2026-10-18T06:05:24.000Z",
+   "commenter": {
+    "id": 1526851,
+    "name": "Will Byrnes",
+    "url": "https://www.goodreads.com/user/show/1526851-will-byrnes",
+    "imageUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1291462190i/1526851._UX200_CR0,50,200,200_.jpg",
+    "isAuthor": false
+   }
+  }
+ ],
+ "nextCursor": "1.3",
+ "hasNextPage": true,
+ "pagesScraped": 1
+}

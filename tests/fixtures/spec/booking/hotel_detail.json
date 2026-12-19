@@ -1,0 +1,90 @@
+{
+ "transport": "booking",
+ "notes": [],
+ "pagesFetched": 1,
+ "hotel": {
+  "id": "fr/du-printemps-paris",
+  "url": "https://www.booking.com/hotel/fr/du-printemps-paris.html",
+  "name": "HOTEL DU PRINTEMPS",
+  "address": "1 RUE DE L'ISLY, 8th arr., 75008 Paris, France",
+  "city": "Paris",
+  "countryCode": "fr",
+  "coordinates": {
+   "latitude": 48.87476116422678,
+   "longitude": 2.326435976686483
+  },
+  "starRating": {
+   "value": 3,
+   "scheme": null
+  },
+  "reviewScore": null,
+  "reviewScoreBreakdown": [
+   {
+    "category": "hotel_staff",
+    "label": "Staff",
+    "average": 8.94481086730957
+   },
+   {
+    "category": "hotel_services",
+    "label": "Facilities",
+    "average": 7.824008941650391
+   },
+   {
+    "category": "hotel_clean",
+    "label": "Cleanliness",
+    "average": 8.511276245117188
+   },
+   {
+    "category": "hotel_comfort",
+    "label": "Comfort",
+    "average": 8.569668769836426
+   },
+   {
+    "category": "hotel_value",
+    "label": "Value for money",
+    "average": 8.086325645446777
+   },
+   {
+    "category": "hotel_location",
+    "label": "Location",
+    "average": 9.435894966125488
+   },
+   {
+    "category": "hotel_free_wifi",
+    "label": "Free Wifi",
+    "average": 8.791600227355957
+   }
+  ],
+  "photos": [
+   {
+    "url": "https://cf.bstatic.com/xdata/images/hotel/max200/327849635.jpg?k=c66b0bb35f9aeca8fb81238f4ad75ed87a0d480299e48ca825f458e3d6b99c72&o=",
+    "caption": "a large white building with people walking in front of it at HOTEL DU PRINTEMPS in Paris"
+   }
+  ],
+  "amenities": [
+   {
+    "title": "Breakfast",
+    "group": null
+   },
+   {
+    "title": "Pet friendly",
+    "group": null
+   }
+  ],
+  "languagesSpoken": [],
+  "rooms": [
+   {
+    "name": "Standard Double Room",
+    "description": "The double room provides air conditioning, soundproof walls, as well as a private bathroom featuring a bath and a hairdryer. The double room offers a mini-bar, a wardrobe, heating and a flat-screen TV. The unit offers 1 bed.",
+    "sizeSquareMeters": 19,
+    "bedConfiguration": "",
+    "occupancy": 2,
+    "photos": [
+     "https://cf.bstatic.com/xdata/images/hotel/max1024x768/330168497.jpg?k=0e12b098065a20392dca6cc6f2ac7d6b1c1cb2cbd3e780e272cb21291c56b55b&o="
+    ]
+   }
+  ],
+  "checkIn": null,
+  "checkOut": null
+ }
+}

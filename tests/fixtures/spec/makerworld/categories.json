@@ -1,0 +1,18 @@
+{
+ "categoryCount": 12,
+ "notes": [],
+ "categories": [
+  {
+   "categoryId": "4",
+   "name": "Household",
+   "slug": "household",
+   "children": [
+    {
+     "categoryId": "41",
+     "name": "Organisation",
+     "slug": "organization"
+    }
+   ]
+  }
+ ]
+}

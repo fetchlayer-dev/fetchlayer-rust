@@ -1,0 +1,24 @@
+{
+ "adId": "CR01095486659304095745",
+ "advertiserId": "AR16735076323512287233",
+ "ad": {
+  "format": "text",
+  "firstShownDate": "2022-11-30",
+  "daysShown": 1371,
+  "variationCount": 5,
+  "regions": [
+   {
+    "regionCode": "US",
+    "lastShownDate": "2026-09-01"
+   }
+  ],
+  "variations": [
+   {
+    "index": 0,
+    "kind": "rendered",
+    "previewUrl": "https://adstransparency.google.com/..."
+   }
+  ]
+ },
+ "notes": []
+}

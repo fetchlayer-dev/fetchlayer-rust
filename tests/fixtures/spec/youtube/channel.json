@@ -1,0 +1,28 @@
+{
+ "entityType": "youtube-channel",
+ "channelId": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+ "handle": "@MrBeast",
+ "url": "https://www.youtube.com/@MrBeast",
+ "title": "MrBeast",
+ "country": "United States",
+ "joinedDate": "2012-02-19",
+ "subscriberCount": 522000000,
+ "subscriberCountText": "522M subscribers",
+ "viewCount": 143700252369,
+ "videoCount": 1008,
+ "isVerified": true,
+ "isOfficialArtist": false,
+ "isFamilySafe": true,
+ "keywords": [
+  "mrbeast6000",
+  "beast",
+  "mrbeast"
+ ],
+ "links": [
+  {
+   "title": "Follow",
+   "url": "https://www.instagram.com/mrbeast/"
+  }
+ ],
+ "notes": []
+}

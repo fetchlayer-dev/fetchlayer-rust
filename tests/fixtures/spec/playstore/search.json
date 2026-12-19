@@ -1,0 +1,41 @@
+{
+ "query": "habit tracker",
+ "country": "gb",
+ "language": "en-GB",
+ "price": "free",
+ "apps": [
+  {
+   "appId": "org.isoron.uhabits",
+   "title": "Loop Habit Tracker",
+   "url": "https://play.google.com/store/apps/details?id=org.isoron.uhabits",
+   "developer": "Álinson S Xavier",
+   "summary": "Track your habits and build a better life",
+   "score": 4.7767377,
+   "scoreText": "4.8",
+   "price": 0,
+   "priceText": null,
+   "currency": "USD",
+   "free": true,
+   "installs": "5,000,000+",
+   "genre": "Productivity",
+   "contentRating": "Everyone",
+   "position": 1,
+   "topResult": true
+  }
+ ],
+ "appCount": 1,
+ "pagesFetched": 1,
+ "scrapedAt": "2026-09-03T20:38:27.104Z",
+ "analysis": {
+  "totalApps": 1,
+  "averageScore": 4.78,
+  "freeApps": 1,
+  "paidApps": 0,
+  "topDevelopers": [
+   {
+    "developer": "Álinson S Xavier",
+    "appCount": 1
+   }
+  ]
+ }
+}

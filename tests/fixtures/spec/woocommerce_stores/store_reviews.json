@@ -1,0 +1,43 @@
+{
+ "requestedUrl": "https://otimos.co.uk",
+ "resultType": "store-reviews",
+ "store": "otimos.co.uk",
+ "provider": "reviewsio",
+ "summary": {
+  "averageRating": 4.86,
+  "reviewCount": 588,
+  "ratingDistribution": {
+   "1": 4,
+   "2": 1,
+   "3": 11,
+   "4": 40,
+   "5": 530
+  }
+ },
+ "reviews": [
+  {
+   "id": "store_review-30914521",
+   "provider": "reviewsio",
+   "rating": 5,
+   "title": null,
+   "body": "Pillow is easy to use and small enough to throw in the bag. Used it for a 10 day hike In greenland and it worked well and wasn't too heavy at 155g.",
+   "author": {
+    "name": "Vicki Guy",
+    "verified": true,
+    "country": null
+   },
+   "createdAt": "2026-09-12T23:48:43.000Z",
+   "product": null,
+   "media": [],
+   "reply": null,
+   "helpful": {
+    "up": 0,
+    "down": null
+   },
+   "sourceUrl": null
+  }
+ ],
+ "nextCursor": "eyJ2IjoxLCJwIjoicmV2aWV3c2lvIg",
+ "pagesScraped": 1,
+ "notes": []
+}

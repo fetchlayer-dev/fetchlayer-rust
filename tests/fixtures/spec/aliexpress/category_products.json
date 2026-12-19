@@ -1,0 +1,36 @@
+{
+ "resultType": "category-products",
+ "priceBasis": "anonymous_new_shopper",
+ "market": {
+  "shipTo": "US",
+  "currency": "USD",
+  "language": "en_US"
+ },
+ "notes": [],
+ "filters": {
+  "sort": "orders",
+  "categoryId": "70802",
+  "freeShipping": false,
+  "fourStarsAndUp": false,
+  "choiceOnly": false
+ },
+ "productCount": 60,
+ "totalResults": 8814,
+ "pagesScraped": 1,
+ "nextCursor": "eyJwIjoyfQ",
+ "hasNextPage": true,
+ "products": [
+  {
+   "productId": "1005007168889184",
+   "title": "AK820 Red-Switch Mechanical Gaming Keyboard, 75% Layout, Hot-Swappable Switches, Featuring a USB-C Port, White Backlighting",
+   "url": "https://www.aliexpress.com/item/1005007168889184.html",
+   "price": {
+    "amount": 33.24,
+    "currency": "USD",
+    "formatted": "US $33.24"
+   },
+   "categoryId": "70802",
+   "choice": true
+  }
+ ]
+}

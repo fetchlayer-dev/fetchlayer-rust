@@ -1,0 +1,96 @@
+{
+ "transport": "flights",
+ "notes": [],
+ "pagesFetched": 1,
+ "origin": "JFK",
+ "destination": "LHR",
+ "departureDate": "2027-01-18",
+ "returnDate": null,
+ "tripType": "one_way",
+ "adults": 1,
+ "children": 0,
+ "infants": 0,
+ "cabinClass": "economy",
+ "nonstopOnly": false,
+ "currency": "USD",
+ "locale": "en",
+ "scrapedAt": "2026-09-17T11:59:41.161Z",
+ "itineraryCount": 48,
+ "itineraries": [
+  {
+   "id": "ul84o9",
+   "outbound": {
+    "segments": [
+     {
+      "airline": "British Airways",
+      "departureAirportCode": "JFK",
+      "departureAirportName": "John F. Kennedy International Airport",
+      "arrivalAirportCode": "LHR",
+      "arrivalAirportName": "Heathrow Airport",
+      "departureTime": "7:50 AM",
+      "arrivalTime": "7:45 PM",
+      "departureDate": "2027-01-18",
+      "arrivalDate": "2027-01-18"
+     }
+    ],
+    "stops": 0,
+    "layovers": [],
+    "durationMinutes": 415,
+    "airlines": [
+     "British Airways"
+    ]
+   },
+   "inbound": null,
+   "price": {
+    "amount": 295,
+    "currency": "USD",
+    "formatted": "295"
+   },
+   "priceType": "one_way",
+   "airlines": [
+    "British Airways"
+   ]
+  },
+  {
+   "id": "zmpos7",
+   "outbound": {
+    "segments": [
+     {
+      "airline": "Aer Lingus",
+      "departureAirportCode": "JFK",
+      "departureAirportName": "John F. Kennedy International Airport",
+      "arrivalAirportCode": "LHR",
+      "arrivalAirportName": "Heathrow Airport",
+      "departureTime": "4:55 PM",
+      "arrivalTime": "8:05 AM",
+      "departureDate": "2027-01-18",
+      "arrivalDate": "2027-01-19"
+     }
+    ],
+    "stops": 1,
+    "layovers": [
+     {
+      "airportCode": "DUB",
+      "airportName": "Dublin Airport",
+      "city": "Dublin",
+      "durationMinutes": 120
+     }
+    ],
+    "durationMinutes": 610,
+    "airlines": [
+     "Aer Lingus"
+    ]
+   },
+   "inbound": null,
+   "price": {
+    "amount": 295,
+    "currency": "USD",
+    "formatted": "295"
+   },
+   "priceType": "one_way",
+   "airlines": [
+    "Aer Lingus"
+   ]
+  }
+ ]
+}

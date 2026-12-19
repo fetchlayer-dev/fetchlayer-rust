@@ -1,0 +1,5 @@
+/target
+/live-samples
+*.key
+.env
+__pycache__/

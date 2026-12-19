@@ -1,0 +1,25 @@
+{
+ "dataSource": "catalog-api",
+ "productCount": 50,
+ "totalProducts": 331,
+ "pagesScraped": 1,
+ "hasNextPage": true,
+ "products": [
+  {
+   "id": 1459,
+   "name": "Briquettes 2Kg ZA",
+   "slug": "briquettes-2kg-za",
+   "sku": "18135",
+   "prices": {
+    "currency": "ZAR",
+    "price": "49.00",
+    "regularPrice": "49.00",
+    "salePrice": null,
+    "onSale": false
+   },
+   "stockStatus": "out-of-stock",
+   "source": "catalog-api"
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,32 @@
+{
+ "locationId": "307368",
+ "locationName": "Park Hyatt Tokyo",
+ "reviewCount": 2184,
+ "returnedCount": 100,
+ "pagesScraped": 5,
+ "hasNextPage": true,
+ "nextCursor": "eyJvZmZzZXQiOjEwMH0",
+ "reviews": [
+  {
+   "reviewId": "948273615",
+   "rating": 5,
+   "title": "Still the best view in Tokyo",
+   "text": "The room was immaculate and the staff remembered our names from a stay two years ago…",
+   "publishedDate": "2026-08-29",
+   "visitDate": "2026-08-01",
+   "tripType": "couples",
+   "reviewer": {
+    "displayName": "Marina K",
+    "location": "Melbourne, Australia",
+    "contributionCount": 214
+   },
+   "managementResponse": {
+    "respondentName": "Front Office Manager",
+    "text": "Thank you for staying with us again…"
+   }
+  }
+ ],
+ "notes": [
+  "Tripadvisor serves 20 reviews per page; limit above that is satisfied by walking pages."
+ ]
+}

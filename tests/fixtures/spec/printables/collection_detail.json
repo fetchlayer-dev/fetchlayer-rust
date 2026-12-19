@@ -1,0 +1,15 @@
+{
+ "resultType": "collection-detail",
+ "collectionId": "54487",
+ "notes": [],
+ "collection": {
+  "id": "54487",
+  "name": "Original Prusa printable parts",
+  "modelCount": 39,
+  "likes": 200,
+  "owner": {
+   "handle": "Prusa3D"
+  },
+  "sampleModels": []
+ }
+}

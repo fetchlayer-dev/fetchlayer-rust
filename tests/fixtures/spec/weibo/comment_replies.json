@@ -1,0 +1,36 @@
+{
+ "transport": "weibo",
+ "skippedRecords": [],
+ "scrapedAt": "2026-10-15T15:25:24.408Z",
+ "notes": [],
+ "pagesFetched": 1,
+ "commentId": "5354375000365421",
+ "totalCount": 10,
+ "replies": [
+  {
+   "id": "5354420939262870",
+   "text": "回复@KTBFFH刘少侠:这会下意识让该按的时候按慢了犹豫了不敢按了",
+   "createdAt": "2026-10-15T12:05:42.000Z",
+   "postedFrom": "福建",
+   "likes": 0,
+   "replyCount": null,
+   "previewReplies": [],
+   "replyToCommentId": "5354406438765771",
+   "rootCommentId": "5354375000365421",
+   "author": {
+    "id": "7752365556",
+    "screenName": "半岛铁壳202204",
+    "url": "https://weibo.com/u/7752365556",
+    "verified": false,
+    "verifiedReason": null,
+    "followersCount": 177,
+    "followersCountText": "177"
+   },
+   "floor": 0,
+   "imageUrls": []
+  }
+ ],
+ "replyCount": 10,
+ "hasMore": false,
+ "nextCursor": null
+}

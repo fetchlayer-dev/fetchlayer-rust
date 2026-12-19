@@ -1,0 +1,15 @@
+{
+ "transport": "email-finder",
+ "notes": [],
+ "pagesFetched": 0,
+ "input": "https://x.com/naval",
+ "normalizedInput": "https://x.com/naval",
+ "targetKind": "social",
+ "resolvedUrl": "https://x.com/naval",
+ "wouldSearch": [
+  "landing-page",
+  "website-pages",
+  "linked-social-profiles",
+  "web-search"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "subreddit": "programming",
+ "subredditPrefixed": "r/programming",
+ "title": "Programming",
+ "descriptionText": "Computer Programming",
+ "memberCount": 6919460,
+ "memberCountText": "6.9M members",
+ "weeklyVisitors": 215398,
+ "weeklyContributions": 2556,
+ "activeCount": 2556,
+ "activeCountText": "3K weekly contributions",
+ "createdAt": "2008-01-25T00:00:00.000Z",
+ "nsfw": false,
+ "url": "https://www.reddit.com/r/programming/",
+ "rules": [
+  {
+   "number": 1,
+   "title": "No LLM-Written Content",
+   "descriptionText": "If you don't want to write it, we don't want to read it. This includes the use of LLMs for translation or summarisation. Moderators reserve discretion in ambiguous cases.",
+   "descriptionHtml": "<p> If you don't want to write it, we don't want to read it. This includes the use of LLMs for translation or summarisation. Moderators reserve discretion in ambiguous cases. </p>"
+  },
+  {
+   "number": 2,
+   "title": "AI-related posts must comply with the AI Policy",
+   "descriptionText": "Content about LLMs and AI is generally considered off-topic unless they are deeply technical. Refer to our wiki for more details.",
+   "descriptionHtml": "<p> Content about LLMs and AI is generally considered off-topic unless they are <em>deeply technical</em>. Refer to our <a href=\"https://www.reddit.com/r/programming/wiki/ai-policy/\">wiki</a> for more details. </p>"
+  }
+ ],
+ "transport": "reddit"
+}

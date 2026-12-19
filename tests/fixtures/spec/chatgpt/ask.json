@@ -1,0 +1,54 @@
+{
+ "resultType": "ask",
+ "provider": "chatgpt",
+ "notes": [],
+ "answersGenerated": 1,
+ "pagesScraped": 1,
+ "scrapedAt": "2026-09-16T01:57:30.208Z",
+ "prompt": "reddit api alternatives",
+ "country": "us",
+ "language": "en",
+ "webSearch": "auto",
+ "answer": {
+  "markdown": "For **Reddit API alternatives in 2026**, the main options are:\n\n- **Arctic Shift** — free historical Reddit dumps; best for bulk research/archive data, not real-time. ([Reddit APIs](https://www.redditapis.com/blogs/reddit-api-ai-training-data-2026))\n…",
+  "text": "For Reddit API alternatives in 2026, the main options are:\n\nArctic Shift — free historical Reddit dumps; best for bulk research/archive data, not real-time.\n…",
+  "sources": [
+   {
+    "position": 1,
+    "url": "https://www.redditapis.com/blogs/reddit-api-ai-training-data-2026",
+    "title": "Arctic Shift for Reddit 2026: AI Training Data, JSONL, APIs",
+    "domain": "redditapis.com",
+    "attribution": "Reddit APIs",
+    "publishedAt": "2026-06-25T00:00:00.000Z",
+    "citedText": "Arctic Shift — free historical Reddit dumps; best for bulk research/archive data, not real-time.",
+    "citationCount": 2
+   }
+  ],
+  "inlineCitations": [
+   {
+    "index": 1,
+    "citedText": "Arctic Shift — free historical Reddit dumps; best for bulk research/archive data, not real-time.",
+    "sourcePositions": [
+     1
+    ]
+   }
+  ],
+  "searchQueries": [
+   "Reddit API alternatives Reddit data API Pushshift Arctic Shift PullPush 2026"
+  ],
+  "retrievedPages": [
+   {
+    "url": "https://www.redditapis.com/pushshift-alternative",
+    "title": "Pushshift Alternative: The Maintained Reddit Data API",
+    "domain": "redditapis.com",
+    "snippet": null,
+    "publishedAt": null,
+    "cited": false
+   }
+  ],
+  "sitesConsulted": 8,
+  "usedWebSearch": true,
+  "model": "gpt-5-6",
+  "answeredAt": "2026-09-16T01:57:30.206Z"
+ }
+}

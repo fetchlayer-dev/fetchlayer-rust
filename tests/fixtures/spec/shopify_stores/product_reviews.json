@@ -1,0 +1,51 @@
+{
+ "store": "www.beardbrand.com",
+ "product": {
+  "id": "15133252583794",
+  "handle": "fox-hunt-mens-cologne",
+  "title": "Fox Hunt Men's Cologne",
+  "url": "https://www.beardbrand.com/products/fox-hunt-mens-cologne"
+ },
+ "provider": "judgeme",
+ "summary": {
+  "averageRating": 4.9,
+  "reviewCount": 20,
+  "ratingDistribution": {
+   "1": 0,
+   "2": 0,
+   "3": 1,
+   "4": 0,
+   "5": 19
+  }
+ },
+ "reviews": [
+  {
+   "id": "f4335734-1c15-4ba4-b3d7-b5edf6ca2a5a",
+   "provider": "judgeme",
+   "rating": 5,
+   "title": "The thrill of the hunt",
+   "body": "Fox Hunt is my new favorite from BeardBrand, hands down.",
+   "author": {
+    "name": "Jon B.",
+    "verified": true,
+    "country": "US"
+   },
+   "createdAt": "2026-09-11T16:19:08.000Z",
+   "product": {
+    "id": "15133252583794",
+    "handle": "fox-hunt-mens-cologne",
+    "title": "Fox Hunt Men's Cologne"
+   },
+   "media": [],
+   "reply": null,
+   "helpful": {
+    "up": 0,
+    "down": 0
+   },
+   "sourceUrl": "https://www.beardbrand.com/products/fox-hunt-mens-cologne"
+  }
+ ],
+ "nextCursor": null,
+ "pagesScraped": 1,
+ "notes": []
+}

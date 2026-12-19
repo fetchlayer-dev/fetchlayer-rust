@@ -1,0 +1,28 @@
+{
+ "appId": "1232780281",
+ "country": "us",
+ "reviews": [
+  {
+   "id": "14558727941",
+   "rating": 5,
+   "title": "so so perfect",
+   "review": "I rarely give apps a 5 star review … I use it for everything, I appreciate it being free to use the most and open to anyone. 10/10",
+   "userName": "lily wockens",
+   "date": "2026-09-17T02:00:56Z",
+   "isEdited": false
+  }
+ ],
+ "pagesFetched": 1,
+ "platforms": [
+  {
+   "platform": "iphone",
+   "reviews": 20,
+   "pages": 1,
+   "complete": true
+  }
+ ],
+ "totalTimeSec": "1.8",
+ "complete": true,
+ "notes": [],
+ "transport": "appstore"
+}

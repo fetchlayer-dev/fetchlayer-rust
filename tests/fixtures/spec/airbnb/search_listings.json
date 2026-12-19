@@ -1,0 +1,61 @@
+{
+ "transport": "airbnb",
+ "notes": [
+  "More results are available. Continue with nextCursor.",
+  "No check-in/check-out was given, so each listing's price reflects the source's own default stay (2026-10-16 to 2026-10-21), not necessarily the dates you want. Pass checkIn and checkOut to price a specific stay."
+ ],
+ "pagesFetched": 1,
+ "query": "Lisbon, Portugal",
+ "listingCount": 18,
+ "hasMore": true,
+ "nextCursor": "eyJzZWN0aW9uX29mZnNldCI6MCwiaXRlbXNfb2Zmc2V0IjoxOCwidmVyc2lvbiI6MX0=",
+ "checkIn": "2026-10-16",
+ "checkOut": "2026-10-21",
+ "adults": null,
+ "children": null,
+ "infants": null,
+ "pets": null,
+ "listings": [
+  {
+   "id": "33579922",
+   "url": "https://www.airbnb.com/rooms/33579922",
+   "name": "Apartment in Santa Maria Maior",
+   "roomName": null,
+   "coordinates": {
+    "latitude": 38.7132,
+    "longitude": -9.14376
+   },
+   "rating": {
+    "average": 4.95,
+    "count": 465
+   },
+   "badges": [
+    "Guest favorite"
+   ],
+   "photos": [
+    "https://a0.muscache.com/im/pictures/6ae6f001-a512-474b-96ce-bd7852242a3e.jpg"
+   ],
+   "price": {
+    "total": {
+     "amount": 1245,
+     "currency": "USD",
+     "formatted": "$1,245"
+    },
+    "originalTotal": null,
+    "perNight": {
+     "amount": 301.93,
+     "currency": "USD",
+     "formatted": "$301.93"
+    },
+    "nights": 4,
+    "taxesAndFees": {
+     "amount": 36.7,
+     "currency": "USD",
+     "formatted": "$36.70"
+    },
+    "qualifier": "total",
+    "note": "Pay $0 today with no extra fees."
+   }
+  }
+ ]
+}

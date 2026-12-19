@@ -1,0 +1,45 @@
+{
+ "requestedUrl": "https://www.temu.com/",
+ "scrapedAt": "2026-09-12T22:19:56.843Z",
+ "transport": "temu",
+ "notes": [],
+ "resultType": "price-check",
+ "market": {
+  "code": "US",
+  "regionId": 211,
+  "currency": "USD",
+  "language": "en"
+ },
+ "items": [
+  {
+   "goodsId": "607033881415363",
+   "skuId": "117585735607558",
+   "status": "ok",
+   "price": {
+    "amount": 18.39,
+    "currency": "USD",
+    "display": null
+   },
+   "availability": "in_stock",
+   "url": "https://www.temu.com/soft-plush-and-pointed-bottom-home-decor-orange-blue-retro-floral-pattern-all-match-decorative-style-suitable-for-various-home-decorations-can-be-used-as-living-room-carpet-sofa-carpet-door-mat-bedroom-carpet-kitchen-carpet-g-607033881415363.html?sku_id=117585735607558",
+   "variantLookedUp": false,
+   "message": null
+  },
+  {
+   "goodsId": "607033881415363",
+   "skuId": "117585735640326",
+   "status": "ok",
+   "price": {
+    "amount": 28.99,
+    "currency": "USD",
+    "display": null
+   },
+   "availability": "in_stock",
+   "url": "https://www.temu.com/soft-plush-and-pointed-bottom-home-decor-orange-blue-retro-floral-pattern-all-match-decorative-style-suitable-for-various-home-decorations-can-be-used-as-living-room-carpet-sofa-carpet-door-mat-bedroom-carpet-kitchen-carpet-g-607033881415363.html?sku_id=117585735640326",
+   "variantLookedUp": false,
+   "message": null
+  }
+ ],
+ "itemCount": 2,
+ "okCount": 2
+}

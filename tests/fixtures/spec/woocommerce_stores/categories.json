@@ -1,0 +1,15 @@
+{
+ "dataSource": "catalog-api",
+ "categoryCount": 48,
+ "totalCategories": 48,
+ "categories": [
+  {
+   "id": 152,
+   "name": "Baskets",
+   "slug": "baskets",
+   "parentId": 27,
+   "productCount": 3
+  }
+ ],
+ "notes": []
+}

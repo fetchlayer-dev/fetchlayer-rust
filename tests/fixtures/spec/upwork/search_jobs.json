@@ -1,0 +1,91 @@
+{
+ "query": "python developer",
+ "searchUrl": "https://www.upwork.com/nx/search/jobs/?q=python+developer",
+ "pages": [
+  1
+ ],
+ "totalJobs": 5,
+ "enrichedJobs": 0,
+ "jobs": [
+  {
+   "id": "~022100333565184435123",
+   "uid": "2100333565184435123",
+   "title": "Full Stack Developer for Web App",
+   "description": "We need a full stack developer to build a web app for a small business. …",
+   "url": "https://www.upwork.com/jobs/Full-Stack-Developer-for-Web-App_~022100333565184435123/",
+   "jobType": "hourly",
+   "budget": {
+    "type": "hourly",
+    "amount": null,
+    "min": 15,
+    "max": 100,
+    "currency": "USD",
+    "raw": "Hourly: $15.00 - $100.00"
+   },
+   "experienceLevel": "Intermediate",
+   "relativeDate": "Posted 1 hour ago",
+   "postedAt": "2026-09-16T21:52:00.000Z",
+   "postedAtIsApproximate": true,
+   "skills": [
+    "Python",
+    "JavaScript",
+    "HTML5",
+    "PHP",
+    "AngularJS",
+    "TypeScript"
+   ],
+   "proposals": null,
+   "proposalsRange": {
+    "min": 50,
+    "max": null,
+    "label": "50+"
+   },
+   "duration": "1 to 3 months",
+   "workload": "Less than 30 hrs/week",
+   "clientLocation": "United States",
+   "clientPaymentVerified": true,
+   "clientRating": 0,
+   "clientFeedbackCount": 0,
+   "clientTotalSpent": 0,
+   "enriched": false
+  },
+  {
+   "id": "~022100291793583666591",
+   "uid": "2100291793583666591",
+   "title": "Digital Skills Teacher",
+   "description": "…",
+   "url": "https://www.upwork.com/jobs/Digital-Skills-Teacher_~022100291793583666591/",
+   "jobType": "fixed",
+   "budget": {
+    "type": "fixed",
+    "amount": 210,
+    "min": null,
+    "max": null,
+    "currency": "USD",
+    "raw": "Est. budget:$210.00"
+   },
+   "experienceLevel": "Intermediate",
+   "relativeDate": "Posted 2 hours ago",
+   "postedAt": "2026-09-16T20:52:00.000Z",
+   "postedAtIsApproximate": true,
+   "skills": [
+    "Teaching",
+    "Curriculum Development"
+   ],
+   "proposals": null,
+   "proposalsRange": {
+    "min": 10,
+    "max": 15,
+    "label": "10 to 15"
+   },
+   "clientLocation": "United Kingdom",
+   "clientPaymentVerified": true,
+   "enriched": false
+  }
+ ],
+ "notes": [
+  "Full detail was not available for this request, so these postings carry listing-level fields only (see \"enriched\" on each job). Exact posting times, proposal counts and client hire history are omitted. Retrying often succeeds."
+ ],
+ "transport": "upwork",
+ "pagesFetched": 1
+}

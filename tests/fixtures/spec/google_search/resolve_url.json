@@ -1,0 +1,14 @@
+{
+ "url": "https://www.google.de/search?q=wetter+berlin&hl=de&start=10&tbs=qdr:w",
+ "googleDomain": "google.de",
+ "query": "wetter berlin",
+ "country": "de",
+ "language": "de",
+ "location": null,
+ "page": 2,
+ "safeSearch": null,
+ "timeRange": "week",
+ "vertical": null,
+ "target": null,
+ "kind": "search"
+}

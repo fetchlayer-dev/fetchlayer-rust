@@ -1,0 +1,20 @@
+{
+ "resultType": "suggestions",
+ "requestedUrl": "https://duckduckgo.com/?q=fetchla&kl=us-en",
+ "scrapedAt": "2026-09-15T19:47:52.217Z",
+ "transport": "duckduckgo",
+ "notes": [],
+ "query": "fetchla",
+ "region": "us-en",
+ "suggestions": [
+  "fetch lands",
+  "fetchland",
+  "fetch lands mtg",
+  "fetchlab",
+  "fetchlands scryfall",
+  "fetch land magic",
+  "fetchland set",
+  "fetchlater"
+ ],
+ "pagesScraped": 1
+}

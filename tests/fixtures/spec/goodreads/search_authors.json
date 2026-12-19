@@ -1,0 +1,21 @@
+{
+ "transport": "goodreads",
+ "notes": [],
+ "query": "tolkien",
+ "totalCount": 31,
+ "authorCount": 5,
+ "authors": [
+  {
+   "id": 55701246,
+   "name": "Tolkien",
+   "url": "https://www.goodreads.com/author/show/55701246.Tolkien",
+   "imageUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/nophoto/user/u_700x933.png",
+   "isGoodreadsAuthor": false,
+   "worksCount": 2,
+   "followers": 0
+  }
+ ],
+ "nextCursor": "1.5",
+ "hasNextPage": true,
+ "pagesScraped": 1
+}

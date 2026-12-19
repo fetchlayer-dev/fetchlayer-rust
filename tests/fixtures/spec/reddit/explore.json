@@ -1,0 +1,24 @@
+{
+ "listingType": "explore",
+ "sections": [
+  {
+   "heading": "Technology",
+   "items": [
+    {
+     "subreddit": "programming",
+     "subredditPrefixed": "r/programming",
+     "subredditId": "t5_2fwo",
+     "title": "Programming",
+     "descriptionText": "Computer Programming",
+     "url": "https://www.reddit.com/r/programming/"
+    }
+   ]
+  }
+ ],
+ "allItems": [],
+ "totalItemCount": 1,
+ "topics": [
+  "Technology"
+ ],
+ "transport": "reddit"
+}

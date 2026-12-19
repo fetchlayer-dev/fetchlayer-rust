@@ -1,0 +1,34 @@
+{
+ "transport": "goodreads",
+ "notes": [],
+ "source": {
+  "kind": "author",
+  "authorId": 656983
+ },
+ "totalCount": 6918,
+ "quoteCount": 5,
+ "quotes": [
+  {
+   "id": 229,
+   "url": "https://www.goodreads.com/quotes/229",
+   "text": "All that is gold does not glitter,\nNot all those who wander are lost;\nThe old that is strong does not wither,\nDeep roots are not reached by the frost.\n\nFrom the ashes a fire shall be woken,\nA light from the shadows shall…",
+   "author": {
+    "id": 656983,
+    "name": "J.R.R. Tolkien",
+    "url": "https://www.goodreads.com/author/show/656983"
+   },
+   "book": {
+    "id": 34,
+    "title": "The Fellowship of the Ring",
+    "url": "https://www.goodreads.com/book/show/34"
+   },
+   "tags": [
+    "frost"
+   ],
+   "likes": 58402
+  }
+ ],
+ "nextCursor": "1.5",
+ "hasNextPage": true,
+ "pagesScraped": 1
+}

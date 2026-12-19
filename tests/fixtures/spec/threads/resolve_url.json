@@ -1,0 +1,13 @@
+{
+ "transport": "threads",
+ "notes": [],
+ "kind": "post",
+ "url": "https://www.threads.com/@zuck/post/DfihFPxkaZ1",
+ "username": "zuck",
+ "postCode": "DfihFPxkaZ1",
+ "postId": "4026926512892651125",
+ "tool": "threads_post_detail",
+ "arguments": {
+  "post": "DfihFPxkaZ1"
+ }
+}

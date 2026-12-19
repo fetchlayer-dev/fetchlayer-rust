@@ -1,0 +1,59 @@
+{
+ "transport": "goodreads",
+ "notes": [],
+ "id": 656983,
+ "name": "J.R.R. Tolkien",
+ "url": "https://www.goodreads.com/author/show/656983",
+ "imageUrl": "https://images.gr-assets.com/authors/1648968349p8/656983.jpg",
+ "isGoodreadsAuthor": false,
+ "bornAt": "1892-01-03",
+ "birthPlace": "Bloemfontein, Mangaung, Free State, South Africa",
+ "diedAt": "1973-09-02",
+ "website": "https://www.tolkienestate.com/",
+ "genres": [
+  {
+   "name": "Fantasy",
+   "url": "https://www.goodreads.com/genres/fantasy"
+  }
+ ],
+ "influences": [
+  {
+   "id": 158904,
+   "name": "Thomas Aquinas",
+   "url": "https://www.goodreads.com/author/show/158904.Thomas_Aquinas"
+  }
+ ],
+ "influencesText": "Traditional Catholicism, Scholasticism, Thomas Aquinas, Norse Mythology, Anglo-Saxon poetry, Finnish Mythology, George MacDonald, William Morris, E.R. Eddison, Francis Thompson",
+ "bio": "John Ronald Reuel Tolkien: writer, artist, scholar, linguist. Known to millions around the world as the author of The Lord of the Rings, Tolkien spent most of his life teaching at the University of Oxford where he was a…",
+ "bioHtml": "John Ronald Reuel Tolkien: writer, artist, scholar, linguist. Known to millions around the world as the author of <i>The Lord of the Rings</i>, Tolkien spent most of his life teaching at the University of Oxford where he…",
+ "rating": {
+  "average": 4.38,
+  "count": 12973273,
+  "reviewCount": 292808
+ },
+ "worksCount": 822,
+ "followers": 80335,
+ "topBooks": [
+  {
+   "id": 5907,
+   "workId": 1540236,
+   "title": "The Hobbit, or There and Back Again",
+   "url": "https://www.goodreads.com/book/show/5907.The_Hobbit_or_There_and_Back_Again",
+   "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1546071216i/5907._SY75_.jpg",
+   "authors": [
+    {
+     "id": 656983,
+     "name": "J.R.R. Tolkien",
+     "url": "https://www.goodreads.com/author/show/656983"
+    }
+   ],
+   "rating": {
+    "average": 4.3,
+    "count": 4663337,
+    "reviewCount": null
+   },
+   "firstPublishedYear": 1937,
+   "editionsCount": 1452
+  }
+ ]
+}

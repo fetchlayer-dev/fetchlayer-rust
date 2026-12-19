@@ -1,0 +1,65 @@
+{
+ "transport": "instagram",
+ "notes": [
+  "More results are available. Continue with nextCursor."
+ ],
+ "pagesFetched": 1,
+ "posts": [
+  {
+   "id": "3986188199829823669",
+   "shortcode": "DdRyQxKteC1",
+   "url": "https://www.instagram.com/reel/DdRyQxKteC1/",
+   "kind": "video",
+   "productType": "clips",
+   "caption": "Sunrise, sunset, sunrise again. Astronauts aboard the @ISS see 16 of each every day. 🌅",
+   "createdAt": "2026-09-15T15:02:11.000Z",
+   "likeCount": 135117,
+   "commentCount": 1667,
+   "playCount": 6142932,
+   "videoDuration": 31.4,
+   "shareCount": 10242,
+   "repostCount": 6685,
+   "saveCount": 7889,
+   "countsHidden": false,
+   "width": 1080,
+   "height": 1920,
+   "altText": null,
+   "thumbnailUrl": "https://scontent-ham3-1.cdninstagram.com/v/t51.82787-15/...",
+   "assets": [
+    {
+     "kind": "video",
+     "url": "https://scontent-ham3-1.cdninstagram.com/o1/v/t2/f2/m86/...",
+     "width": 720,
+     "height": 1280,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=..."
+    }
+   ],
+   "carousel": [],
+   "author": {
+    "id": "528817151",
+    "username": "nasa",
+    "fullName": "NASA",
+    "profilePicUrl": "https://scontent-ham3-1.cdninstagram.com/v/t51.2885-19/...",
+    "verified": true,
+    "privateAccount": false,
+    "profileUrl": "https://www.instagram.com/nasa/"
+   },
+   "coauthors": [],
+   "taggedUsers": [],
+   "location": null,
+   "hashtags": [],
+   "mentions": [
+    "iss"
+   ],
+   "topics": [],
+   "hasAudio": true,
+   "fieldsFrom": "listing_full"
+  }
+ ],
+ "postCount": 12,
+ "hasMore": true,
+ "nextCursor": "AQHT6ML6wCLtibE4BLFfMtyM6RwkyO",
+ "restricted": false,
+ "minimumAge": null,
+ "username": "nasa"
+}

@@ -1,0 +1,22 @@
+{
+ "requestedUrl": "https://www.reddit.com/r/programming/comments/173viwj/example_post/",
+ "parentId": "t1_c1",
+ "comments": [
+  {
+   "id": "c7",
+   "fullname": "t1_c7",
+   "author": "user7",
+   "bodyText": "Agreed.",
+   "score": 5,
+   "depth": 1,
+   "parentId": "t1_c1",
+   "isSubmitter": false,
+   "children": []
+  }
+ ],
+ "commentCount": 1,
+ "moreComments": [],
+ "notes": [],
+ "scrapedAt": "2026-10-25T12:00:00.000Z",
+ "transport": "reddit"
+}

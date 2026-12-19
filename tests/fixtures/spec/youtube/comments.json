@@ -1,0 +1,21 @@
+{
+ "comments": [
+  {
+   "id": "UgyEnXfdC-umwvTt8JF4AaABAg",
+   "username": "@User123",
+   "comment": "Great video!",
+   "likes": 42,
+   "hasReplies": true,
+   "replyCount": 3,
+   "date": "1 day ago",
+   "authorChannelId": "UCdi6tGxvFvTRGe-7dAn7m7w",
+   "authorIsVerified": false,
+   "authorIsChannelOwner": false,
+   "isHearted": false
+  }
+ ],
+ "totalCommentCount": 2461470,
+ "fetchedCommentCount": 1,
+ "pagesFetched": 1,
+ "nextCursor": "flc1.…"
+}

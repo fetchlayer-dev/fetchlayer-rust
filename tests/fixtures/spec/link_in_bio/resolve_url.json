@@ -1,0 +1,11 @@
+{
+ "resultType": "resolve-url",
+ "url": "https://linktr.ee/nike",
+ "host": "linktr.ee",
+ "kind": "profile",
+ "provider": "linktree",
+ "providerName": "Linktree",
+ "supported": true,
+ "handle": "nike",
+ "profileUrl": "https://linktr.ee/nike"
+}

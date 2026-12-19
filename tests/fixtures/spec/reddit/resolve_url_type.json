@@ -1,0 +1,15 @@
+{
+ "inputUrl": "https://www.reddit.com/r/programming/comments/173viwj/meta_the_future_of_rprogramming/",
+ "normalizedUrl": "https://www.reddit.com/r/programming/comments/173viwj/meta_the_future_of_rprogramming/",
+ "target": "post",
+ "targetInput": {
+  "url": "https://www.reddit.com/r/programming/comments/173viwj/meta_the_future_of_rprogramming/"
+ },
+ "subreddit": "programming",
+ "postId": "173viwj",
+ "commentId": null,
+ "username": null,
+ "query": null,
+ "sort": null,
+ "time": null
+}

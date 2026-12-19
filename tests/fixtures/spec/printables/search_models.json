@@ -1,0 +1,27 @@
+{
+ "resultType": "model-search",
+ "totalMatches": 358,
+ "modelCount": 30,
+ "pagesScraped": 1,
+ "hasNextPage": true,
+ "notes": [],
+ "models": [
+  {
+   "id": "941161",
+   "name": "Underware - The Ultimate Cable Management Solution",
+   "url": "https://www.printables.com/model/941161-underware-the-ultimate-cable-management-solution",
+   "designer": {
+    "id": "827995",
+    "handle": "HandsOnKatie_827995",
+    "displayName": "Hands on Katie"
+   },
+   "stats": {
+    "downloads": 25998,
+    "likes": 9762,
+    "makes": 83,
+    "ratingAverage": 4.97
+   },
+   "price": null
+  }
+ ]
+}

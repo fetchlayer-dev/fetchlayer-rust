@@ -1,0 +1,67 @@
+{
+ "asin": "B09B8V1LZ3",
+ "url": "https://www.amazon.com/dp/B09B8V1LZ3",
+ "marketplace": "com",
+ "title": "Amazon Echo Dot (newest model) - Vibrant sounding speaker, Designed for Alexa+, Great for bedrooms, dining rooms and offices, Charcoal",
+ "brand": "Amazon",
+ "price": {
+  "amount": 79.99,
+  "currency": "USD",
+  "display": "$79.99"
+ },
+ "listPrice": null,
+ "savingsPercent": null,
+ "availability": {
+  "status": "in_stock",
+  "text": "In Stock"
+ },
+ "seller": {
+  "name": "Amazon.com",
+  "id": "ATVPDKIKX0DER"
+ },
+ "hasFeaturedOffer": true,
+ "rating": {
+  "average": 4.7,
+  "count": 199523
+ },
+ "images": [
+  {
+   "url": "https://m.media-amazon.com/images/I/71hNp8d9WvL._AC_SL1500_.jpg",
+   "variant": "MAIN"
+  }
+ ],
+ "features": [
+  "Your favorite music and content – Play music, audiobooks, and podcasts from Amazon Music, Apple Music, Spotify and others or via Bluetooth throughout your home."
+ ],
+ "categories": [],
+ "parentAsin": "B0BF73CTQF",
+ "variationDimensions": [
+  "Color",
+  "Configuration"
+ ],
+ "variations": [
+  {
+   "asin": "B09B94RL1R",
+   "values": [
+    "Glacier White",
+    "Device only"
+   ],
+   "selected": false
+  },
+  {
+   "asin": "B09B8V1LZ3",
+   "values": [
+    "Charcoal",
+    "Device only"
+   ],
+   "selected": true
+  }
+ ],
+ "deliveryLocation": {
+  "postalCode": "10001",
+  "label": "New York 10001"
+ },
+ "notes": [],
+ "transport": "amazon",
+ "scrapedAt": "2026-09-12T22:17:10.176Z"
+}

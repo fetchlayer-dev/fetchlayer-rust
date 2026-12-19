@@ -1,0 +1,177 @@
+{
+ "transport": "instagram",
+ "notes": [
+  "Posts are in Instagram's ranked order for this hashtag, not by date; each post's createdAt is when it was published.",
+  "repostCount, shareCount and saveCount are empty unless \"reposts\", \"shares\" or \"saves\" is listed in include.",
+  "More results are available. Continue with nextCursor."
+ ],
+ "pagesFetched": 1,
+ "hashtag": "travel",
+ "order": "ranked",
+ "posts": [
+  {
+   "id": "3941271203717242013",
+   "shortcode": "DayNUctCtyd",
+   "url": "https://www.instagram.com/p/DayNUctCtyd/",
+   "kind": "image",
+   "productType": "feed",
+   "caption": "Freedom is the goal, destination the world 🌎 #travel #travelgram #instadaily #travelling #fyp",
+   "createdAt": "2026-07-14T19:12:06.000Z",
+   "likeCount": 973,
+   "commentCount": 16,
+   "instagramCommentCount": null,
+   "facebookCommentCount": null,
+   "commentCountUnavailableReason": null,
+   "playCount": null,
+   "videoDuration": null,
+   "shareCount": null,
+   "repostCount": 1,
+   "saveCount": null,
+   "countsHidden": false,
+   "width": 1440,
+   "height": 1920,
+   "altText": null,
+   "thumbnailUrl": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/747536...",
+   "assets": [
+    {
+     "kind": "image",
+     "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/747536...",
+     "width": 1080,
+     "height": 1440,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=..."
+    },
+    {
+     "kind": "image",
+     "url": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/747536...",
+     "width": 360,
+     "height": 480,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=..."
+    }
+   ],
+   "carousel": [],
+   "author": {
+    "id": "5942375934",
+    "username": "curtisrhawkins",
+    "fullName": "Curtis Hawkins",
+    "profilePicUrl": "https://scontent-atl3-1.cdninstagram.com/v/t51.2885-19/4411164...",
+    "verified": true,
+    "privateAccount": false,
+    "profileUrl": "https://www.instagram.com/curtisrhawkins/"
+   },
+   "coauthors": [],
+   "taggedUsers": [],
+   "location": {
+    "id": "935504256519251",
+    "name": "Some Where on Earth"
+   },
+   "hashtags": [
+    "travel",
+    "travelgram",
+    "instadaily",
+    "travelling",
+    "fyp"
+   ],
+   "mentions": [],
+   "topics": [],
+   "hasAudio": null,
+   "audio": null,
+   "fullId": "3941271203717242013_5942375934",
+   "videoDownloadUrl": null,
+   "thumbnailDownloadUrl": "https://api.fetchlayer.dev/instagram/media?url=...",
+   "brandedContent": {
+    "isPaidPartnership": false,
+    "paidPartnershipStatus": "not-published",
+    "coauthorsStatus": "not-published",
+    "taggedUsersStatus": "not-published",
+    "captionTagsStatus": "found"
+   },
+   "fieldsFrom": "listing_full",
+   "missingFields": []
+  },
+  {
+   "id": "3696108981454579954",
+   "shortcode": "DNLN4kquyjy",
+   "url": "https://www.instagram.com/p/DNLN4kquyjy/",
+   "kind": "image",
+   "productType": "feed",
+   "caption": "Time is priceless, but money's just a page in the book of life 🌏✈️\n\n#travelquotes #wanderlust #travelinspiration #travel #explore #travelnow #travel #quoteoftheday",
+   "createdAt": "2025-08-10T12:55:58.000Z",
+   "likeCount": 1176,
+   "commentCount": 193,
+   "instagramCommentCount": null,
+   "facebookCommentCount": null,
+   "commentCountUnavailableReason": null,
+   "playCount": null,
+   "videoDuration": null,
+   "shareCount": null,
+   "repostCount": 108,
+   "saveCount": null,
+   "countsHidden": false,
+   "width": 1153,
+   "height": 1440,
+   "altText": null,
+   "thumbnailUrl": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/624545...",
+   "assets": [
+    {
+     "kind": "image",
+     "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/624545...",
+     "width": 1153,
+     "height": 1440,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=..."
+    },
+    {
+     "kind": "image",
+     "url": "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/624545...",
+     "width": 360,
+     "height": 450,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=..."
+    }
+   ],
+   "carousel": [],
+   "author": {
+    "id": "5754725230",
+    "username": "tinamarietravels",
+    "fullName": "Tina | Canada",
+    "profilePicUrl": "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-19/553380...",
+    "verified": true,
+    "privateAccount": false,
+    "profileUrl": "https://www.instagram.com/tinamarietravels/"
+   },
+   "coauthors": [],
+   "taggedUsers": [],
+   "location": null,
+   "hashtags": [
+    "travelquotes",
+    "wanderlust",
+    "travelinspiration",
+    "travel",
+    "explore",
+    "travelnow",
+    "quoteoftheday"
+   ],
+   "mentions": [],
+   "topics": [],
+   "hasAudio": null,
+   "audio": null,
+   "fullId": "3696108981454579954_5754725230",
+   "videoDownloadUrl": null,
+   "thumbnailDownloadUrl": "https://api.fetchlayer.dev/instagram/media?url=...",
+   "brandedContent": {
+    "isPaidPartnership": false,
+    "paidPartnershipStatus": "not-published",
+    "coauthorsStatus": "not-published",
+    "taggedUsersStatus": "not-published",
+    "captionTagsStatus": "found"
+   },
+   "fieldsFrom": "listing_full",
+   "missingFields": []
+  }
+ ],
+ "postCount": 2,
+ "hasMore": true,
+ "nextCursor": "flc1.…",
+ "status": "ok",
+ "partialReasons": [],
+ "complete": true,
+ "stopReason": "page_limit"
+}

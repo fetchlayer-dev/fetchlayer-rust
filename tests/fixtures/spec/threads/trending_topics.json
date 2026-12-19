@@ -1,0 +1,30 @@
+{
+ "transport": "threads",
+ "notes": [
+  "Trending topics vary between requests; no country is implied."
+ ],
+ "topicCount": 3,
+ "topics": [
+  {
+   "id": "1957962222251752",
+   "query": "Epstein files",
+   "title": null,
+   "summary": "Bipartisan votes in Congress enacted the Epstein files act over Trump's veto",
+   "url": "https://www.threads.com/search?q=Epstein+files&serp_type=trends&trend_fbid=1957962222251752"
+  },
+  {
+   "id": "1537085956150820",
+   "query": "S&P 500",
+   "title": null,
+   "summary": "Traders track options gains and volatile moves as the S&P 500 trades above 7,100",
+   "url": "https://www.threads.com/search?q=S%26P+500&serp_type=trends&trend_fbid=1537085956150820"
+  },
+  {
+   "id": "4352843731514831",
+   "query": "Vulture",
+   "title": null,
+   "summary": "Readers condemned a Vulture feature describing Heated Rivalry actors as metrosexual",
+   "url": "https://www.threads.com/search?q=Vulture&serp_type=trends&trend_fbid=4352843731514831"
+  }
+ ]
+}

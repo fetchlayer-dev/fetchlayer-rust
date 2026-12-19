@@ -1,0 +1,40 @@
+{
+ "resultType": "rank-check",
+ "requestedUrl": "https://duckduckgo.com/?q=reddit+api&kl=us-en&kp=-1",
+ "scrapedAt": "2026-09-15T19:53:58.766Z",
+ "transport": "duckduckgo",
+ "notes": [
+  "Stopped after the first page containing the target; set allMatches to scan the full depth."
+ ],
+ "query": "reddit api",
+ "region": "us-en",
+ "safeSearch": "moderate",
+ "timeRange": "any",
+ "target": {
+  "input": "fetchlayer.dev",
+  "type": "domain",
+  "value": "fetchlayer.dev",
+  "includeSubdomains": true
+ },
+ "found": true,
+ "position": 129,
+ "matches": [
+  {
+   "position": 129,
+   "url": "https://fetchlayer.dev/blog/reddit-api-closed-2026",
+   "title": "Reddit API Shut Down in 2026: What Still Works | FetchLayer",
+   "page": 10
+  },
+  {
+   "position": 131,
+   "url": "https://fetchlayer.dev/reddit-scraper",
+   "title": "Reddit Scraper API & MCP for AI Agents | FetchLayer",
+   "page": 10
+  }
+ ],
+ "depth": 200,
+ "depthScanned": 139,
+ "serpPagesFetched": 10,
+ "endOfResults": false,
+ "pagesScraped": 1
+}

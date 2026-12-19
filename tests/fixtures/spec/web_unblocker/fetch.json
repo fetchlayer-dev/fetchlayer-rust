@@ -1,0 +1,23 @@
+{
+ "transport": "web-unblocker",
+ "notes": [],
+ "pagesFetched": 1,
+ "url": "https://news.ycombinator.com/",
+ "finalUrl": "https://news.ycombinator.com/",
+ "status": 200,
+ "redirects": [],
+ "contentType": "text/html; charset=utf-8",
+ "title": "Hacker News",
+ "content": "# Hacker News\nhttps://news.ycombinator.com/\n\n1. [Show HN: …][1] (412 points, 96 comments)\n…",
+ "contentFormat": "readable",
+ "textLength": 4112,
+ "truncated": false,
+ "totalTokens": 3681,
+ "shownTokens": 3681,
+ "usage": {
+  "step": "basic",
+  "bytesTransferred": 34156,
+  "totalMs": 588,
+  "billableUnits": 1
+ }
+}

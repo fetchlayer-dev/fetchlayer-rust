@@ -1,0 +1,45 @@
+{
+ "adId": "1624146516",
+ "notes": [],
+ "ad": {
+  "format": "SPONSORED_STATUS_UPDATE",
+  "creative": {
+   "headline": null,
+   "body": "200+ sessions, AI skills, certifications, and industry connections. Download the letter to make your case for MAX. Nov 10–12, Miami Beach.",
+   "bodyTruncated": false,
+   "ctaTexts": [
+    "Learn more"
+   ]
+  },
+  "impressions": {
+   "totalLabel": "10k-50k",
+   "byCountry": [
+    {
+     "country": "US",
+     "sharePercent": 62,
+     "shareLabel": "62%"
+    }
+   ],
+   "byCountryPending": false
+  },
+  "targeting": {
+   "segments": [
+    {
+     "facet": "JOB",
+     "label": "Job titles",
+     "values": [
+      "Marketing Manager"
+     ]
+    }
+   ],
+   "facets": [
+    {
+     "facet": "COMPANY",
+     "label": "Company size",
+     "targeted": true,
+     "excluded": false
+    }
+   ]
+  }
+ }
+}

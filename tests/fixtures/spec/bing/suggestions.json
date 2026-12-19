@@ -1,0 +1,20 @@
+{
+ "resultType": "suggestions",
+ "requestedUrl": "https://www.bing.com/search?q=fetchla&mkt=en-US",
+ "scrapedAt": "2026-09-15T21:19:33.494Z",
+ "transport": "bing",
+ "notes": [],
+ "query": "fetchla",
+ "market": "en-US",
+ "suggestions": [
+  "fetch lands",
+  "fetchland",
+  "fetch lands mtg",
+  "fetchlab",
+  "fetchlands scryfall",
+  "fetch land magic",
+  "fetchland set",
+  "fetchlater"
+ ],
+ "pagesScraped": 1
+}

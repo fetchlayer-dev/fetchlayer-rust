@@ -1,0 +1,21 @@
+{
+ "dataSource": "catalog-api",
+ "product": {
+  "id": 12185,
+  "name": "Master Touch 57cm Slate’ 26",
+  "type": "simple",
+  "sku": "1502204",
+  "prices": {
+   "currency": "ZAR",
+   "price": "7999.00",
+   "regularPrice": "7999.00",
+   "salePrice": null,
+   "onSale": false
+  },
+  "variations": []
+ },
+ "relatedProductIds": [
+  12185
+ ],
+ "notes": []
+}

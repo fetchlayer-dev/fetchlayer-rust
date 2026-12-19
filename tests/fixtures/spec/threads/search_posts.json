@@ -1,0 +1,42 @@
+{
+ "transport": "threads",
+ "notes": [
+  "Search returns one page of results: up to about 20 posts for top, fewer for recent."
+ ],
+ "query": "openai",
+ "sort": "top",
+ "postCount": 3,
+ "posts": [
+  {
+   "id": "4019628605428007691",
+   "code": "DfIlutziQML",
+   "url": "https://www.threads.com/@darren_fm/post/DfIlutziQML",
+   "author": {
+    "id": "63060094583",
+    "username": "darren_fm",
+    "fullName": "Darren Worts™",
+    "isVerified": false,
+    "isPrivate": false,
+    "profilePicUrl": "https://scontent-sea5-1.cdninstagram.com/v/t51.2885-19/462764088_3569869276637314_568486819098625667…",
+    "url": "https://www.threads.com/@darren_fm"
+   },
+   "text": "Sam Altman (OpenAI) thinks people having RAM in their personal computers is a waste when it could just be serving Data Centers instead.\n\nWeird, I was just thinking that all those billions of dollar…",
+   "entities": [],
+   "createdAt": "2026-10-30T21:51:32.000Z",
+   "likeCount": 16052,
+   "replyCount": 129,
+   "repostCount": 1346,
+   "quoteCount": 57,
+   "shareCount": 108,
+   "mediaType": "text",
+   "media": [],
+   "linkPreview": null,
+   "topic": null,
+   "isReply": false,
+   "replyToUsername": null,
+   "isPinned": false,
+   "quotedPost": null,
+   "repostedPost": null
+  }
+ ]
+}

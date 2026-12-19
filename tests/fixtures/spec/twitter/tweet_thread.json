@@ -1,0 +1,37 @@
+{
+ "listingType": "twitter-tweet-thread",
+ "tweetId": "1641976925064245249",
+ "tweet": {
+  "id": "1641976925064245249",
+  "conversationId": "1641976869460275201",
+  "createdAt": "Sat Apr 01 01:33:00 +0000 2023",
+  "text": "6. Misinformation is highly down-ranked\n\nAnything that is categorized as misinformation gets the rug pulled out from und",
+  "url": "https://x.com/aakashgupta/status/1641976925064245249",
+  "author": {
+   "id": "101805159",
+   "name": "Aakash Gupta",
+   "handle": "aakashgupta"
+  }
+ },
+ "itemCount": 22,
+ "thread": [
+  {
+   "id": "1641976869460275201",
+   "conversationId": "1641976869460275201",
+   "createdAt": "Sat Apr 01 01:32:46 +0000 2023",
+   "text": "Twitter revealed its algorithm to the world. \n\nBut what does it mean for you?\n\nI spent the evening analyzing it.\n\nHere’s",
+   "url": "https://x.com/aakashgupta/status/1641976869460275201",
+   "author": {
+    "id": "101805159",
+    "name": "Aakash Gupta",
+    "handle": "aakashgupta"
+   }
+  }
+ ],
+ "isComplete": true,
+ "nextCursor": null,
+ "hasMore": false,
+ "pagesFetched": 1,
+ "scrapedAt": "2026-11-07T14:13:43.108Z",
+ "transport": "twitter"
+}

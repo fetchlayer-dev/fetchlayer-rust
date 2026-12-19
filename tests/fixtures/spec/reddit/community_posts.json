@@ -1,0 +1,43 @@
+{
+ "listingType": "community-posts",
+ "requestedUrl": "https://www.reddit.com/r/programming/top/?t=week",
+ "finalUrl": "https://www.reddit.com/r/programming/top/?t=week",
+ "subreddit": "programming",
+ "subredditPrefixed": "r/programming",
+ "sort": "top",
+ "time": "week",
+ "listingTitle": "Programming",
+ "items": [
+  {
+   "id": "xyz",
+   "fullname": "t3_xyz",
+   "subreddit": "programming",
+   "subredditPrefixed": "r/programming",
+   "title": "Example programming post",
+   "author": "coder123",
+   "score": 2500,
+   "scoreText": "2.5K",
+   "commentCount": 320,
+   "commentCountText": "320",
+   "permalink": "https://www.reddit.com/r/programming/comments/xyz/example_programming_post/",
+   "shortlink": "https://redd.it/xyz",
+   "url": "https://example.com/article",
+   "domain": "example.com",
+   "createdAt": "2026-08-13T03:00:00.000Z",
+   "flair": "Discussion",
+   "previewText": null,
+   "thumbnailUrl": null,
+   "nsfw": false,
+   "spoiler": false,
+   "locked": false,
+   "stickied": false
+  }
+ ],
+ "itemCount": 1,
+ "nextPageUrl": null,
+ "prevPageUrl": null,
+ "pagesRequested": 1,
+ "pagesScraped": 1,
+ "scrapedAt": "2026-08-13T03:00:01.000Z",
+ "transport": "reddit"
+}

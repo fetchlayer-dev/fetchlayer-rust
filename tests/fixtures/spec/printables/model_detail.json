@@ -1,0 +1,33 @@
+{
+ "resultType": "model-detail",
+ "modelId": "512345",
+ "notes": [],
+ "model": {
+  "id": "512345",
+  "name": "1/10 Scale RC Shock Spring Organizer",
+  "license": {
+   "id": "3",
+   "name": "Creative Commons — Attribution — Noncommercial",
+   "abbreviation": "CC-BY-NC"
+  },
+  "authorship": "own",
+  "fileKind": "GCODE",
+  "files": [
+   {
+    "id": "2191819",
+    "name": "8 Slot 16 Spring Tenth Scale RC Shock Spring Holder.stl",
+    "sizeBytes": 906084,
+    "kind": "geometry",
+    "printSettings": null
+   }
+  ],
+  "printSettings": {
+   "layerHeightsMm": [
+    0.2
+   ],
+   "printDurationHours": 4.5,
+   "weightGrams": 62,
+   "multiMaterial": false
+  }
+ }
+}

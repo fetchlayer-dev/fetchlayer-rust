@@ -1,0 +1,92 @@
+[package]
+name = "fetchlayer"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Official Rust SDK for FetchLayer: typed, async access to public data from Reddit, X/Twitter, TikTok, Instagram, YouTube and 36 more platforms."
+license = "MIT"
+readme = "README.md"
+homepage = "https://fetchlayer.dev/"
+documentation = "https://docs.rs/fetchlayer"
+repository = "https://github.com/fetchlayer-dev/fetchlayer-rust"
+keywords = ["fetchlayer", "api-client", "web-scraping", "social-media", "reddit"]
+categories = ["api-bindings", "web-programming::http-client", "asynchronous"]
+include = ["/src", "/examples", "/README.md", "/LICENSE", "/CHANGELOG.md", "/llms.txt"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["rustls", "all-platforms"]
+# TLS backend (pick one): rustls (default) or the platform's native TLS.
+rustls = ["reqwest/rustls"]
+native-tls = ["reqwest/native-tls"]
+# Synchronous client: fetchlayer::blocking::Client.
+blocking = ["tokio/rt"]
+# One feature per platform. Turn off default features and list only the ones you
+# use to cut compile time, e.g. features = ["rustls", "reddit", "twitter"].
+# >>> generated platform features
+all-platforms = ["reddit", "twitter", "tiktok", "instagram", "youtube", "threads", "bluesky", "weibo", "douyin", "link-in-bio", "appstore", "playstore", "facebook-ad-library", "google-ad-library", "linkedin-ad-library", "tiktok-ad-library", "trustpilot", "tripadvisor", "glassdoor", "goodreads", "producthunt", "google-maps", "shopify-stores", "woocommerce-stores", "amazon", "ebay", "aliexpress", "temu", "facebook-marketplace", "airbnb", "booking", "flights", "upwork", "makerworld", "printables", "google-search", "bing", "duckduckgo", "chatgpt", "email-finder", "web-unblocker", "fetchlayer"]
+reddit = []
+twitter = []
+tiktok = []
+instagram = []
+youtube = []
+threads = []
+bluesky = []
+weibo = []
+douyin = []
+link-in-bio = []
+appstore = []
+playstore = []
+facebook-ad-library = []
+google-ad-library = []
+linkedin-ad-library = []
+tiktok-ad-library = []
+trustpilot = []
+tripadvisor = []
+glassdoor = []
+goodreads = []
+producthunt = []
+google-maps = []
+shopify-stores = []
+woocommerce-stores = []
+amazon = []
+ebay = []
+aliexpress = []
+temu = []
+facebook-marketplace = []
+airbnb = []
+booking = []
+flights = []
+upwork = []
+makerworld = []
+printables = []
+google-search = []
+bing = []
+duckduckgo = []
+chatgpt = []
+email-finder = []
+web-unblocker = []
+fetchlayer = []
+# <<< generated platform features
+
+[dependencies]
+bytes = "1"
+futures-core = "0.3"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+httpdate = "1"
+reqwest = { version = "0.13", default-features = false, features = ["json", "query", "http2", "system-proxy"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+reqwest = { version = "0.13", default-features = false }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+
+[[example]]
+name = "blocking"
+required-features = ["blocking"]

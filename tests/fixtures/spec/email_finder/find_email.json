@@ -1,0 +1,51 @@
+{
+ "transport": "email-finder",
+ "notes": [],
+ "pagesFetched": 1,
+ "input": "python.org",
+ "normalizedInput": "python.org",
+ "targetKind": "website",
+ "resolvedUrl": "https://www.python.org/",
+ "entityName": "Welcome to Python.org",
+ "entityHandle": null,
+ "email": "psf@python.org",
+ "emailSource": "website",
+ "sourceUrl": "https://www.python.org/about",
+ "alternatives": [
+  {
+   "email": "python-announce@python.org",
+   "inbox": "personal",
+   "sourceUrl": "https://www.python.org/about/help/",
+   "onTargetDomain": true,
+   "offDomain": false
+  },
+  {
+   "email": "legal@python.org",
+   "inbox": "special-purpose",
+   "sourceUrl": "https://www.python.org/about/legal/",
+   "onTargetDomain": true,
+   "offDomain": false
+  },
+  {
+   "email": "webmaster@python.org",
+   "inbox": "special-purpose",
+   "sourceUrl": "https://www.python.org/about/help/",
+   "onTargetDomain": true,
+   "offDomain": false
+  }
+ ],
+ "confidence": "high",
+ "onTargetDomain": true,
+ "offDomain": false,
+ "mailDomain": "accepts-mail",
+ "status": "EMAIL_FOUND",
+ "searched": [
+  "landing-page",
+  "linked-social-profiles",
+  "website-pages"
+ ],
+ "incomplete": [],
+ "complete": true,
+ "pagesCrawled": 16,
+ "scrapedAt": "2026-09-16T22:54:40.477Z"
+}

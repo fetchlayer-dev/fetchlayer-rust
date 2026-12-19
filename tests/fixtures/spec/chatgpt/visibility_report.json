@@ -1,0 +1,57 @@
+{
+ "resultType": "visibility-report",
+ "provider": "chatgpt",
+ "notes": [],
+ "answersGenerated": 1,
+ "pagesScraped": 1,
+ "scrapedAt": "2026-09-16T01:46:30.000Z",
+ "prompts": [
+  "reddit api alternatives"
+ ],
+ "targets": [
+  {
+   "name": "FetchLayer",
+   "shareOfVoice": 0,
+   "mentions": 0,
+   "runs": 1,
+   "mentionRate": 0,
+   "averageRank": null,
+   "bestRank": null,
+   "worstRank": null,
+   "citationRate": 0,
+   "averageCitationRank": null
+  },
+  {
+   "name": "Apify",
+   "shareOfVoice": 100,
+   "mentions": 1,
+   "runs": 1,
+   "mentionRate": 100,
+   "averageRank": null,
+   "bestRank": null,
+   "worstRank": null,
+   "citationRate": 0,
+   "averageCitationRank": null
+  }
+ ],
+ "byPrompt": [
+  {
+   "prompt": "reddit api alternatives",
+   "targets": [
+    {
+     "name": "FetchLayer",
+     "mentionRate": 0,
+     "averageRank": null,
+     "citationRate": 0
+    },
+    {
+     "name": "Apify",
+     "mentionRate": 100,
+     "averageRank": null,
+     "citationRate": 0
+    }
+   ]
+  }
+ ],
+ "failedRuns": 0
+}

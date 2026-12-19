@@ -1,0 +1,60 @@
+{
+ "resultType": "instant-answer",
+ "requestedUrl": "https://duckduckgo.com/?q=python+programming+language",
+ "scrapedAt": "2026-09-15T19:47:52.225Z",
+ "transport": "duckduckgo",
+ "notes": [],
+ "query": "python programming language",
+ "found": true,
+ "type": "article",
+ "heading": "Python (programming language)",
+ "abstract": "Python is a high-level, general-purpose programming language that emphasizes code readability, simplicity, and ease-of-writing with the use of significant indentation, an extensive standard library, and garbage collection. Python supports multiple programming paradigms but with an emphasis on object-oriented programming and dynamic typing.",
+ "abstractSource": "Wikipedia",
+ "abstractUrl": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+ "imageUrl": "https://duckduckgo.com/i/4d83768732377cf3.png",
+ "answer": null,
+ "answerType": null,
+ "definition": null,
+ "definitionSource": null,
+ "definitionUrl": null,
+ "entity": "programming language",
+ "officialWebsite": "https://www.python.org/",
+ "infobox": [
+  {
+   "label": "Designed by",
+   "value": "Guido van Rossum"
+  },
+  {
+   "label": "Developer",
+   "value": "Python Software Foundation"
+  },
+  {
+   "label": "First appeared",
+   "value": "February 20, 1991"
+  }
+ ],
+ "results": [
+  {
+   "text": "Official site",
+   "url": "https://www.python.org/",
+   "iconUrl": "https://duckduckgo.com/i/python.org.ico",
+   "group": null
+  }
+ ],
+ "relatedTopics": [
+  {
+   "text": "Pydoc - Pydoc is the standard documentation module for the programming language Python.",
+   "url": "https://duckduckgo.com/Pydoc",
+   "iconUrl": null,
+   "group": null
+  },
+  {
+   "text": "NumPy - NumPy is a library for the Python programming language, adding support for large, multi-dimensional arrays and matrices.",
+   "url": "https://duckduckgo.com/NumPy",
+   "iconUrl": null,
+   "group": null
+  }
+ ],
+ "redirect": null,
+ "pagesScraped": 1
+}

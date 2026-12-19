@@ -1,0 +1,17 @@
+{
+ "kind": "company",
+ "domain": "hellofresh.com",
+ "reviewId": null,
+ "query": null,
+ "stars": [
+  1,
+  2
+ ],
+ "language": "en",
+ "dateWindow": "last3months",
+ "sort": null,
+ "verifiedOnly": null,
+ "repliedOnly": null,
+ "search": null,
+ "page": null
+}

@@ -1,0 +1,127 @@
+{
+ "requestedUrl": "https://www.temu.com/soft-plush-and-pointed-bottom-home-decor-orange-blue-retro-floral-pattern-all-match-decorative-style-suitable-for-various-home-decorations-can-be-used-as-living-room-carpet-sofa-carpet-door-mat-bedroom-carpet-kitchen-carpet-g-607033881415363.html",
+ "scrapedAt": "2026-09-12T22:19:15.558Z",
+ "transport": "temu",
+ "notes": [
+  "Only variants Temu prices individually are listed; the product may have more."
+ ],
+ "resultType": "product",
+ "market": {
+  "code": "US",
+  "regionId": 211,
+  "currency": "USD",
+  "language": "en"
+ },
+ "product": {
+  "goodsId": "607033881415363",
+  "title": "[Soft Plush And Pointed Bottom] Home Decor Orange Blue Retro Floral Pattern All-Match Decorative Style, Suitable for Various Home Decorations, Can Be Used As Living Room Carpet, Sofa Carpet, Door Mat, Bedroom Carpet, Kitchen Carpet",
+  "url": "https://www.temu.com/soft-plush-and-pointed-bottom-home-decor-orange-blue-retro-floral-pattern-all-match-decorative-style-suitable-for-various-home-decorations-can-be-used-as-living-room-carpet-sofa-carpet-door-mat-bedroom-carpet-kitchen-carpet-g-607033881415363.html",
+  "defaultSkuId": "117585735607558",
+  "price": {
+   "amount": 18.39,
+   "currency": "USD",
+   "display": "$18.39"
+  },
+  "originalPrice": {
+   "amount": 19.44,
+   "currency": "USD",
+   "display": null
+  },
+  "listPrice": {
+   "amount": 26.5,
+   "currency": "USD",
+   "display": "$26.50"
+  },
+  "discountPercent": 30,
+  "priceRange": {
+   "min": {
+    "amount": 19.44,
+    "currency": "USD",
+    "display": "$19.44"
+   },
+   "max": {
+    "amount": 76.58,
+    "currency": "USD",
+    "display": "$76.58"
+   }
+  },
+  "promotion": {
+   "name": "Big sale",
+   "endsAt": "2026-09-21T06:59:59.000Z"
+  },
+  "onSale": true,
+  "images": [
+   {
+    "url": "https://img.kwcdn.com/product/fancy/98112372-ebff-409f-8831-94e91c59b568.jpg",
+    "width": 1200,
+    "height": 1200
+   }
+  ],
+  "videoUrl": "https://goods-vod.kwcdn.com/goods-video/f0d40987805976a5d4f787b9516eaf0e3e746f2c.f30.mp4",
+  "properties": [
+   {
+    "name": "Material",
+    "value": "100% Polyester"
+   },
+   {
+    "name": "Backing Material",
+    "value": "Rubber"
+   },
+   {
+    "name": "Brand",
+    "value": "ADSUVAN"
+   }
+  ],
+  "categoryIds": [
+   "9711",
+   "12015",
+   "12351",
+   "12356"
+  ]
+ },
+ "variants": [
+  {
+   "skuId": "117585735607558",
+   "price": {
+    "amount": 18.39,
+    "currency": "USD",
+    "display": null
+   },
+   "discountPercent": 30,
+   "availability": "in_stock",
+   "attributes": {
+    "pattern": "Solid color"
+   },
+   "url": "https://www.temu.com/soft-plush-and-pointed-bottom-home-decor-orange-blue-retro-floral-pattern-all-match-decorative-style-suitable-for-various-home-decorations-can-be-used-as-living-room-carpet-sofa-carpet-door-mat-bedroom-carpet-kitchen-carpet-g-607033881415363.html?sku_id=117585735607558"
+  },
+  {
+   "skuId": "117585735640326",
+   "price": {
+    "amount": 28.99,
+    "currency": "USD",
+    "display": null
+   },
+   "discountPercent": 24,
+   "availability": "in_stock",
+   "attributes": {
+    "pattern": "Solid color"
+   },
+   "url": "https://www.temu.com/soft-plush-and-pointed-bottom-home-decor-orange-blue-retro-floral-pattern-all-match-decorative-style-suitable-for-various-home-decorations-can-be-used-as-living-room-carpet-sofa-carpet-door-mat-bedroom-carpet-kitchen-carpet-g-607033881415363.html?sku_id=117585735640326"
+  },
+  {
+   "skuId": "117585735587078",
+   "price": {
+    "amount": 36.53,
+    "currency": "USD",
+    "display": null
+   },
+   "discountPercent": 40,
+   "availability": "in_stock",
+   "attributes": {
+    "pattern": "Solid color"
+   },
+   "url": "https://www.temu.com/soft-plush-and-pointed-bottom-home-decor-orange-blue-retro-floral-pattern-all-match-decorative-style-suitable-for-various-home-decorations-can-be-used-as-living-room-carpet-sofa-carpet-door-mat-bedroom-carpet-kitchen-carpet-g-607033881415363.html?sku_id=117585735587078"
+  }
+ ],
+ "variantCount": 6
+}

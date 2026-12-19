@@ -1,0 +1,66 @@
+{
+ "keyword": "sourdough",
+ "transport": "instagram",
+ "notes": [
+  "Reels here are those Instagram currently lists as popular, from many accounts. They carry play counts, captions and media but no like counts, comment counts or posting dates; read a single post for those.",
+  "More results are available. Continue with nextCursor."
+ ],
+ "pagesFetched": 1,
+ "posts": [
+  {
+   "id": "3809847048594935553",
+   "shortcode": "DTfS7SMEk8B",
+   "url": "https://www.instagram.com/reel/DTfS7SMEk8B/",
+   "kind": "video",
+   "productType": null,
+   "caption": "Four seasons in one valley. Which month would you pick? 🏔️\n\n#travel #switzerland #nature",
+   "createdAt": null,
+   "likeCount": null,
+   "commentCount": null,
+   "playCount": 30214234,
+   "videoDuration": null,
+   "shareCount": null,
+   "repostCount": null,
+   "saveCount": null,
+   "countsHidden": null,
+   "width": null,
+   "height": null,
+   "altText": null,
+   "thumbnailUrl": "https://scontent.cdninstagram.com/v/t51.71878-15/...",
+   "assets": [
+    {
+     "kind": "video",
+     "url": "https://scontent.cdninstagram.com/o1/v/t2/f2/m86/...",
+     "width": null,
+     "height": null,
+     "downloadUrl": "https://api.fetchlayer.dev/instagram/media?url=..."
+    }
+   ],
+   "carousel": [],
+   "author": {
+    "id": "787132",
+    "username": "natgeo",
+    "fullName": null,
+    "profilePicUrl": "https://scontent.cdninstagram.com/v/t51.2885-19/...",
+    "verified": true,
+    "privateAccount": null,
+    "profileUrl": "https://www.instagram.com/natgeo/"
+   },
+   "coauthors": [],
+   "taggedUsers": [],
+   "location": null,
+   "hashtags": [
+    "travel",
+    "switzerland",
+    "nature"
+   ],
+   "mentions": [],
+   "topics": [],
+   "hasAudio": null,
+   "fieldsFrom": "listing"
+  }
+ ],
+ "postCount": 12,
+ "hasMore": true,
+ "nextCursor": "QVFEZ..."
+}

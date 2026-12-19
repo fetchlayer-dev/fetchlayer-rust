@@ -1,0 +1,17 @@
+{
+ "query": "ai note taking",
+ "productCount": 30,
+ "pagesScraped": 1,
+ "hasNextPage": true,
+ "notes": [],
+ "products": [
+  {
+   "slug": "granola",
+   "name": "Granola",
+   "tagline": "The AI notepad for people in back-to-back meetings",
+   "reviewsCount": 214,
+   "reviewsRating": 4.9,
+   "launchesCount": 3
+  }
+ ]
+}

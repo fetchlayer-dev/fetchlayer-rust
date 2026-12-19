@@ -1,0 +1,23 @@
+{
+ "resultType": "review-detail",
+ "reviewId": "6aacabb3d3f1adf0be67d112",
+ "notes": [],
+ "review": {
+  "rating": 1,
+  "title": "This is my first order",
+  "text": "I ordered the side dish of fresh asparagus and lemons…",
+  "language": "en",
+  "publishedAt": "2026-09-18T05:10:43.000Z",
+  "author": {
+   "displayName": "Sue Fernandez",
+   "countryCode": "US",
+   "reviewCount": 1
+  }
+ },
+ "company": {
+  "companyId": "50feb403000064000521268c",
+  "domain": "hellofresh.com",
+  "displayName": "HelloFresh US",
+  "profileUrl": "https://www.trustpilot.com/review/hellofresh.com"
+ }
+}

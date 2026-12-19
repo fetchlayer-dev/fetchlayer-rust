@@ -1,0 +1,21 @@
+{
+ "transport": "facebook-marketplace",
+ "notes": [],
+ "locationCount": 2,
+ "locations": [
+  {
+   "name": "San Francisco",
+   "slug": "sanfrancisco",
+   "country": "US",
+   "latitude": 37.7749,
+   "longitude": -122.4194
+  },
+  {
+   "name": "San Diego",
+   "slug": "sandiego",
+   "country": "US",
+   "latitude": 32.7157,
+   "longitude": -117.1611
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "transport": "bluesky",
+ "notes": [
+  "Bluesky returns a limited sample of a large thread in one read and offers no way to page further, so this list is incomplete.",
+  "Some replies the author hid or that Bluesky ranks low are not included.",
+  "Bluesky itself may leave out replies from accounts that ask to be shown only to people with a Bluesky account (seen on 2026-11-24); they are then not in this list."
+ ],
+ "excludedCount": 0,
+ "post": {
+  "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l",
+  "url": "https://bsky.app/profile/bsky.app/post/3l6oveex3ii2l",
+  "replyCount": 8778
+ },
+ "sort": "top",
+ "depth": 1,
+ "replyCount": 10,
+ "replies": [
+  {
+   "post": {
+    "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6ovfftinx2m",
+    "cid": "bafyreid5gnc6nuo4jcnjkp52xu66otq3qioorrrowzlqrnc6l7pupii2eq",
+    "url": "https://bsky.app/profile/bsky.app/post/3l6ovfftinx2m",
+    "author": {
+     "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+     "handle": "bsky.app",
+     "displayName": "Bluesky",
+     "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+     "url": "https://bsky.app/profile/bsky.app",
+     "isVerified": false,
+     "labels": [],
+     "loggedOutVisibility": "public",
+     "createdAt": "2023-04-12T04:53:57.057Z"
+    },
+    "text": "• Anyone can create and subscribe to feeds. There are 50k+ feeds here, like posts from mutuals, news, or cat photos!\n\nbsky.app/feeds\n\n• The Discover feed shows you posts that we think you'll like. Help us fine-tune it for you by using the \"Show more\" & \"Show less\" buttons in t…",
+    "entities": [
+     {
+      "type": "link",
+      "text": "bsky.app/feeds",
+      "url": "https://bsky.app/feeds"
+     }
+    ],
+    "tags": [],
+    "langs": [
+     "en"
+    ],
+    "createdAt": "2024-10-17T07:07:26.071Z",
+    "indexedAt": "2024-10-17T07:07:26.071Z",
+    "likeCount": 3245,
+    "replyCount": 61,
+    "repostCount": 283,
+    "quoteCount": 41,
+    "bookmarkCount": 10,
+    "media": [],
+    "linkCard": null,
+    "quotedPost": null,
+    "quotedUnavailable": null,
+    "replyTo": {
+     "parentUri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l",
+     "rootUri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+    },
+    "labels": [],
+    "loggedOutVisibility": "public"
+   },
+   "replies": [
+    {
+     "post": {
+      "uri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6ovgyi7ah2t",
+      "cid": "bafyreifvkmpdgo4cbarvbt6he56cjchz5y2bpszsftrdackoobsba2lgiq",
+      "url": "https://bsky.app/profile/bsky.app/post/3l6ovgyi7ah2t",
+      "author": {
+       "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+       "handle": "bsky.app",
+       "displayName": "Bluesky",
+       "avatarUrl": "https://cdn.bsky.app/img/avatar/plain/did:plc:z72i7hdynmk6r22z27h6tvur/bafkreihwihm6kpd6zuwhhlro75p5qks5qtrcu55jp3gddbfjsieiv7wuka",
+       "url": "https://bsky.app/profile/bsky.app",
+       "isVerified": false,
+       "labels": [],
+       "loggedOutVisibility": "public",
+       "createdAt": "2023-04-12T04:53:57.057Z"
+      },
+      "text": "• On Bluesky, you own your online identity. If you own a website, you can set that as your username. We highly recommend official organizations / brands to do this , it's one form of self-verification here!",
+      "entities": [],
+      "tags": [],
+      "langs": [
+       "en"
+      ],
+      "createdAt": "2024-10-17T07:08:19.185Z",
+      "indexedAt": "2024-10-17T07:08:19.185Z",
+      "likeCount": 3058,
+      "replyCount": 52,
+      "repostCount": 323,
+      "quoteCount": 83,
+      "bookmarkCount": 11,
+      "media": [],
+      "linkCard": {
+       "url": "https://bsky.social/about/blog/4-28-2023-domain-handle-tutorial",
+       "title": "How to set your domain as your handle - Bluesky",
+       "description": "Using a domain as your handle helps with account identity, verification, and portability. Here's how to set your domain as your handle.",
+       "imageUrl": null
+      },
+      "quotedPost": null,
+      "quotedUnavailable": null,
+      "replyTo": {
+       "parentUri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6ovfftinx2m",
+       "rootUri": "at://did:plc:z72i7hdynmk6r22z27h6tvur/app.bsky.feed.post/3l6oveex3ii2l"
+      },
+      "labels": [],
+      "loggedOutVisibility": "public"
+     },
+     "replies": [],
+     "moreReplies": true
+    }
+   ],
+   "moreReplies": true
+  }
+ ],
+ "nextCursor": null,
+ "hasMore": true
+}

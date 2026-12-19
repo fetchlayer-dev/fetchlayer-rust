@@ -1,0 +1,36 @@
+{
+ "resultType": "news",
+ "requestedUrl": "https://www.bing.com/news/search?q=openai&mkt=en-US&setlang=en&cc=US&adlt=moderate",
+ "scrapedAt": "2026-09-15T21:19:33.425Z",
+ "transport": "bing",
+ "notes": [],
+ "query": "openai",
+ "market": "en-US",
+ "country": "US",
+ "language": "en",
+ "safeSearch": "moderate",
+ "timeRange": "any",
+ "articles": [
+  {
+   "position": 1,
+   "title": "OpenAI backs measure that would require independent audits of AI models",
+   "url": "https://www.msn.com/en-us/news/other/openai-backs-measure-that-would-require-independent-audits-of-ai-models/ar-AA2chjVF?ocid=BingNewsVerp",
+   "source": "CBS News on MSN",
+   "snippet": "Top OpenAI executive endorses plan that would require AI companies to submit their technology to third-party reviews to ...",
+   "age": "39m",
+   "imageUrl": "https://www.bing.com/th?id=ONUT.kj0_npu1nPRM_vl89QQ1vQ&pid=News&w=234&h=132&c=14&rs=2&qlt=90"
+  },
+  {
+   "position": 2,
+   "title": "OpenAI backs bipartisan House plan for third-party safety assessments",
+   "url": "https://www.politico.com/news/2026/09/15/openai-backs-bipartisan-house-plan-for-third-party-safety-assessments-01076588",
+   "source": "Politico",
+   "snippet": "The leading AI lab endorses a bipartisan proposal that would require top AI companies to work with independent safety ...",
+   "age": "7h",
+   "imageUrl": "https://www.bing.com/th?id=ONUT.3O38yP46gyTVZtb9Rem78w&pid=News&w=234&h=132&c=14&rs=2&qlt=90"
+  }
+ ],
+ "articleCount": 10,
+ "pagesScraped": 1,
+ "hasMore": true
+}

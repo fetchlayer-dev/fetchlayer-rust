@@ -1,0 +1,76 @@
+{
+ "transport": "facebook-marketplace",
+ "notes": [],
+ "listing": {
+  "id": "1000000000000002",
+  "url": "https://www.facebook.com/marketplace/item/1000000000000002/",
+  "kind": "vehicle",
+  "title": "2016 Example Sedan LE",
+  "description": "Example description.",
+  "price": {
+   "amount": 7500,
+   "currency": "USD",
+   "formatted": "$7,500"
+  },
+  "originalPrice": null,
+  "condition": null,
+  "attributes": [],
+  "photos": [
+   {
+    "url": "https://scontent.xx.fbcdn.net/v/…/example.jpg",
+    "width": null,
+    "height": null,
+    "caption": null
+   }
+  ],
+  "location": {
+   "city": "Los Angeles",
+   "state": "CA",
+   "postalCode": null,
+   "latitude": 34.05,
+   "longitude": -118.24,
+   "displayName": "Los Angeles, CA"
+  },
+  "postedAt": "2026-11-24T09:15:00.000Z",
+  "category": {
+   "id": "807311116002614",
+   "slug": "vehicles",
+   "name": "Vehicles"
+  },
+  "status": "available",
+  "delivery": {
+   "pickup": true,
+   "shipping": false,
+   "publicMeetup": true,
+   "doorPickup": false
+  },
+  "shippingPrice": null,
+  "seller": {
+   "name": "Example Motors",
+   "id": "example-id"
+  },
+  "vehicle": {
+   "make": "Example",
+   "model": "Sedan",
+   "trim": "LE",
+   "year": 2016,
+   "mileage": {
+    "value": 98000,
+    "unit": "miles"
+   },
+   "transmission": "automatic",
+   "fuelType": "gasoline",
+   "exteriorColor": "silver",
+   "interiorColor": "black",
+   "vin": null,
+   "owners": null,
+   "titleStatus": "clean",
+   "paidOff": null,
+   "sellerType": "dealer",
+   "dealerName": "Example Motors",
+   "features": [],
+   "fuelEconomy": null
+  },
+  "property": null
+ }
+}

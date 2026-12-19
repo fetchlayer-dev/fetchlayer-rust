@@ -1,0 +1,49 @@
+{
+ "entityType": "youtube-video",
+ "videoId": "dQw4w9WgXcQ",
+ "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+ "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)",
+ "keywords": [
+  "rick astley",
+  "Never Gonna Give You Up",
+  "nggyu"
+ ],
+ "category": "Music",
+ "channel": {
+  "id": "UCuAXFkgsw1L7xaCfnd5JJOw",
+  "name": "Rick Astley",
+  "handle": "@RickAstleyYT",
+  "url": "https://www.youtube.com/channel/UCuAXFkgsw1L7xaCfnd5JJOw"
+ },
+ "viewCount": 1828910987,
+ "likeCount": 19491707,
+ "commentCount": 2460215,
+ "publishedAt": "2009-10-24T23:57:33-07:00",
+ "uploadedAt": "2009-10-24T23:57:33-07:00",
+ "durationSeconds": 213,
+ "thumbnails": [
+  {
+   "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
+   "width": 168,
+   "height": 94
+  }
+ ],
+ "availability": {
+  "visibility": "public",
+  "isAgeRestricted": false,
+  "isMembersOnly": false,
+  "isFamilySafe": true,
+  "isRegionRestricted": false,
+  "availableCountries": [
+   "US",
+   "GB"
+  ],
+  "isLiveContent": false,
+  "isLiveNow": false,
+  "isUpcoming": false,
+  "commentsVisible": true,
+  "ratingsEnabled": true
+ },
+ "live": null,
+ "notes": []
+}

@@ -1,0 +1,27 @@
+{
+ "listingType": "search",
+ "query": "developer tools",
+ "sort": "top",
+ "time": "week",
+ "subredditFilter": "webdev",
+ "items": [
+  {
+   "id": "1wi3mi5",
+   "title": "Is vibe coding creating a hidden technical debt crisis?",
+   "subreddit": "webdev",
+   "author": "powleads",
+   "score": 3241,
+   "commentCount": 418,
+   "url": "https://www.reddit.com/r/webdev/comments/1wi3mi5/",
+   "createdAt": "2026-08-13T03:00:00.000Z",
+   "nsfw": false,
+   "spoiler": false,
+   "locked": false,
+   "stickied": false
+  }
+ ],
+ "itemCount": 1,
+ "pagesRequested": 1,
+ "pagesScraped": 1,
+ "transport": "reddit"
+}

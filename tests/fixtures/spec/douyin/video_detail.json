@@ -1,0 +1,53 @@
+{
+ "transport": "douyin",
+ "fetchedAt": "2026-10-15T15:54:02.000Z",
+ "notes": [
+  "Douyin does not publish play counts, so stats.plays is always null."
+ ],
+ "video": {
+  "id": "7665908051974704410",
+  "url": "https://www.douyin.com/video/7665908051974704410",
+  "kind": "video",
+  "description": "1-8合集《这是我的世界》第一季|异世界篇 …",
+  "createdAt": "2026-07-24T01:58:31.000Z",
+  "createTime": 1784858311,
+  "durationMs": 2574891,
+  "hashtags": [
+   {
+    "name": "这是我的世界",
+    "id": "1587906243760205"
+   }
+  ],
+  "stats": {
+   "likes": 356766,
+   "comments": 6899,
+   "shares": 90087,
+   "saves": 176104,
+   "plays": null
+  },
+  "author": {
+   "uid": "593384953094045",
+   "secUid": "MS4wLjABAAAAYOEVkUXnngwqKUvaFEGdZWxDxUD6cEbk7zYTJGMrqPA",
+   "uniqueId": "Mom2024017",
+   "nickname": "林杉导演AIGC",
+   "followerCount": 397848,
+   "verification": null,
+   "profileUrl": "https://www.douyin.com/user/MS4wLjABAAAAYOEVkUXnngwqKUvaFEGdZWxDxUD6cEbk7zYTJGMrqPA"
+  },
+  "music": {
+   "id": "7665909117738830598",
+   "title": "@林杉导演AIGC创作的原声",
+   "author": "林杉导演AIGC"
+  },
+  "width": 2208,
+  "height": 936,
+  "imageUrls": [],
+  "isAd": false,
+  "pinned": false,
+  "collection": {
+   "id": "7640462496620349491",
+   "name": "原创AI《这是我的世界》第一季|异世界篇",
+   "episode": 11
+  }
+ }
+}

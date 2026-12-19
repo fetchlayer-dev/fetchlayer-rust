@@ -1,0 +1,50 @@
+{
+ "transport": "threads",
+ "notes": [],
+ "post": {
+  "id": "4035505062717562973",
+  "code": "DgA_nk4kiBd",
+  "url": "https://www.threads.com/t/DgA_nk4kiBd"
+ },
+ "sort": "top",
+ "replyCount": 3,
+ "replies": [
+  {
+   "post": {
+    "id": "4035520738811282207",
+    "code": "DgBDLsYkYMf",
+    "url": "https://www.threads.com/@behn7m/post/DgBDLsYkYMf",
+    "author": {
+     "id": "63050397774",
+     "username": "behn7m",
+     "fullName": "به نام",
+     "isVerified": false,
+     "isPrivate": false,
+     "profilePicUrl": "https://scontent-lax3-2.cdninstagram.com/v/t51.82787-19/910055162_17996926815101775_6693512329989776…",
+     "url": "https://www.threads.com/@behn7m"
+    },
+    "text": "▓▓▓",
+    "entities": [],
+    "createdAt": "2026-11-21T20:06:21.000Z",
+    "likeCount": 2356,
+    "replyCount": 2,
+    "repostCount": 0,
+    "quoteCount": 0,
+    "shareCount": 1,
+    "mediaType": "text",
+    "media": [],
+    "linkPreview": null,
+    "topic": null,
+    "isReply": true,
+    "replyToUsername": "zuck",
+    "isPinned": false,
+    "quotedPost": null,
+    "repostedPost": null
+   },
+   "replies": [],
+   "moreReplies": true
+  }
+ ],
+ "nextCursor": null,
+ "hasMore": false
+}

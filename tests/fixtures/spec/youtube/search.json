@@ -1,0 +1,62 @@
+{
+ "entityType": "youtube-search",
+ "query": "sourdough bread",
+ "filters": {
+  "type": "video"
+ },
+ "country": "US",
+ "language": "en",
+ "correction": null,
+ "estimatedTotal": 1200000,
+ "items": [
+  {
+   "type": "video",
+   "id": "dQw4w9WgXcQ",
+   "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+   "title": "Example video title",
+   "thumbnails": [
+    {
+     "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
+     "width": 480,
+     "height": 360
+    }
+   ],
+   "badges": [
+    "4K"
+   ],
+   "channel": {
+    "id": "UCuAXFkgsw1L7xaCfnd5JJOw",
+    "name": "Example channel",
+    "handle": "@example",
+    "url": "https://www.youtube.com/@example",
+    "isVerified": false
+   },
+   "collaborators": [],
+   "description": "Example description snippet.",
+   "publishedText": "5 days ago",
+   "publishedAtEstimated": "2026-11-20T00:00:00.000Z",
+   "publishedAtPrecision": "day",
+   "scheduledStartAt": null,
+   "isUpcoming": false,
+   "durationSeconds": 754,
+   "durationText": "12:34",
+   "viewCount": 48211,
+   "viewCountText": "48,211 views",
+   "viewCountIsRounded": false,
+   "isLive": false,
+   "liveViewerCount": null,
+   "isShort": false,
+   "subscriberCount": null,
+   "subscriberCountText": null,
+   "playlistKind": null,
+   "itemCount": null,
+   "itemCountText": null
+  }
+ ],
+ "itemCount": 20,
+ "pagesFetched": 1,
+ "hasMore": true,
+ "nextCursor": "eyJ2IjoxLCJx…",
+ "notes": [],
+ "scrapedAt": "2026-11-25T12:00:00.000Z"
+}

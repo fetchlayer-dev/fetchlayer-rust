@@ -1,0 +1,23 @@
+{
+ "listingType": "comment-permalink",
+ "commentId": "k45nozy",
+ "postId": "173viwj",
+ "postTitle": "[META] The future of r/programming",
+ "focalCommentFound": true,
+ "focalComment": {
+  "id": "k45nozy",
+  "author": "DrunkensteinsMonster",
+  "bodyText": "Biggest issues I see are the blogspam and the ads masquerading as tech blog posts…",
+  "score": 200,
+  "createdAt": "2023-10-09T17:26:25.760Z",
+  "depth": 0,
+  "collapsed": false,
+  "stickied": false,
+  "children": []
+ },
+ "ancestorComments": [],
+ "replyCount": 0,
+ "commentPagesRequested": 1,
+ "commentPagesScraped": 1,
+ "transport": "reddit"
+}

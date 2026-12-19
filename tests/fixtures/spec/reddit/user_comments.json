@@ -1,0 +1,21 @@
+{
+ "listingType": "user-comments",
+ "username": "spez",
+ "items": [
+  {
+   "id": "xyz",
+   "bodyText": "Thanks for the feedback!",
+   "subreddit": "reddit",
+   "score": 250,
+   "parentPostTitle": "Announcing new features",
+   "permalink": "https://www.reddit.com/r/reddit/comments/abc/comment/xyz/",
+   "createdAt": "2026-08-13T03:00:00.000Z",
+   "stickied": false
+  }
+ ],
+ "itemCount": 1,
+ "nextPageUrl": "https://api.fetchlayer.dev/reddit/user-comments?after=t1_xyz",
+ "pagesRequested": 1,
+ "pagesScraped": 1,
+ "transport": "reddit"
+}

@@ -1,0 +1,39 @@
+{
+ "listingType": "twitter-tweet-replies",
+ "tweetId": "2113776971603689874",
+ "itemCount": 1,
+ "nextCursor": "PAAAAPAtPDwhGVxL",
+ "replies": [
+  {
+   "id": "2113779102938471820",
+   "conversationId": "2113776971603689874",
+   "createdAt": "Fri Oct 23 23:46:24 +0000 2026",
+   "text": "@NASA Go Artemis! 🚀",
+   "lang": "en",
+   "source": null,
+   "inReplyToStatusId": "2113776971603689874",
+   "inReplyToUserId": "11348282",
+   "url": "https://x.com/spacefan/status/2113779102938471820",
+   "author": {
+    "id": "1520000000000000000",
+    "name": "Space Fan",
+    "handle": "spacefan",
+    "description": null,
+    "followersCount": 312,
+    "followingCount": 280,
+    "verified": false
+   },
+   "counts": {
+    "replies": 0,
+    "reposts": 0,
+    "likes": 12,
+    "quotes": 0,
+    "bookmarks": 0,
+    "views": 840
+   },
+   "media": []
+  }
+ ],
+ "scrapedAt": "2026-10-25T19:12:40.000Z",
+ "transport": "twitter"
+}

@@ -1,0 +1,36 @@
+{
+ "resultType": "product-details",
+ "priceBasis": "anonymous_new_shopper",
+ "market": {
+  "shipTo": "US",
+  "currency": "USD",
+  "language": "en_US"
+ },
+ "notes": [],
+ "product": {
+  "productId": "1005009494458560",
+  "title": "AJAZZ NK61 Wired Gaming Mechanical Keyboard 60% RGB Hot-Swappable 61 Keys Red Switch Mini Keyboard for Gamer PC",
+  "url": "https://www.aliexpress.com/item/1005009494458560.html",
+  "available": true,
+  "categoryId": "70802",
+  "price": {
+   "amount": 16.33,
+   "currency": "USD",
+   "formatted": "US $16.33"
+  },
+  "originalPrice": {
+   "amount": 41.14,
+   "currency": "USD",
+   "formatted": "US $41.14"
+  },
+  "discountPercent": 60,
+  "rating": 4.7,
+  "reviewCount": 2708,
+  "soldText": "10,000+ sold",
+  "variantProperties": [],
+  "variants": [],
+  "store": {},
+  "specifications": [],
+  "shipping": {}
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "modelId": "412809",
+ "notes": [],
+ "model": {
+  "title": "Macbook cable savior / protect / saver",
+  "license": "BY-SA",
+  "allowsRemixing": true,
+  "fileCount": 3,
+  "printProfileCount": 2,
+  "printProfiles": [
+   {
+    "title": "0.4mm nozzle, 0.2mm layer, 6 walls, 25% infill",
+    "printerModel": "Bambu Lab P1S",
+    "printTimeSeconds": 9420,
+    "filamentGrams": 61.4,
+    "ratingScore": 4.8
+   }
+  ]
+ }
+}

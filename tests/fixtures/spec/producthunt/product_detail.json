@@ -1,0 +1,19 @@
+{
+ "product": {
+  "slug": "notion",
+  "name": "Notion",
+  "tagline": "The all-in-one workspace",
+  "reviewsRating": 4.8,
+  "launchesCount": 12
+ },
+ "launch": {
+  "name": "Notion 3.0",
+  "upvotes": 2841,
+  "commentsCount": 312,
+  "launchedAt": "2026-08-19",
+  "dailyRank": 1,
+  "launchNumber": 12
+ },
+ "launchCount": 12,
+ "notes": []
+}

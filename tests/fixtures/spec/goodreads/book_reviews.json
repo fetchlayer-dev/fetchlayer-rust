@@ -1,0 +1,50 @@
+{
+ "transport": "goodreads",
+ "notes": [],
+ "book": {
+  "id": 5907,
+  "workId": 1540236,
+  "title": "The Hobbit, or There and Back Again",
+  "url": "https://www.goodreads.com/book/show/5907.The_Hobbit_or_There_and_Back_Again"
+ },
+ "scope": "all_editions",
+ "sort": "popular",
+ "filters": {
+  "rating": null,
+  "language": null,
+  "search": null
+ },
+ "totalCount": 95956,
+ "reviewCount": 5,
+ "reviews": [
+  {
+   "id": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.K57x5TdipsgcUAYo53Udhg",
+   "url": "https://www.goodreads.com/review/show/36953286",
+   "rating": 5,
+   "text": "In a hole in the ground there lived a hobbit.\n\nBooks exist in time and place and our experience of them is affected by the specific time and place in which we encounter them. Sometimes an uplifting or inspiring book can…",
+   "textHtml": "<blockquote>\n  <b>In a hole in the ground there lived a hobbit.</b>\n</blockquote>Books exist in time and place and our experience of them is affected by the specific time and place in which we encounter them. Sometimes a…",
+   "createdAt": "2008-11-05T15:18:37.000Z",
+   "updatedAt": "2026-10-23T05:36:45.147Z",
+   "hasSpoilers": false,
+   "likes": 927,
+   "comments": 155,
+   "shelf": "read",
+   "tags": [
+    "all-time-favorites-fiction"
+   ],
+   "preReleaseSource": null,
+   "reviewer": {
+    "id": 1526851,
+    "name": "Will Byrnes",
+    "url": "https://www.goodreads.com/user/show/1526851-will-byrnes",
+    "imageUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/users/1291462190i/1526851._UX200_CR0,50,200,200_.jpg",
+    "isAuthor": false,
+    "reviewCount": 1373,
+    "followers": 121527
+   }
+  }
+ ],
+ "nextCursor": "NDc0MDIsMTI5MTU4NTUwNzAwMA",
+ "hasNextPage": true,
+ "pagesScraped": 1
+}

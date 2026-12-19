@@ -1,0 +1,65 @@
+{
+ "resultType": "price-check",
+ "transport": "ebay",
+ "notes": [
+  "Prices are in US dollars as eBay shows them to a US buyer; a listing priced in another currency is converted at eBay's current rate. Use mode exact for each listing's own currency, availability and the quantity available."
+ ],
+ "mode": "fast",
+ "items": [
+  {
+   "itemId": "334140575100",
+   "url": "https://www.ebay.com/itm/334140575100",
+   "status": "active",
+   "price": {
+    "amount": 11.99,
+    "currency": "USD"
+   },
+   "priceMax": null,
+   "listingPrice": null,
+   "buyingFormat": "fixed_price",
+   "bidCount": null,
+   "availability": null,
+   "quantityAvailable": null,
+   "shippingCost": null,
+   "freeShipping": true
+  },
+  {
+   "itemId": "326634081605",
+   "url": "https://www.ebay.com/itm/326634081605",
+   "status": "active",
+   "price": {
+    "amount": 16.99,
+    "currency": "USD"
+   },
+   "priceMax": null,
+   "listingPrice": null,
+   "buyingFormat": "fixed_price",
+   "bidCount": null,
+   "availability": null,
+   "quantityAvailable": null,
+   "shippingCost": null,
+   "freeShipping": true
+  },
+  {
+   "itemId": "335571739480",
+   "url": "https://www.ebay.com/itm/335571739480",
+   "status": "active",
+   "price": {
+    "amount": 35.99,
+    "currency": "USD"
+   },
+   "priceMax": null,
+   "listingPrice": null,
+   "buyingFormat": "fixed_price",
+   "bidCount": null,
+   "availability": null,
+   "quantityAvailable": null,
+   "shippingCost": null,
+   "freeShipping": true
+  }
+ ],
+ "itemCount": 3,
+ "activeCount": 3,
+ "endedCount": 0,
+ "notFoundCount": 0
+}

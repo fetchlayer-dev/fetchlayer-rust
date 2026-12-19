@@ -1,0 +1,58 @@
+{
+ "transport": "facebook-marketplace",
+ "notes": [],
+ "search": {
+  "query": "road bike",
+  "category": null,
+  "latitude": 51.5072,
+  "longitude": -0.1276,
+  "radiusKm": 65
+ },
+ "listingCount": 24,
+ "listings": [
+  {
+   "id": "1000000000000001",
+   "url": "https://www.facebook.com/marketplace/item/1000000000000001/",
+   "title": "Example road bike, 54 cm frame",
+   "price": {
+    "amount": 250,
+    "currency": "GBP",
+    "formatted": "£250"
+   },
+   "originalPrice": null,
+   "priceRange": null,
+   "photo": {
+    "url": "https://scontent.xx.fbcdn.net/v/…/example.jpg",
+    "width": null,
+    "height": null,
+    "caption": null
+   },
+   "hasVideo": false,
+   "location": {
+    "city": "London",
+    "state": "England",
+    "postalCode": null,
+    "latitude": null,
+    "longitude": null,
+    "displayName": "London, United Kingdom"
+   },
+   "postedAt": "2026-11-24T09:15:00.000Z",
+   "categoryId": "1658310421102081",
+   "status": "available",
+   "delivery": {
+    "pickup": true,
+    "shipping": false,
+    "publicMeetup": true,
+    "doorPickup": false
+   },
+   "seller": {
+    "name": "Example Seller",
+    "id": "example-id"
+   },
+   "subtitles": [],
+   "photos": null
+  }
+ ],
+ "hasMore": true,
+ "nextCursor": "z.eJyrVkrOzytJzSvRS…"
+}

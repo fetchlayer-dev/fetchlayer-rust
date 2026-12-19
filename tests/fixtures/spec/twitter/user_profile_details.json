@@ -1,0 +1,30 @@
+{
+ "entityType": "twitter-user-profile-details",
+ "profile": {
+  "id": "11348282",
+  "name": "NASA",
+  "handle": "NASA",
+  "description": "Making the seemingly impossible, possible. ✨",
+  "location": "Pale Blue Dot",
+  "followersCount": 92312272,
+  "followingCount": 115,
+  "tweetsCount": 74455,
+  "mediaCount": 28207,
+  "verified": true,
+  "avatarUrl": "https://pbs.twimg.com/profile_images/1321163587679784960/0ZxKlEKB_normal.jpg",
+  "bannerUrl": "https://pbs.twimg.com/profile_banners/11348282/1788992290",
+  "createdAt": "Wed Dec 19 20:20:32 +0000 2007",
+  "favoritesCount": 17049,
+  "listedCount": null,
+  "pinnedTweetIds": [],
+  "profileLabel": null,
+  "verification": {
+   "blue": true,
+   "verified": false,
+   "identityVerified": false,
+   "reason": "This account is verified because it is a government or multilateral organization account."
+  }
+ },
+ "scrapedAt": "2026-10-25T19:14:00.000Z",
+ "transport": "twitter"
+}

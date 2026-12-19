@@ -1,0 +1,42 @@
+{
+ "resultType": "videos",
+ "requestedUrl": "https://duckduckgo.com/?q=bun+javascript+runtime&kl=us-en&kp=-1&ia=videos&iax=videos",
+ "scrapedAt": "2026-09-15T19:47:53.729Z",
+ "transport": "duckduckgo",
+ "notes": [],
+ "query": "bun javascript runtime",
+ "region": "us-en",
+ "safeSearch": "moderate",
+ "timeRange": "any",
+ "videos": [
+  {
+   "position": 1,
+   "title": "Bun Tutorial - JavaScript Runtime (Node.js Alternative) [Full Course]",
+   "url": "https://www.youtube.com/watch?v=eTB0UCDnMQo",
+   "description": "Welcome this Bun crash course. Bun is a cutting-edge toolkit designed to supercharge your JavaScript and TypeScript applications.",
+   "duration": "1:07:54",
+   "publisher": "YouTube",
+   "uploader": "freeCodeCamp.org",
+   "publishedAt": "2023-10-12T13:51:09",
+   "viewCount": 92615,
+   "thumbnailUrl": "https://tse2.mm.bing.net/th/id/OVP.4UTPQsVjf3bNLNZ_9I6IIAHgFo?pid=Api",
+   "embedUrl": "https://www.youtube.com/embed/eTB0UCDnMQo?autoplay=1"
+  },
+  {
+   "position": 2,
+   "title": "Bun Crash Course | JavaScript Runtime, Bundler & Transpiler",
+   "url": "https://www.youtube.com/watch?v=U4JVw8K19uY",
+   "description": "In this crash course, we will look at the Bun.js JavaScript runtime/bundler/toolkit.",
+   "duration": "40:19",
+   "publisher": "YouTube",
+   "uploader": "Traversy Media",
+   "publishedAt": "2023-09-18T12:52:41",
+   "viewCount": 82976,
+   "thumbnailUrl": "https://tse1.mm.bing.net/th/id/OVP.7LRij__maH4zQlFKGbcsWQHgFo?pid=Api",
+   "embedUrl": "https://www.youtube.com/embed/U4JVw8K19uY?autoplay=1"
+  }
+ ],
+ "videoCount": 10,
+ "pagesScraped": 1,
+ "hasMore": true
+}

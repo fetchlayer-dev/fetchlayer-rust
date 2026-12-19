@@ -1,0 +1,23 @@
+{
+ "listingType": "popular",
+ "items": [
+  {
+   "id": "xyz",
+   "title": "Trending post",
+   "subreddit": "popular",
+   "author": "user123",
+   "score": 10000,
+   "commentCount": 2000,
+   "permalink": "https://www.reddit.com/r/popular/comments/xyz/",
+   "createdAt": "2026-08-13T03:00:00.000Z",
+   "nsfw": false,
+   "spoiler": false,
+   "locked": false,
+   "stickied": false
+  }
+ ],
+ "itemCount": 1,
+ "pagesRequested": 1,
+ "pagesScraped": 1,
+ "transport": "reddit"
+}

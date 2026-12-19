@@ -1,0 +1,67 @@
+{
+ "transport": "booking",
+ "notes": [
+  "These are 26 of the 2403 properties the source reports for this search. Continue with nextCursor."
+ ],
+ "pagesFetched": 1,
+ "destination": "Lisbon, Portugal",
+ "hotelCount": 26,
+ "resultsTotal": 2403,
+ "hasMore": true,
+ "nextCursor": "bk1.Zm9vYmFy",
+ "checkIn": "2027-01-18",
+ "checkOut": "2027-01-21",
+ "adults": 2,
+ "children": 0,
+ "roomsRequested": 1,
+ "hotels": [
+  {
+   "id": "pt/chiado-meets-bairro-apartment",
+   "url": "https://www.booking.com/hotel/pt/chiado-meets-bairro-apartment.html",
+   "name": "Chiado Meets Bairro Apartment",
+   "address": "Rua da Rosa 60 1 Floor",
+   "city": "Lisboa",
+   "countryCode": "pt",
+   "coordinates": {
+    "latitude": 38.7120426,
+    "longitude": -9.1452802
+   },
+   "starRating": {
+    "value": 3,
+    "scheme": "TILES"
+   },
+   "reviewScore": {
+    "average": 7.9,
+    "count": 17,
+    "label": "Good"
+   },
+   "badges": [
+    "Limited-time Deal"
+   ],
+   "photos": [
+    "https://cf.bstatic.com/xdata/images/hotel/square600/689982408.webp?k=000258df15bd9b9f89f40f679e6e2b3c263b555db2c0533a18bac6ac1362e50e&o="
+   ],
+   "price": {
+    "amount": 642.75,
+    "currency": "EUR"
+   },
+   "roomOptions": [
+    {
+     "roomId": "1425667101",
+     "occupancy": 2,
+     "price": {
+      "amount": 642.75,
+      "currency": "EUR"
+     },
+     "originalPrice": {
+      "amount": 642.75,
+      "currency": "EUR"
+     },
+     "freeCancellationUntil": null,
+     "mealPlan": null,
+     "hasCrib": false
+    }
+   ]
+  }
+ ]
+}

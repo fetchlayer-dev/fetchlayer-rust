@@ -1,0 +1,19 @@
+{
+ "listingType": "comment-search",
+ "items": [
+  {
+   "id": "xyz123",
+   "bodyText": "MCP has been a game changer for my workflow.",
+   "subreddit": "programming",
+   "author": "devuser",
+   "score": 342,
+   "permalink": "https://www.reddit.com/r/programming/comments/.../comment/...",
+   "createdAt": "2026-08-13T03:00:00.000Z",
+   "stickied": false
+  }
+ ],
+ "itemCount": 1,
+ "pagesRequested": 1,
+ "pagesScraped": 1,
+ "transport": "reddit"
+}

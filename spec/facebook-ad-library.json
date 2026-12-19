@@ -1,0 +1,4633 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Facebook Ad Library API",
+  "version": "1.0.0",
+  "description": "Public Facebook and Instagram ads, creative files, advertisers and EU transparency data exposed through FetchLayer."
+ },
+ "servers": [
+  {
+   "url": "https://api.fetchlayer.dev/facebook-ad-library"
+  }
+ ],
+ "security": [
+  {
+   "BearerAuth": []
+  }
+ ],
+ "tags": [
+  {
+   "name": "ads",
+   "description": "Ad search and retrieval"
+  },
+  {
+   "name": "advertisers",
+   "description": "Advertiser lookup and profiles"
+  },
+  {
+   "name": "media",
+   "description": "Ad creative files"
+  },
+  {
+   "name": "utility",
+   "description": "Input helpers"
+  }
+ ],
+ "paths": {
+  "/search-ads": {
+   "post": {
+    "operationId": "search-ads",
+    "summary": "Search ads by keyword",
+    "description": "Public Facebook and Instagram ads matching a keyword or phrase, filtered by country, status, media type, platform, language and impression date. Up to 30 ads a page, with Facebook’s estimated total and a cursor to continue.",
+    "tags": [
+     "ads"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SearchAdsRequest"
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "query": "project management software",
+          "country": "US",
+          "activeStatus": "active",
+          "mediaType": "video",
+          "limit": 30
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful result.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdSearchResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid request body, including an unrecognized field",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Unexpected server error",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Facebook returned a response that could not be used",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Temporarily unavailable, or the request's own timeoutMs ran out before there was anything to return; retry the request",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Timeout-Source": {
+        "description": "`caller` when this 503 is because the request's own timeoutMs ran out; absent otherwise",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/advertiser-ads": {
+   "post": {
+    "operationId": "advertiser-ads",
+    "summary": "Get every ad one advertiser runs",
+    "description": "Every ad one advertiser is running, from a page id, an Ad Library URL, a facebook.com page URL, a handle or the page’s exact name, with the same filters as a keyword search. Up to 30 ads a page. Every ad returned names this advertiser as advertiser, sponsor or a partnership account; any that does not is left out and listed in notes, and if none does the request is a 404. An advertiser with no ads matching your filters is an empty list. An advertiser whose ads Facebook keeps out of the public Ad Library is a 200 with its pageName, an empty list, adsComplete false and adsUnavailableReason {\"code\": \"not-public\", \"retryable\": false}: final (asking again will not show its ads) and not billed. A made-up or deleted advertiser is still a 404.",
+    "tags": [
+     "ads"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdvertiserAdsRequest"
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "advertiser": "https://www.facebook.com/ads/library/?view_all_page_id=15087023444",
+          "activeStatus": "active",
+          "pages": 3
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful result.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdvertiserAdsResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid request body, including an unrecognized field",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No advertiser found for the supplied name",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Unexpected server error",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Facebook returned a response that could not be used",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Temporarily unavailable, or the request's own timeoutMs ran out before there was anything to return; retry the request",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Timeout-Source": {
+        "description": "`caller` when this 503 is because the request's own timeoutMs ran out; absent otherwise",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/search-advertisers": {
+   "post": {
+    "operationId": "search-advertisers",
+    "summary": "Find advertisers by name",
+    "description": "Advertisers matching a brand or page name, with page id, alias, category, verification, ad count and follower count — the page id is what the advertiser routes take. includeProfiles fills in details the search alone leaves empty.",
+    "tags": [
+     "advertisers"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SearchAdvertisersRequest"
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "query": "Nike",
+          "country": "US",
+          "limit": 10
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful result.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdvertiserSearchResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid request body, including an unrecognized field",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Unexpected server error",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Facebook returned a response that could not be used",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Temporarily unavailable, or the request's own timeoutMs ran out before there was anything to return; retry the request",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Timeout-Source": {
+        "description": "`caller` when this 503 is because the request's own timeoutMs ran out; absent otherwise",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/advertiser-profile": {
+   "post": {
+    "operationId": "advertiser-profile",
+    "summary": "Get an advertiser's profile",
+    "description": "An advertiser's public Ad Library profile: page name and alias, category, verification, follower count, linked Instagram account and its followers, about text, and political spend by disclaimer.",
+    "tags": [
+     "advertisers"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdvertiserProfileRequest"
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "advertiser": "15087023444"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful result.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdvertiserProfileResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid request body, including an unrecognized field",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "The advertiser has no public Ad Library ads",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Unexpected server error",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Facebook returned a response that could not be used",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Temporarily unavailable, or the request's own timeoutMs ran out before there was anything to return; retry the request",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Timeout-Source": {
+        "description": "`caller` when this 503 is because the request's own timeoutMs ran out; absent otherwise",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ad-detail": {
+   "post": {
+    "operationId": "ad-detail",
+    "summary": "Get one ad in full",
+    "description": "One ad in full: copy, call to action, destination, every creative version in its ad group, the advertiser profile, and EU transparency reach broken down by country, age and gender.",
+    "tags": [
+     "ads"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdDetailRequest"
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "ad": "1702938977100376",
+          "includeVariations": true
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful result.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdDetailResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid request body, including an unrecognized field",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "The ad is not in the public Ad Library",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Unexpected server error",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Facebook returned a response that could not be used",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Temporarily unavailable, or the request's own timeoutMs ran out before there was anything to return; retry the request",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Timeout-Source": {
+        "description": "`caller` when this 503 is because the request's own timeoutMs ran out; absent otherwise",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ad-media": {
+   "post": {
+    "operationId": "ad-media",
+    "summary": "Get an ad's videos and images",
+    "description": "Resolve an ad's creative files into downloadable asset URLs — videos, images and thumbnails, at high quality or watermarked, across every creative variation. Optionally probe each asset to confirm it is still available and report its size and content type.",
+    "tags": [
+     "media"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdMediaRequest"
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "ad": "1702938977100376",
+          "kinds": [
+           "video",
+           "image"
+          ],
+          "preferHighQuality": true,
+          "probe": true
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful result.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AdMediaResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid request body, including an unrecognized field",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "The ad is not in the public Ad Library",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Unexpected server error",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Facebook returned a response that could not be used",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Temporarily unavailable, or the request's own timeoutMs ran out before there was anything to return; retry the request",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Timeout-Source": {
+        "description": "`caller` when this 503 is because the request's own timeoutMs ran out; absent otherwise",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/media": {
+   "get": {
+    "operationId": "media",
+    "summary": "Download an ad media file",
+    "description": "Stream an ad's actual video or image bytes, using a url taken from an asset returned by /ad-media. Only Facebook and Instagram CDN hosts are accepted. HTTP Range requests are supported, so video seeking works. This is a GET with query parameters, not a JSON POST, and it bills as one request.",
+    "tags": [
+     "media"
+    ],
+    "parameters": [
+     {
+      "name": "url",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": "Facebook or Instagram CDN media URL, as returned on an ad"
+     },
+     {
+      "name": "filename",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "minLength": 1,
+       "maxLength": 200
+      },
+      "description": "Content-Disposition filename to serve it as"
+     },
+     {
+      "name": "Range",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Standard HTTP range, for example `bytes=0-65535`."
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The complete file",
+      "content": {
+       "application/octet-stream": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "206": {
+      "description": "The requested byte range",
+      "content": {
+       "application/octet-stream": {
+        "schema": {
+         "type": "string",
+         "format": "binary"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Missing `url`, or a host that is not a Facebook or Instagram CDN host",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "The file is no longer available at that URL",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "The file could not be retrieved",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "temporarily_unavailable, time_limit or (on a store route) store_unreachable: ask again (with time_limit, allow more time). Retryable.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/resolve-url": {
+   "post": {
+    "operationId": "resolve-url",
+    "summary": "Parse an Ad Library URL",
+    "description": "Turn any Facebook Ad Library URL into the structured filters it encodes — whether it points at one ad, an advertiser, or a search, plus the country, status, media type, platform and date filters carried in its query string. Parsing a URL does not consume a credit.",
+    "tags": [
+     "utility"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResolveUrlRequest"
+       },
+       "examples": {
+        "default": {
+         "value": {
+          "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&q=crm"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful result.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResolveUrlResponse"
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid request body, including an unrecognized field",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "unauthorized: the API key is missing or not valid.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "insufficient_credits: no credits, trial or monthly allowance left.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "403": {
+      "description": "forbidden: this key or account is not allowed this request.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "quota_exceeded: a request-rate limit was reached; spend_cap_reached: a team sub-account reached its spending limit.",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "500": {
+      "description": "Unexpected server error",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "502": {
+      "description": "Facebook returned a response that could not be used",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Temporarily unavailable, or the request's own timeoutMs ran out before there was anything to return; retry the request",
+      "headers": {
+       "X-Request-Id": {
+        "description": "The request id, equal to requestId in the body.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "X-Timeout-Source": {
+        "description": "`caller` when this 503 is because the request's own timeoutMs ran out; absent otherwise",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "BearerAuth": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "API Key",
+    "description": "Send your FetchLayer key as Authorization: Bearer ss-your-key."
+   }
+  },
+  "schemas": {
+   "SearchAdsRequest": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "format": {
+      "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+      "type": "string",
+      "enum": [
+       "json",
+       "markdown"
+      ]
+     },
+     "timeoutMs": {
+      "description": "Time limit for the whole request, in milliseconds, from 1000 to 120000, including any wait before it starts. When it runs out, a paged request returns what it has collected with nextCursor and a note, and a request with nothing to return yet fails with a retryable 503. Without it a default limit applies",
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 120000
+     },
+     "country": {
+      "description": "Two-letter country code, or ALL. Defaults to ALL",
+      "anyOf": [
+       {
+        "type": "string",
+        "const": "ALL"
+       },
+       {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+       }
+      ]
+     },
+     "countries": {
+      "description": "Several countries at once; overrides `country`",
+      "minItems": 1,
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "type": "string",
+         "const": "ALL"
+        },
+        {
+         "type": "string",
+         "pattern": "^[A-Z]{2}$"
+        }
+       ]
+      }
+     },
+     "activeStatus": {
+      "description": "active, inactive, or all. Defaults to active",
+      "type": "string",
+      "enum": [
+       "active",
+       "inactive",
+       "all"
+      ]
+     },
+     "adType": {
+      "description": "ALL (default), POLITICAL_AND_ISSUE_ADS (POLITICAL is accepted for it), or a special ad category: HOUSING_ADS, EMPLOYMENT_ADS, FINANCIAL_PRODUCTS_AND_SERVICES_ADS (CREDIT_ADS is its earlier name). Any casing is accepted; the values listed are the canonical spellings",
+      "type": "string",
+      "enum": [
+       "ALL",
+       "POLITICAL_AND_ISSUE_ADS",
+       "HOUSING_ADS",
+       "EMPLOYMENT_ADS",
+       "FINANCIAL_PRODUCTS_AND_SERVICES_ADS",
+       "CREDIT_ADS",
+       "POLITICAL"
+      ]
+     },
+     "mediaType": {
+      "description": "all, image, video, meme, image_and_meme, or none",
+      "type": "string",
+      "enum": [
+       "all",
+       "image",
+       "meme",
+       "image_and_meme",
+       "video",
+       "none"
+      ]
+     },
+     "publisherPlatforms": {
+      "description": "FACEBOOK, INSTAGRAM, MESSENGER, AUDIENCE_NETWORK, THREADS, ...",
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "FACEBOOK",
+        "INSTAGRAM",
+        "AUDIENCE_NETWORK",
+        "MESSENGER",
+        "WHATSAPP",
+        "THREADS",
+        "OCULUS",
+        "UNKNOWN"
+       ]
+      }
+     },
+     "contentLanguages": {
+      "description": "Two-letter ad language codes, for example en or es",
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 8
+      }
+     },
+     "bylines": {
+      "description": "Political-ad disclaimers (\"paid for by\")",
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "startDateFrom": {
+      "description": "Only ads whose impressions start on or after this date",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "startDateTo": {
+      "description": "Only ads whose impressions start on or before this date",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "isTargetedCountry": {
+      "description": "Restrict to ads targeting the country, not merely reaching it",
+      "type": "boolean"
+     },
+     "limit": {
+      "description": "Maximum ads returned. Defaults to 30",
+      "type": "integer",
+      "oneOf": [
+       {
+        "const": -1
+       },
+       {
+        "minimum": 1,
+        "maximum": 2000
+       }
+      ]
+     },
+     "pages": {
+      "description": "Pages of up to 30 ads to collect in one request. Defaults to 1; use -1 for the maximum allowed",
+      "type": "integer",
+      "oneOf": [
+       {
+        "const": -1
+       },
+       {
+        "minimum": 1,
+        "maximum": 100
+       }
+      ]
+     },
+     "cursor": {
+      "description": "Resume from a previous response's nextCursor. Send the same advertiser, query, country and filters as that request",
+      "type": "string",
+      "minLength": 1
+     },
+     "delayMs": {
+      "description": "Milliseconds to wait between pages",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30000
+     },
+     "sortBy": {
+      "description": "Orders the ads in this response: start_date, end_date, total_active_time, or none",
+      "type": "string",
+      "enum": [
+       "start_date",
+       "end_date",
+       "total_active_time",
+       "none"
+      ]
+     },
+     "sortDirection": {
+      "type": "string",
+      "enum": [
+       "asc",
+       "desc"
+      ],
+      "description": "asc or desc. Defaults to desc."
+     },
+     "query": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Keyword or phrase to search the Ad Library for"
+     },
+     "searchType": {
+      "description": "keyword_unordered (default) or keyword_exact_phrase",
+      "type": "string",
+      "enum": [
+       "keyword_unordered",
+       "keyword_exact_phrase",
+       "page"
+      ]
+     },
+     "pageIds": {
+      "description": "Restrict the keyword search to these advertiser page ids",
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^\\d+$"
+      }
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "additionalProperties": false
+   },
+   "AdvertiserAdsRequest": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "format": {
+      "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+      "type": "string",
+      "enum": [
+       "json",
+       "markdown"
+      ]
+     },
+     "timeoutMs": {
+      "description": "Time limit for the whole request, in milliseconds, from 1000 to 120000, including any wait before it starts. When it runs out, a paged request returns what it has collected with nextCursor and a note, and a request with nothing to return yet fails with a retryable 503. Without it a default limit applies",
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 120000
+     },
+     "country": {
+      "description": "Two-letter country code, or ALL. Defaults to ALL",
+      "anyOf": [
+       {
+        "type": "string",
+        "const": "ALL"
+       },
+       {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+       }
+      ]
+     },
+     "countries": {
+      "description": "Several countries at once; overrides `country`",
+      "minItems": 1,
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+       "anyOf": [
+        {
+         "type": "string",
+         "const": "ALL"
+        },
+        {
+         "type": "string",
+         "pattern": "^[A-Z]{2}$"
+        }
+       ]
+      }
+     },
+     "activeStatus": {
+      "description": "active, inactive, or all. Defaults to active",
+      "type": "string",
+      "enum": [
+       "active",
+       "inactive",
+       "all"
+      ]
+     },
+     "adType": {
+      "description": "ALL (default), POLITICAL_AND_ISSUE_ADS (POLITICAL is accepted for it), or a special ad category: HOUSING_ADS, EMPLOYMENT_ADS, FINANCIAL_PRODUCTS_AND_SERVICES_ADS (CREDIT_ADS is its earlier name). Any casing is accepted; the values listed are the canonical spellings",
+      "type": "string",
+      "enum": [
+       "ALL",
+       "POLITICAL_AND_ISSUE_ADS",
+       "HOUSING_ADS",
+       "EMPLOYMENT_ADS",
+       "FINANCIAL_PRODUCTS_AND_SERVICES_ADS",
+       "CREDIT_ADS",
+       "POLITICAL"
+      ]
+     },
+     "mediaType": {
+      "description": "all, image, video, meme, image_and_meme, or none",
+      "type": "string",
+      "enum": [
+       "all",
+       "image",
+       "meme",
+       "image_and_meme",
+       "video",
+       "none"
+      ]
+     },
+     "publisherPlatforms": {
+      "description": "FACEBOOK, INSTAGRAM, MESSENGER, AUDIENCE_NETWORK, THREADS, ...",
+      "maxItems": 8,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "FACEBOOK",
+        "INSTAGRAM",
+        "AUDIENCE_NETWORK",
+        "MESSENGER",
+        "WHATSAPP",
+        "THREADS",
+        "OCULUS",
+        "UNKNOWN"
+       ]
+      }
+     },
+     "contentLanguages": {
+      "description": "Two-letter ad language codes, for example en or es",
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 2,
+       "maxLength": 8
+      }
+     },
+     "bylines": {
+      "description": "Political-ad disclaimers (\"paid for by\")",
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "startDateFrom": {
+      "description": "Only ads whose impressions start on or after this date",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "startDateTo": {
+      "description": "Only ads whose impressions start on or before this date",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+     },
+     "isTargetedCountry": {
+      "description": "Restrict to ads targeting the country, not merely reaching it",
+      "type": "boolean"
+     },
+     "limit": {
+      "description": "Maximum ads returned. Defaults to 30",
+      "type": "integer",
+      "oneOf": [
+       {
+        "const": -1
+       },
+       {
+        "minimum": 1,
+        "maximum": 2000
+       }
+      ]
+     },
+     "pages": {
+      "description": "Pages of up to 30 ads to collect in one request. Defaults to 1; use -1 for the maximum allowed",
+      "type": "integer",
+      "oneOf": [
+       {
+        "const": -1
+       },
+       {
+        "minimum": 1,
+        "maximum": 100
+       }
+      ]
+     },
+     "cursor": {
+      "description": "Resume from a previous response's nextCursor. Send the same advertiser, query, country and filters as that request",
+      "type": "string",
+      "minLength": 1
+     },
+     "delayMs": {
+      "description": "Milliseconds to wait between pages",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30000
+     },
+     "sortBy": {
+      "description": "Orders the ads in this response: start_date, end_date, total_active_time, or none",
+      "type": "string",
+      "enum": [
+       "start_date",
+       "end_date",
+       "total_active_time",
+       "none"
+      ]
+     },
+     "sortDirection": {
+      "type": "string",
+      "enum": [
+       "asc",
+       "desc"
+      ],
+      "description": "asc or desc. Defaults to desc."
+     },
+     "advertiser": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The advertiser: a numeric page id (5-17 digits), an Ad Library advertiser URL, a facebook.com/<username> page URL, an @username, or the page's exact name. Never substituted: an unknown id or name is a 404"
+     },
+     "query": {
+      "description": "Optional keyword to filter within the advertiser's ads",
+      "type": "string"
+     },
+     "includeProfiles": {
+      "description": "Also return the Instagram username of every account on the returned ads (advertiser, sponsor and partnership accounts), up to 30 distinct accounts per request. Usually adds under a second; instagramUsernameStatus says, account by account, if a username could not be filled and why. Defaults to false",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "advertiser"
+    ],
+    "additionalProperties": false
+   },
+   "SearchAdvertisersRequest": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "format": {
+      "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+      "type": "string",
+      "enum": [
+       "json",
+       "markdown"
+      ]
+     },
+     "timeoutMs": {
+      "description": "Time limit for the whole request, in milliseconds, from 1000 to 120000, including any wait before it starts. When it runs out, a paged request returns what it has collected with nextCursor and a note, and a request with nothing to return yet fails with a retryable 503. Without it a default limit applies",
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 120000
+     },
+     "query": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Advertiser or brand name to look up"
+     },
+     "country": {
+      "description": "Two-letter country code, or ALL. Defaults to ALL",
+      "anyOf": [
+       {
+        "type": "string",
+        "const": "ALL"
+       },
+       {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+       }
+      ]
+     },
+     "adType": {
+      "description": "Only advertisers running this type of ad: ALL (default), POLITICAL_AND_ISSUE_ADS (POLITICAL is accepted for it), HOUSING_ADS, EMPLOYMENT_ADS, FINANCIAL_PRODUCTS_AND_SERVICES_ADS (CREDIT_ADS is its earlier name). Any casing is accepted; the values listed are the canonical spellings. Not combinable with matches \"name\", which is a 400 for any type but ALL",
+      "type": "string",
+      "enum": [
+       "ALL",
+       "POLITICAL_AND_ISSUE_ADS",
+       "HOUSING_ADS",
+       "EMPLOYMENT_ADS",
+       "FINANCIAL_PRODUCTS_AND_SERVICES_ADS",
+       "CREDIT_ADS",
+       "POLITICAL"
+      ]
+     },
+     "limit": {
+      "description": "Maximum advertisers returned. Defaults to 30",
+      "type": "integer",
+      "oneOf": [
+       {
+        "const": -1
+       },
+       {
+        "minimum": 1,
+        "maximum": 500
+       }
+      ]
+     },
+     "includeProfiles": {
+      "description": "Also look up page details (alias, verification status, category, likes, profile picture) for returned advertisers that would otherwise come back without them, up to 30 per request. Adds a few seconds; notes name any advertiser that could not be filled and why. Defaults to false",
+      "type": "boolean"
+     },
+     "matches": {
+      "description": "\"all\" (default): advertisers named like the query and advertisers whose ads match it, ranked together. \"name\": only the Pages Facebook's own name search suggests for the query, in Facebook's order (up to about 15), with ad-content matches left out before limit is applied; adCount is null for these",
+      "type": "string",
+      "enum": [
+       "all",
+       "name"
+      ]
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "additionalProperties": false
+   },
+   "AdvertiserProfileRequest": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "format": {
+      "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+      "type": "string",
+      "enum": [
+       "json",
+       "markdown"
+      ]
+     },
+     "timeoutMs": {
+      "description": "Time limit for the whole request, in milliseconds, from 1000 to 120000, including any wait before it starts. When it runs out, a paged request returns what it has collected with nextCursor and a note, and a request with nothing to return yet fails with a retryable 503. Without it a default limit applies",
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 120000
+     },
+     "advertiser": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The advertiser: a numeric page id (5-17 digits), an Ad Library advertiser URL, a facebook.com/<username> page URL, an @username, or the page's exact name. Never substituted: an unknown id or name is a 404"
+     },
+     "country": {
+      "anyOf": [
+       {
+        "type": "string",
+        "const": "ALL"
+       },
+       {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+       }
+      ],
+      "description": "Two-letter country code, or ALL."
+     }
+    },
+    "required": [
+     "advertiser"
+    ],
+    "additionalProperties": false
+   },
+   "AdDetailRequest": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "format": {
+      "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+      "type": "string",
+      "enum": [
+       "json",
+       "markdown"
+      ]
+     },
+     "timeoutMs": {
+      "description": "Time limit for the whole request, in milliseconds, from 1000 to 120000, including any wait before it starts. When it runs out, a paged request returns what it has collected with nextCursor and a note, and a request with nothing to return yet fails with a retryable 503. Without it a default limit applies",
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 120000
+     },
+     "ad": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Ad archive id, or an Ad Library URL containing one"
+     },
+     "country": {
+      "anyOf": [
+       {
+        "type": "string",
+        "const": "ALL"
+       },
+       {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+       }
+      ],
+      "description": "Two-letter country code, or ALL."
+     },
+     "includeVariations": {
+      "description": "Also return every other creative version running under the same ad group. Defaults to true",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "ad"
+    ],
+    "additionalProperties": false
+   },
+   "AdMediaRequest": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "format": {
+      "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+      "type": "string",
+      "enum": [
+       "json",
+       "markdown"
+      ]
+     },
+     "timeoutMs": {
+      "description": "Time limit for the whole request, in milliseconds, from 1000 to 120000, including any wait before it starts. When it runs out, a paged request returns what it has collected with nextCursor and a note, and a request with nothing to return yet fails with a retryable 503. Without it a default limit applies",
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 120000
+     },
+     "ad": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Ad archive id, or an Ad Library URL containing one"
+     },
+     "country": {
+      "anyOf": [
+       {
+        "type": "string",
+        "const": "ALL"
+       },
+       {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+       }
+      ],
+      "description": "Two-letter country code, or ALL."
+     },
+     "kinds": {
+      "description": "video, image, and/or thumbnail. Defaults to all three",
+      "minItems": 1,
+      "maxItems": 3,
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "video",
+        "image",
+        "thumbnail"
+       ]
+      }
+     },
+     "preferHighQuality": {
+      "description": "Pick HD video and original images. Defaults to true",
+      "type": "boolean"
+     },
+     "watermarked": {
+      "description": "Prefer Facebook's watermarked copies",
+      "type": "boolean"
+     },
+     "includeVariations": {
+      "description": "Include media from every creative version of the ad",
+      "type": "boolean"
+     },
+     "probe": {
+      "description": "Confirm each asset is still downloadable and report its size and content type",
+      "type": "boolean"
+     },
+     "inline": {
+      "description": "Return the bytes base64-encoded. Refused for assets over the inline size limit",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "ad"
+    ],
+    "additionalProperties": false
+   },
+   "ResolveUrlRequest": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+     "format": {
+      "description": "json or markdown, in any case; any other value is a 400. Over MCP, markdown returns the result rendered as text; the REST API accepts it and returns JSON.",
+      "type": "string",
+      "enum": [
+       "json",
+       "markdown"
+      ]
+     },
+     "timeoutMs": {
+      "description": "Time limit for the whole request, in milliseconds, from 1000 to 120000, including any wait before it starts. When it runs out, a paged request returns what it has collected with nextCursor and a note, and a request with nothing to return yet fails with a retryable 503. Without it a default limit applies",
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 120000
+     },
+     "url": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Any Ad Library URL, to be parsed into structured filters"
+     }
+    },
+    "required": [
+     "url"
+    ],
+    "additionalProperties": false
+   },
+   "AdVideo": {
+    "type": "object",
+    "properties": {
+     "videoHdUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "HD video file URL (signed; expires within hours); null when Facebook has no HD rendition."
+     },
+     "videoSdUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "SD video file URL (signed; expires within hours); null when not published."
+     },
+     "videoPreviewImageUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Still preview image for the video; null when not published."
+     },
+     "watermarkedVideoHdUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "HD rendition with Facebook's watermark; null when not published."
+     },
+     "watermarkedVideoSdUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "SD rendition with Facebook's watermark; null when not published."
+     }
+    },
+    "required": [
+     "videoHdUrl",
+     "videoSdUrl",
+     "videoPreviewImageUrl",
+     "watermarkedVideoHdUrl",
+     "watermarkedVideoSdUrl"
+    ],
+    "additionalProperties": false
+   },
+   "AdImage": {
+    "type": "object",
+    "properties": {
+     "originalImageUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Full-size image URL (signed; expires within hours); null when not published."
+     },
+     "resizedImageUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Resized image URL; null when not published."
+     },
+     "watermarkedResizedImageUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Resized image with Facebook's watermark; null when not published."
+     }
+    },
+    "required": [
+     "originalImageUrl",
+     "resizedImageUrl",
+     "watermarkedResizedImageUrl"
+    ],
+    "additionalProperties": false
+   },
+   "AdCard": {
+    "type": "object",
+    "description": "One card of a carousel ad.",
+    "properties": {
+     "title": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Card headline; null when the card has none."
+     },
+     "body": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Card text; null when the card has none."
+     },
+     "caption": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Card caption, usually the destination domain; null when none."
+     },
+     "linkUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Where the card links to; null when none."
+     },
+     "linkDescription": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Card link description; null when none."
+     },
+     "ctaText": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Call-to-action button label as shown, for example \"Shop Now\"; null when none."
+     },
+     "ctaType": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Call-to-action type, for example SHOP_NOW or LEARN_MORE; null when none."
+     },
+     "originalImageUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Card image, full size; null when the card has no image."
+     },
+     "resizedImageUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Card image, resized; null when the card has no image."
+     },
+     "videoHdUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Card video, HD; null when the card has no video."
+     },
+     "videoSdUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Card video, SD; null when the card has no video."
+     },
+     "videoPreviewImageUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Card video preview image; null when the card has no video."
+     }
+    },
+    "required": [
+     "title",
+     "body",
+     "caption",
+     "linkUrl",
+     "linkDescription",
+     "ctaText",
+     "ctaType",
+     "originalImageUrl",
+     "resizedImageUrl",
+     "videoHdUrl",
+     "videoSdUrl",
+     "videoPreviewImageUrl"
+    ],
+    "additionalProperties": false
+   },
+   "AdCreative": {
+    "type": "object",
+    "properties": {
+     "title": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Headline; null when the ad has none."
+     },
+     "body": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Primary text; null when the ad has none."
+     },
+     "caption": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Caption, usually the destination domain; null when none."
+     },
+     "linkUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Destination URL; null when none."
+     },
+     "linkDescription": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Link description under the headline; null when none."
+     },
+     "ctaText": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Call-to-action button label as shown, for example \"Shop Now\"; null when none."
+     },
+     "ctaType": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Call-to-action type, for example SHOP_NOW, LEARN_MORE, APPLY_NOW, INSTALL_MOBILE_APP; null when none."
+     },
+     "displayFormat": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Format of the creative, for example IMAGE, VIDEO, CAROUSEL, DCO (dynamic creative), DPA (catalog/product ad), MULTI_IMAGES; null when not published."
+     },
+     "videos": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AdVideo"
+      },
+      "description": "Videos in the main creative; [] when none."
+     },
+     "images": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AdImage"
+      },
+      "description": "Images in the main creative; [] when none."
+     },
+     "cards": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AdCard"
+      },
+      "description": "Carousel cards; [] when the ad is not a carousel."
+     },
+     "extraTexts": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Further text variants the ad runs with; [] when none."
+     },
+     "extraLinks": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Further destination links the ad runs with; [] when none."
+     },
+     "isReshared": {
+      "type": "boolean",
+      "description": "True when the ad reshares another post."
+     },
+     "containsDigitalCreatedMedia": {
+      "type": "boolean",
+      "description": "True when Facebook labels the ad as containing digitally created or altered media."
+     },
+     "containsSensitiveContent": {
+      "type": "boolean",
+      "description": "True when Facebook labels the ad as containing sensitive content."
+     }
+    },
+    "required": [
+     "title",
+     "body",
+     "caption",
+     "linkUrl",
+     "linkDescription",
+     "ctaText",
+     "ctaType",
+     "displayFormat",
+     "videos",
+     "images",
+     "cards",
+     "extraTexts",
+     "extraLinks",
+     "isReshared",
+     "containsDigitalCreatedMedia",
+     "containsSensitiveContent"
+    ],
+    "additionalProperties": false
+   },
+   "AdAdvertiser": {
+    "type": "object",
+    "properties": {
+     "pageId": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Facebook page id of the account (numeric string)."
+     },
+     "pageName": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The account's display name."
+     },
+     "pageUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The account's profile URL (facebook.com, or instagram.com for an Instagram-only account)."
+     },
+     "pageProfilePictureUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Profile picture URL (signed; expires within hours); null when not published."
+     },
+     "pageCategories": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "The page's categories as Facebook lists them; [] when none are published."
+     },
+     "pageLikeCount": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Page likes; null when not published (0 is a real count)."
+     },
+     "pageIsDeleted": {
+      "type": "boolean",
+      "description": "True when the account has been deleted."
+     },
+     "byline": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "\"Paid for by\" byline on political ads; null otherwise."
+     },
+     "disclaimerLabel": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Disclaimer label Facebook shows on the ad; null when none."
+     },
+     "pageAlias": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Facebook username, from the account's profile URL; null when the account publishes none."
+     },
+     "instagramUsername": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Instagram username; null when the account links none or it is not known here — instagramUsernameStatus says which."
+     },
+     "instagramUsernameStatus": {
+      "type": "string",
+      "enum": [
+       "found",
+       "not-published",
+       "not-looked-up",
+       "lookup-failed",
+       "skipped-cap",
+       "skipped-time"
+      ],
+      "description": "What instagramUsername means: found — it is the username; not-published — the page's own details link no Instagram account; not-looked-up — not known in this response (an ad names an Instagram account only when shown under one), so null is not a statement that there is none; set includeProfiles (advertiser-ads, search-advertisers) or use advertiser-profile to fill it. With includeProfiles: lookup-failed — no answer, retrying may fill it; skipped-cap — past the 30 accounts filled per request; skipped-time — not filled within the time available."
+     }
+    },
+    "required": [
+     "pageId",
+     "pageName",
+     "pageUrl",
+     "pageProfilePictureUrl",
+     "pageCategories",
+     "pageLikeCount",
+     "pageIsDeleted",
+     "byline",
+     "disclaimerLabel",
+     "pageAlias",
+     "instagramUsername",
+     "instagramUsernameStatus"
+    ],
+    "additionalProperties": false
+   },
+   "AdPageRef": {
+    "type": "object",
+    "properties": {
+     "pageId": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Facebook page id of the account (numeric string)."
+     },
+     "pageName": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The account's display name."
+     },
+     "pageUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The account's profile URL (facebook.com, or instagram.com for an Instagram-only account)."
+     },
+     "pageIsDeleted": {
+      "type": "boolean",
+      "description": "True when the account has been deleted."
+     },
+     "pageAlias": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Facebook username, from the account's profile URL; null when the account publishes none."
+     },
+     "instagramUsername": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Instagram username; null when the account links none or it is not known here — instagramUsernameStatus says which."
+     },
+     "instagramUsernameStatus": {
+      "type": "string",
+      "enum": [
+       "found",
+       "not-published",
+       "not-looked-up",
+       "lookup-failed",
+       "skipped-cap",
+       "skipped-time"
+      ],
+      "description": "What instagramUsername means: found — it is the username; not-published — the page's own details link no Instagram account; not-looked-up — not known in this response (an ad names an Instagram account only when shown under one), so null is not a statement that there is none; set includeProfiles (advertiser-ads, search-advertisers) or use advertiser-profile to fill it. With includeProfiles: lookup-failed — no answer, retrying may fill it; skipped-cap — past the 30 accounts filled per request; skipped-time — not filled within the time available."
+     }
+    },
+    "required": [
+     "pageId",
+     "pageName",
+     "pageUrl",
+     "pageIsDeleted",
+     "pageAlias",
+     "instagramUsername",
+     "instagramUsernameStatus"
+    ],
+    "additionalProperties": false
+   },
+   "AdPartnership": {
+    "type": "object",
+    "description": "A paid-partnership or collaboration ad: one account's ad that tags another. Facebook reports the two by position (posted by, tagged) plus which one ran the ad; it does not label business roles.",
+    "properties": {
+     "relationship": {
+      "type": "string",
+      "const": "paid_partnership",
+      "description": "Always paid_partnership on a partnership ad."
+     },
+     "brand": {
+      "$ref": "#/components/schemas/AdPageRef",
+      "description": "The account the ad tags in its partnership label — \"B\" in \"A with B\". Named after Meta's branded-content convention (the tagged account is the brand); Facebook does not say which account is the business, and on a collaboration a brand posts this is the creator. Same account as `taggedPartner`."
+     },
+     "creator": {
+      "$ref": "#/components/schemas/AdPageRef",
+      "description": "The account the ad appears under — \"A\" in \"A with B\". Same account as `postedBy`; see `brand` on why the role names are positions."
+     },
+     "runBy": {
+      "type": "string",
+      "enum": [
+       "brand",
+       "creator",
+       "other"
+      ],
+      "description": "Which position's account ran (paid for) the ad: `creator` = the account the ad appears under, `brand` = the tagged account, `other` = neither. Tells who ran it, not which party is the business."
+     },
+     "postedBy": {
+      "$ref": "#/components/schemas/AdPageRef",
+      "description": "The account the ad appears under — \"A\" in \"A with B\"."
+     },
+     "taggedPartner": {
+      "$ref": "#/components/schemas/AdPageRef",
+      "description": "The account the ad tags — \"B\" in \"A with B\"."
+     }
+    },
+    "required": [
+     "relationship",
+     "brand",
+     "creator",
+     "runBy",
+     "postedBy",
+     "taggedPartner"
+    ],
+    "additionalProperties": false
+   },
+   "AdTransparency": {
+    "type": "object",
+    "description": "Reporting Facebook publishes for political and issue ads. Mostly empty for commercial ads.",
+    "properties": {
+     "spend": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Reported as a band, for example \"€7K - €8K\"."
+     },
+     "currency": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Currency of `spend`; null when spend is not published."
+     },
+     "impressionsText": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Impressions band as Facebook shows it, for example \"10K-15K\"; published for political and issue ads, null otherwise."
+     },
+     "impressionsIndex": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Facebook's impressions band index; null when not published."
+     },
+     "reachEstimate": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Estimated audience size band; null when not published."
+     },
+     "categories": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Facebook's special ad categories: POLITICAL, HOUSING, EMPLOYMENT, CREDIT; an ad can carry more than one; [] for other ads."
+     },
+     "politicalCountries": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Countries a political ad was reported for; [] otherwise."
+     },
+     "stateMediaRunLabel": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "State-controlled media label; null when none."
+     }
+    },
+    "required": [
+     "spend",
+     "currency",
+     "impressionsText",
+     "impressionsIndex",
+     "reachEstimate",
+     "categories",
+     "politicalCountries",
+     "stateMediaRunLabel"
+    ],
+    "additionalProperties": false
+   },
+   "AdRecord": {
+    "type": "object",
+    "properties": {
+     "adArchiveId": {
+      "type": "string",
+      "description": "The ad's Ad Library id (numeric string)."
+     },
+     "adId": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Facebook's own ad id when published; null otherwise."
+     },
+     "adLibraryUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "The Ad Library page for this item."
+     },
+     "isActive": {
+      "type": "boolean",
+      "description": "True while the ad is running."
+     },
+     "startDate": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "YYYY-MM-DD."
+     },
+     "endDate": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "YYYY-MM-DD."
+     },
+     "startDateUnix": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "When the ad started running, as Unix seconds (UTC); `startDate` is the same instant as a UTC date. Null when not published."
+     },
+     "endDateUnix": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "When the ad stopped running, as Unix seconds (UTC). For a running ad Facebook reports the current day. Null when not published."
+     },
+     "totalActiveTimeSeconds": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "How long the ad has run, in seconds; null when not published."
+     },
+     "publisherPlatforms": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "FACEBOOK",
+        "INSTAGRAM",
+        "AUDIENCE_NETWORK",
+        "MESSENGER",
+        "WHATSAPP",
+        "THREADS",
+        "OCULUS",
+        "UNKNOWN"
+       ]
+      },
+      "description": "Where the ad runs: FACEBOOK, INSTAGRAM, MESSENGER, AUDIENCE_NETWORK, THREADS, ..."
+     },
+     "collationCount": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Creative versions running under `collationId`; 1 or null when ungrouped."
+     },
+     "collationId": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Id of the group of creative versions this ad belongs to; null when Facebook files it under no group."
+     },
+     "targetedOrReachedCountries": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Countries the ad targeted or reached, where published; [] otherwise."
+     },
+     "advertiser": {
+      "$ref": "#/components/schemas/AdAdvertiser"
+     },
+     "creative": {
+      "$ref": "#/components/schemas/AdCreative"
+     },
+     "transparency": {
+      "$ref": "#/components/schemas/AdTransparency"
+     },
+     "reportCount": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Times the ad was reported, where published; null otherwise."
+     },
+     "hasUserReported": {
+      "type": "boolean",
+      "description": "True when the ad has been reported by users."
+     },
+     "gatedType": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Facebook's visibility status for the ad, for example ELIGIBLE; null when not published."
+     },
+     "isAaaEligible": {
+      "type": "boolean",
+      "description": "True when Facebook publishes EU Digital Services Act reporting for the ad (see `euTransparency` on ad-detail)."
+     },
+     "sponsor": {
+      "$ref": "#/components/schemas/AdPageRef",
+      "description": "The account that ran (paid for) the ad. Usually the same account as `advertiser`; on a partnership ad it is whichever of the two accounts ran it — see `partnership.runBy` — which may be the tagged account or the one the ad appears under."
+     },
+     "isPartnershipAd": {
+      "type": "boolean",
+      "description": "True when `partnership` is present."
+     },
+     "partnership": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/AdPartnership"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Present on paid-partnership ads, null on every other ad."
+     }
+    },
+    "required": [
+     "adArchiveId",
+     "adId",
+     "adLibraryUrl",
+     "isActive",
+     "startDate",
+     "endDate",
+     "startDateUnix",
+     "endDateUnix",
+     "totalActiveTimeSeconds",
+     "publisherPlatforms",
+     "collationCount",
+     "collationId",
+     "targetedOrReachedCountries",
+     "advertiser",
+     "creative",
+     "transparency",
+     "reportCount",
+     "hasUserReported",
+     "gatedType",
+     "isAaaEligible",
+     "sponsor",
+     "isPartnershipAd",
+     "partnership"
+    ],
+    "additionalProperties": false
+   },
+   "AdSearchFilters": {
+    "type": "object",
+    "description": "The filters applied, with defaults resolved.",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "The keyword searched; empty for an advertiser's whole listing."
+     },
+     "countries": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Countries searched; [\"ALL\"] for every country."
+     },
+     "activeStatus": {
+      "type": "string",
+      "enum": [
+       "active",
+       "inactive",
+       "all"
+      ],
+      "description": "active, inactive or all."
+     },
+     "adType": {
+      "type": "string",
+      "enum": [
+       "ALL",
+       "POLITICAL_AND_ISSUE_ADS",
+       "HOUSING_ADS",
+       "EMPLOYMENT_ADS",
+       "FINANCIAL_PRODUCTS_AND_SERVICES_ADS",
+       "CREDIT_ADS"
+      ],
+      "description": "Ad type filter: ALL (default), POLITICAL_AND_ISSUE_ADS, HOUSING_ADS, EMPLOYMENT_ADS, FINANCIAL_PRODUCTS_AND_SERVICES_ADS (CREDIT_ADS is the earlier name of the same filter)."
+     },
+     "mediaType": {
+      "type": "string",
+      "enum": [
+       "all",
+       "image",
+       "meme",
+       "image_and_meme",
+       "video",
+       "none"
+      ],
+      "description": "Media filter applied."
+     },
+     "searchType": {
+      "type": "string",
+      "enum": [
+       "keyword_unordered",
+       "keyword_exact_phrase",
+       "page"
+      ],
+      "description": "How the keyword was matched."
+     },
+     "publisherPlatforms": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "FACEBOOK",
+        "INSTAGRAM",
+        "AUDIENCE_NETWORK",
+        "MESSENGER",
+        "WHATSAPP",
+        "THREADS",
+        "OCULUS",
+        "UNKNOWN"
+       ]
+      },
+      "description": "Platforms filtered on; [] for all."
+     },
+     "contentLanguages": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ad languages filtered on; [] for all."
+     },
+     "pageIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Advertiser page ids the search was restricted to; [] for none."
+     },
+     "bylines": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "\"Paid for by\" bylines filtered on; [] for none."
+     },
+     "startDateFrom": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Earliest start date filtered on; null for none."
+     },
+     "startDateTo": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Latest start date filtered on; null for none."
+     },
+     "isTargetedCountry": {
+      "type": "boolean",
+      "description": "True when restricted to ads targeting the country rather than merely reaching it."
+     }
+    },
+    "required": [
+     "query",
+     "countries",
+     "activeStatus",
+     "adType",
+     "mediaType",
+     "searchType",
+     "publisherPlatforms",
+     "contentLanguages",
+     "pageIds",
+     "bylines",
+     "startDateFrom",
+     "startDateTo",
+     "isTargetedCountry"
+    ],
+    "additionalProperties": false
+   },
+   "AdvertiserSummary": {
+    "type": "object",
+    "properties": {
+     "pageId": {
+      "type": "string",
+      "description": "Facebook page id of the account (numeric string)."
+     },
+     "pageName": {
+      "type": "string",
+      "description": "The account's display name."
+     },
+     "adCount": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Ads matching the query for this advertiser; null when not known, as for a suggested page."
+     },
+     "pageUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "The page's profile URL."
+     },
+     "adLibraryUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "The Ad Library page for this item."
+     },
+     "pageProfilePictureUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Profile picture URL (signed; expires within hours); null when not published."
+     },
+     "pageCategories": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "The page's categories as Facebook lists them; [] when none are published."
+     },
+     "pageLikeCount": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Page likes; null when not published (0 is a real count)."
+     },
+     "pageIsDeleted": {
+      "type": "boolean",
+      "description": "True when the account has been deleted."
+     },
+     "pageAlias": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The page's facebook.com username; null when it has none or it is not known."
+     },
+     "instagramUsername": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The page's Instagram username; null when it links none or it is not known here — instagramUsernameStatus says which."
+     },
+     "instagramUsernameStatus": {
+      "type": "string",
+      "enum": [
+       "found",
+       "not-published",
+       "not-looked-up",
+       "lookup-failed",
+       "skipped-cap",
+       "skipped-time"
+      ],
+      "description": "What instagramUsername means: found — it is the username; not-published — the page's own details link no Instagram account; not-looked-up — not known in this response (an ad names an Instagram account only when shown under one), so null is not a statement that there is none; set includeProfiles (advertiser-ads, search-advertisers) or use advertiser-profile to fill it. With includeProfiles: lookup-failed — no answer, retrying may fill it; skipped-cap — past the 30 accounts filled per request; skipped-time — not filled within the time available."
+     },
+     "pageCategory": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The page's primary category; null when not known."
+     },
+     "pageVerification": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Verification status, for example BLUE_VERIFIED or NOT_VERIFIED; null when not known. Set includeProfiles to look it up for advertisers missing it."
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "index",
+       "ads",
+       "suggestion"
+      ],
+      "description": "Where the advertiser was found: index — the Ad Library's advertiser list for the query; ads — only among the ads matching it; suggestion — the Ad Library's advertiser name suggestions, so it is named like the query but may have no matching ads (adCount is then null)."
+     },
+     "detailsStatus": {
+      "type": "string",
+      "enum": [
+       "complete",
+       "not-published",
+       "lookup-failed",
+       "skipped-time",
+       "skipped-cap",
+       "not-requested"
+      ],
+      "description": "Whether page details (verification, category, profile picture) are all present, and if not why: complete; not-published — looked up, and Facebook publishes no more for this page (retrying will not fill it); lookup-failed — the lookup got no answer (retrying may fill it); skipped-time — not looked up within the time limit; skipped-cap — past the 30-per-request lookup limit; not-requested — missing, and includeProfiles was not set."
+     }
+    },
+    "required": [
+     "pageId",
+     "pageName",
+     "adCount",
+     "pageUrl",
+     "adLibraryUrl",
+     "pageProfilePictureUrl",
+     "pageCategories",
+     "pageLikeCount",
+     "pageIsDeleted",
+     "pageAlias",
+     "instagramUsername",
+     "instagramUsernameStatus",
+     "pageCategory",
+     "pageVerification",
+     "source",
+     "detailsStatus"
+    ],
+    "additionalProperties": false
+   },
+   "AdvertiserProfile": {
+    "type": "object",
+    "properties": {
+     "pageId": {
+      "type": "string",
+      "description": "Facebook page id of the account (numeric string)."
+     },
+     "pageName": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The account's display name."
+     },
+     "pageAlias": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The page's Facebook username; null when it has none."
+     },
+     "pageUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The account's profile URL (facebook.com, or instagram.com for an Instagram-only account)."
+     },
+     "pageCategory": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The page's primary category; null when not published."
+     },
+     "pageVerification": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Verification status, for example BLUE_VERIFIED or NOT_VERIFIED; null when not published."
+     },
+     "pageIsDeleted": {
+      "type": "boolean",
+      "description": "True when the account has been deleted."
+     },
+     "pageIsRestricted": {
+      "type": "boolean",
+      "description": "True when Facebook restricts the page."
+     },
+     "entityType": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "What kind of account it is, for example PERSON_PROFILE; null when not published."
+     },
+     "likes": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Page likes; null when not published."
+     },
+     "igUsername": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Linked Instagram username; null when none is published."
+     },
+     "igFollowers": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Instagram followers; null when not published."
+     },
+     "igVerification": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "True when the linked Instagram account is verified; null when not published."
+     },
+     "profilePhotoUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Profile photo URL; null when not published."
+     },
+     "coverPhotoUrl": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Cover photo URL; null when not published."
+     },
+     "about": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The page's about text; null when none."
+     },
+     "isPoliticalPage": {
+      "type": "boolean",
+      "description": "True when the page runs political or issue ads."
+     },
+     "spendByDisclaimer": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "disclaimer": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "The \"paid for by\" disclaimer the spend is reported under; null when not published."
+        },
+        "amount": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Reported spend; null when not published."
+        },
+        "currency": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Currency of the amount; null when not published."
+        }
+       },
+       "required": [
+        "disclaimer",
+        "amount",
+        "currency"
+       ],
+       "additionalProperties": false
+      },
+      "description": "Reported spend per \"paid for by\" disclaimer, for political advertisers; [] otherwise."
+     }
+    },
+    "required": [
+     "pageId",
+     "pageName",
+     "pageAlias",
+     "pageUrl",
+     "pageCategory",
+     "pageVerification",
+     "pageIsDeleted",
+     "pageIsRestricted",
+     "entityType",
+     "likes",
+     "igUsername",
+     "igFollowers",
+     "igVerification",
+     "profilePhotoUrl",
+     "coverPhotoUrl",
+     "about",
+     "isPoliticalPage",
+     "spendByDisclaimer"
+    ],
+    "additionalProperties": false
+   },
+   "EuTransparency": {
+    "type": "object",
+    "description": "EU Digital Services Act reporting, present only on ads that carry it.",
+    "properties": {
+     "totalReach": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Total EU reach Facebook reports; null when not published."
+     },
+     "benefitingEntities": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Who benefits from the ad, as reported; [] when none."
+     },
+     "genderAudience": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Genders targeted, as reported (for example [\"All\"])."
+     },
+     "ageAudienceMin": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Youngest age targeted; null when not published."
+     },
+     "ageAudienceMax": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Oldest age targeted; null when not published."
+     },
+     "locationAudience": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "name": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Name, as Facebook reports it; null when not published."
+        },
+        "type": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Kind of location, as Facebook reports it; null when not published."
+        },
+        "excluded": {
+         "type": [
+          "boolean",
+          "null"
+         ],
+         "description": "True when the location is excluded from the audience; null when not published."
+        }
+       },
+       "required": [
+        "name",
+        "type",
+        "excluded"
+       ],
+       "additionalProperties": false
+      },
+      "description": "Locations targeted or excluded."
+     },
+     "ageCountryGenderReachBreakdown": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "country": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Two-letter country code, or ALL."
+        },
+        "ageRange": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Age range, for example 25-34; null when not published."
+        },
+        "gender": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Gender the row describes, where reported; null otherwise."
+        },
+        "reach": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "description": "Total for the age range: male + female + unknown."
+        },
+        "maleReach": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "description": "Reach among men; null when not published."
+        },
+        "femaleReach": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "description": "Reach among women; null when not published."
+        },
+        "unknownReach": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "description": "Reach where gender is unknown; null when not published."
+        }
+       },
+       "required": [
+        "country",
+        "ageRange",
+        "gender",
+        "reach",
+        "maleReach",
+        "femaleReach",
+        "unknownReach"
+       ],
+       "additionalProperties": false
+      },
+      "description": "Reach per country and age range, with per-gender counts."
+     }
+    },
+    "required": [
+     "totalReach",
+     "benefitingEntities",
+     "genderAudience",
+     "ageAudienceMin",
+     "ageAudienceMax",
+     "locationAudience",
+     "ageCountryGenderReachBreakdown"
+    ],
+    "additionalProperties": false
+   },
+   "AdMediaAsset": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "video",
+       "image",
+       "thumbnail"
+      ],
+      "description": "video, image or thumbnail."
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Facebook's own URL. Signed, and expires within hours."
+     },
+     "downloadUrl": {
+      "type": "string",
+      "description": "Serves the same file through this API, without the expiry."
+     },
+     "quality": {
+      "type": "string",
+      "enum": [
+       "hd",
+       "sd",
+       "original",
+       "resized",
+       "preview"
+      ],
+      "description": "Which rendition: hd, sd, original, resized or preview."
+     },
+     "watermarked": {
+      "type": "boolean",
+      "description": "True for Facebook's watermarked copy."
+     },
+     "cardIndex": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Carousel card this asset belongs to, or null for the main creative."
+     },
+     "contentType": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Populated when `probe` or `inline` was set."
+     },
+     "contentLength": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Populated when `probe` or `inline` was set."
+     },
+     "base64": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Populated only when `inline` was set."
+     }
+    },
+    "required": [
+     "kind",
+     "url",
+     "downloadUrl",
+     "quality",
+     "watermarked",
+     "cardIndex",
+     "contentType",
+     "contentLength",
+     "base64"
+    ],
+    "additionalProperties": false
+   },
+   "SkippedAd": {
+    "type": "object",
+    "description": "A record that was in the listing but could not be returned as an ad.",
+    "properties": {
+     "reason": {
+      "type": "string",
+      "enum": [
+       "not-an-object",
+       "missing-ad-archive-id",
+       "unreadable"
+      ],
+      "description": "not-an-object — an empty or non-record entry where an ad belongs; missing-ad-archive-id — a record with no ad archive id, so it cannot be identified or linked; unreadable — a record with an id whose contents could not be used."
+     },
+     "adArchiveId": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The ad archive id, when the record had one."
+     },
+     "adId": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The ad's own id, when the record had one."
+     },
+     "pageId": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The advertiser's page id, when the record named one."
+     },
+     "fieldsPresent": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ad fields the record carried values for, by their names on an ad (for example startDate, advertiser, creative)."
+     }
+    },
+    "required": [
+     "reason",
+     "adArchiveId",
+     "adId",
+     "pageId",
+     "fieldsPresent"
+    ],
+    "additionalProperties": false
+   },
+   "AdSearchResponse": {
+    "type": "object",
+    "properties": {
+     "requestedUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "The Ad Library URL this result corresponds to."
+     },
+     "scrapedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this result was produced (ISO 8601, UTC)."
+     },
+     "transport": {
+      "type": "string",
+      "const": "facebook-ad-library",
+      "description": "The data source: always the platform id, \"facebook-ad-library\"."
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Caveats about this particular result, such as a list that may be incomplete."
+     },
+     "resultType": {
+      "type": "string",
+      "const": "ad-search",
+      "description": "Which route produced this result."
+     },
+     "filters": {
+      "$ref": "#/components/schemas/AdSearchFilters"
+     },
+     "ads": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AdRecord"
+      },
+      "description": "The ads, at most min(limit, pages × 30)."
+     },
+     "adCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Ads in this response."
+     },
+     "pagesScraped": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Result pages of up to 30 ads this response covers, at most `pagesRequested`. Depends only on how many ads were returned; 0 on an advertiser-ads response whose `adsUnavailableReason` is set."
+     },
+     "pagesRequested": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The `pages` asked for."
+     },
+     "pagesFetched": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "A diagnostic that can vary between identical requests, so do not rely on it. It is never billed."
+     },
+     "totalCount": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "description": "Facebook's estimate of how many ads match in total; exact when the response reached the end of the listing. Usually present on the first page of a single-country or ALL listing; null means not known, not zero."
+     },
+     "nextCursor": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Pass back as `cursor`, with the same advertiser, query, country and filters, to continue; null when the listing is exhausted."
+     },
+     "hasNextPage": {
+      "type": "boolean",
+      "description": "True when more ads follow; pass `nextCursor` to get them."
+     },
+     "partial": {
+      "type": "boolean",
+      "description": "True when the response stopped short of the ads requested to stay within the time limit (`timeoutMs`, or the default limit), and more follow from `nextCursor`; `notes` then says how many came back. False otherwise, including when the listing simply has no more ads."
+     },
+     "skippedAds": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SkippedAd"
+      },
+      "description": "Records in the listing that could not be returned as an ad, each with what is still known about it; [] when none. An ad with odd or missing fields is never left out — those fields are null instead."
+     }
+    },
+    "required": [
+     "requestedUrl",
+     "scrapedAt",
+     "transport",
+     "notes",
+     "resultType",
+     "filters",
+     "ads",
+     "adCount",
+     "pagesScraped",
+     "pagesRequested",
+     "pagesFetched",
+     "totalCount",
+     "nextCursor",
+     "hasNextPage",
+     "partial",
+     "skippedAds"
+    ],
+    "additionalProperties": false
+   },
+   "AdvertiserAdsResponse": {
+    "type": "object",
+    "properties": {
+     "requestedUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "The Ad Library URL this result corresponds to."
+     },
+     "scrapedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this result was produced (ISO 8601, UTC)."
+     },
+     "transport": {
+      "type": "string",
+      "const": "facebook-ad-library",
+      "description": "The data source: always the platform id, \"facebook-ad-library\"."
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Caveats about this particular result, such as a list that may be incomplete."
+     },
+     "resultType": {
+      "type": "string",
+      "const": "advertiser-ads",
+      "description": "Which route produced this result."
+     },
+     "pageId": {
+      "type": "string",
+      "description": "The advertiser's page id."
+     },
+     "pageName": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The advertiser's own name; null when not known."
+     },
+     "filters": {
+      "$ref": "#/components/schemas/AdSearchFilters"
+     },
+     "ads": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AdRecord"
+      },
+      "description": "The advertiser's ads, at most min(limit, pages × 30)."
+     },
+     "adCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Ads in this response."
+     },
+     "pagesScraped": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Result pages of up to 30 ads this response covers, at most `pagesRequested`. Depends only on how many ads were returned; 0 on an advertiser-ads response whose `adsUnavailableReason` is set."
+     },
+     "pagesRequested": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The `pages` asked for."
+     },
+     "pagesFetched": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "A diagnostic that can vary between identical requests, so do not rely on it. It is never billed."
+     },
+     "totalCount": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "description": "Facebook's estimate of how many ads match in total; exact when the response reached the end of the listing. Usually present on the first page of a single-country or ALL listing; null means not known, not zero."
+     },
+     "nextCursor": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Pass back as `cursor`, with the same advertiser, query, country and filters, to continue; null when the listing is exhausted."
+     },
+     "hasNextPage": {
+      "type": "boolean",
+      "description": "True when more ads follow; pass `nextCursor` to get them."
+     },
+     "partial": {
+      "type": "boolean",
+      "description": "True when the response stopped short of the ads requested to stay within the time limit (`timeoutMs`, or the default limit), and more follow from `nextCursor`; `notes` then says how many came back. False otherwise, including when the listing simply has no more ads."
+     },
+     "skippedAds": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/SkippedAd"
+      },
+      "description": "Records in the listing that could not be returned as an ad, each with what is still known about it; [] when none. An ad with odd or missing fields is never left out — those fields are null instead."
+     },
+     "adsComplete": {
+      "type": "boolean",
+      "description": "False when the advertiser may be running ads matching the filters that this list cannot show however it is paged; `adsUnavailableReason` says why. A response cut short by the time limit is `partial`, not this. True otherwise."
+     },
+     "adsUnavailableReason": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/AdsUnavailableReason"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "Why the advertiser's ads cannot be shown; null when nothing stands in the way."
+     }
+    },
+    "required": [
+     "requestedUrl",
+     "scrapedAt",
+     "transport",
+     "notes",
+     "resultType",
+     "pageId",
+     "pageName",
+     "filters",
+     "ads",
+     "adCount",
+     "pagesScraped",
+     "pagesRequested",
+     "pagesFetched",
+     "totalCount",
+     "nextCursor",
+     "hasNextPage",
+     "partial",
+     "skippedAds",
+     "adsComplete",
+     "adsUnavailableReason"
+    ],
+    "additionalProperties": false
+   },
+   "AdsUnavailableReason": {
+    "type": "object",
+    "description": "Why an advertiser listing cannot show the advertiser's ads.",
+    "properties": {
+     "code": {
+      "type": "string",
+      "enum": [
+       "not-public"
+      ],
+      "description": "not-public: Facebook keeps this advertiser's ads out of the public Ad Library (its own Ad Library page shows none), so ads it is running may be missing; the list is empty."
+     },
+     "retryable": {
+      "type": "boolean",
+      "description": "Whether repeating the request may show the ads. False for not-public."
+     }
+    },
+    "required": [
+     "code",
+     "retryable"
+    ],
+    "additionalProperties": false
+   },
+   "AdvertiserSearchResponse": {
+    "type": "object",
+    "properties": {
+     "requestedUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "The Ad Library URL this result corresponds to."
+     },
+     "scrapedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this result was produced (ISO 8601, UTC)."
+     },
+     "transport": {
+      "type": "string",
+      "const": "facebook-ad-library",
+      "description": "The data source: always the platform id, \"facebook-ad-library\"."
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Caveats about this particular result, such as a list that may be incomplete."
+     },
+     "resultType": {
+      "type": "string",
+      "const": "advertiser-search",
+      "description": "Which route produced this result."
+     },
+     "query": {
+      "type": "string",
+      "description": "The name searched for."
+     },
+     "country": {
+      "type": "string",
+      "description": "Two-letter country code, or ALL."
+     },
+     "adType": {
+      "type": "string",
+      "enum": [
+       "ALL",
+       "POLITICAL_AND_ISSUE_ADS",
+       "HOUSING_ADS",
+       "EMPLOYMENT_ADS",
+       "FINANCIAL_PRODUCTS_AND_SERVICES_ADS",
+       "CREDIT_ADS"
+      ],
+      "description": "Ad type filter: ALL (default), POLITICAL_AND_ISSUE_ADS, HOUSING_ADS, EMPLOYMENT_ADS, FINANCIAL_PRODUCTS_AND_SERVICES_ADS (CREDIT_ADS is the earlier name of the same filter)."
+     },
+     "advertisers": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AdvertiserSummary"
+      },
+      "description": "The advertisers found, best matches first (in Facebook's own order for matches: \"name\")."
+     },
+     "advertiserCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Advertisers in this response."
+     },
+     "derivedFromAds": {
+      "type": "boolean",
+      "description": "True when the list includes advertisers found through their matching ads, and so may be less complete."
+     },
+     "matches": {
+      "type": "string",
+      "enum": [
+       "all",
+       "name"
+      ],
+      "description": "The match mode the request ran in. \"name\": only Pages suggested by Facebook's own name search, in its order."
+     }
+    },
+    "required": [
+     "requestedUrl",
+     "scrapedAt",
+     "transport",
+     "notes",
+     "resultType",
+     "query",
+     "country",
+     "adType",
+     "advertisers",
+     "advertiserCount",
+     "derivedFromAds",
+     "matches"
+    ],
+    "additionalProperties": false
+   },
+   "AdvertiserProfileResponse": {
+    "type": "object",
+    "properties": {
+     "requestedUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "The Ad Library URL this result corresponds to."
+     },
+     "scrapedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this result was produced (ISO 8601, UTC)."
+     },
+     "transport": {
+      "type": "string",
+      "const": "facebook-ad-library",
+      "description": "The data source: always the platform id, \"facebook-ad-library\"."
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Caveats about this particular result, such as a list that may be incomplete."
+     },
+     "resultType": {
+      "type": "string",
+      "const": "advertiser-profile",
+      "description": "Which route produced this result."
+     },
+     "profile": {
+      "$ref": "#/components/schemas/AdvertiserProfile"
+     }
+    },
+    "required": [
+     "requestedUrl",
+     "scrapedAt",
+     "transport",
+     "notes",
+     "resultType",
+     "profile"
+    ],
+    "additionalProperties": false
+   },
+   "AdDetailResponse": {
+    "type": "object",
+    "properties": {
+     "requestedUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "The Ad Library URL this result corresponds to."
+     },
+     "scrapedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this result was produced (ISO 8601, UTC)."
+     },
+     "transport": {
+      "type": "string",
+      "const": "facebook-ad-library",
+      "description": "The data source: always the platform id, \"facebook-ad-library\"."
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Caveats about this particular result, such as a list that may be incomplete."
+     },
+     "resultType": {
+      "type": "string",
+      "const": "ad-detail",
+      "description": "Which route produced this result."
+     },
+     "adArchiveId": {
+      "type": "string",
+      "description": "The ad asked for."
+     },
+     "ad": {
+      "$ref": "#/components/schemas/AdRecord"
+     },
+     "advertiserProfile": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/AdvertiserProfile"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "The advertiser's profile; null when not looked up (see `notes`)."
+     },
+     "euTransparency": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/EuTransparency"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "EU Digital Services Act reporting; null when the ad carries none."
+     },
+     "violationTypes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Policy violations Facebook has recorded for the ad; [] when none."
+     },
+     "variations": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AdRecord"
+      },
+      "description": "Other creative versions running under the same ad group."
+     },
+     "variationCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Other versions in `variations`."
+     }
+    },
+    "required": [
+     "requestedUrl",
+     "scrapedAt",
+     "transport",
+     "notes",
+     "resultType",
+     "adArchiveId",
+     "ad",
+     "advertiserProfile",
+     "euTransparency",
+     "violationTypes",
+     "variations",
+     "variationCount"
+    ],
+    "additionalProperties": false
+   },
+   "AdMediaResponse": {
+    "type": "object",
+    "properties": {
+     "requestedUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "The Ad Library URL this result corresponds to."
+     },
+     "scrapedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this result was produced (ISO 8601, UTC)."
+     },
+     "transport": {
+      "type": "string",
+      "const": "facebook-ad-library",
+      "description": "The data source: always the platform id, \"facebook-ad-library\"."
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Caveats about this particular result, such as a list that may be incomplete."
+     },
+     "resultType": {
+      "type": "string",
+      "const": "ad-media",
+      "description": "Which route produced this result."
+     },
+     "adArchiveId": {
+      "type": "string",
+      "description": "The ad asked for."
+     },
+     "assets": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/AdMediaAsset"
+      },
+      "description": "The media files selected."
+     },
+     "assetCount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Media files in `assets`."
+     }
+    },
+    "required": [
+     "requestedUrl",
+     "scrapedAt",
+     "transport",
+     "notes",
+     "resultType",
+     "adArchiveId",
+     "assets",
+     "assetCount"
+    ],
+    "additionalProperties": false
+   },
+   "ResolveUrlResponse": {
+    "type": "object",
+    "description": "The filters the URL encodes. Only the identifier matching `kind` is present.",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "ad",
+       "advertiser",
+       "search",
+       "unknown"
+      ],
+      "description": "What the URL points at."
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "The URL that was parsed."
+     },
+     "adArchiveId": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Present only when `kind` is `ad`."
+     },
+     "pageId": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Present only when `kind` is `advertiser`."
+     },
+     "query": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Present only when `kind` is `search`."
+     },
+     "country": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Two-letter country code, or ALL."
+     },
+     "activeStatus": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "active",
+       "inactive",
+       "all",
+       null
+      ],
+      "description": "active, inactive or all."
+     },
+     "adType": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "ALL",
+       "POLITICAL_AND_ISSUE_ADS",
+       "HOUSING_ADS",
+       "EMPLOYMENT_ADS",
+       "FINANCIAL_PRODUCTS_AND_SERVICES_ADS",
+       "CREDIT_ADS",
+       null
+      ],
+      "description": "Ad type filter: ALL (default), POLITICAL_AND_ISSUE_ADS, HOUSING_ADS, EMPLOYMENT_ADS, FINANCIAL_PRODUCTS_AND_SERVICES_ADS (CREDIT_ADS is the earlier name of the same filter)."
+     },
+     "mediaType": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "all",
+       "image",
+       "meme",
+       "image_and_meme",
+       "video",
+       "none",
+       null
+      ],
+      "description": "Media filter: all, image, video, meme, image_and_meme or none."
+     },
+     "searchType": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "keyword_unordered",
+       "keyword_exact_phrase",
+       "page",
+       null
+      ],
+      "description": "How a keyword is matched: keyword_unordered or keyword_exact_phrase (page for an advertiser listing)."
+     },
+     "publisherPlatforms": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "FACEBOOK",
+        "INSTAGRAM",
+        "AUDIENCE_NETWORK",
+        "MESSENGER",
+        "WHATSAPP",
+        "THREADS",
+        "OCULUS",
+        "UNKNOWN"
+       ]
+      },
+      "description": "Platforms filtered on; [] for all."
+     },
+     "contentLanguages": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Two-letter ad language codes; [] for all."
+     },
+     "startDateFrom": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Earliest start date (YYYY-MM-DD); null for none."
+     },
+     "startDateTo": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Latest start date (YYYY-MM-DD); null for none."
+     },
+     "isTargetedCountry": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "True when restricted to ads targeting the country rather than merely reaching it."
+     }
+    },
+    "required": [
+     "kind",
+     "url",
+     "country",
+     "activeStatus",
+     "adType",
+     "mediaType",
+     "searchType",
+     "publisherPlatforms",
+     "contentLanguages",
+     "startDateFrom",
+     "startDateTo",
+     "isTargetedCountry"
+    ],
+    "additionalProperties": false
+   },
+   "Error": {
+    "type": "object",
+    "description": "Every error, on every route. Branch on code and retryable rather than on the text; on a 5xx the text is generic. MCP tool errors carry the same fields in structuredContent, and as a JSON text block.",
+    "properties": {
+     "error": {
+      "type": "string",
+      "description": "What went wrong, in words. For a 400, what to change."
+     },
+     "status": {
+      "type": "integer",
+      "description": "The HTTP status, repeated in the body."
+     },
+     "code": {
+      "type": "string",
+      "description": "The kind of error, stable: invalid_input, unauthorized, insufficient_credits, forbidden, not_found, expired, quota_exceeded, spend_cap_reached, cancelled, time_limit, temporarily_unavailable, posts_unavailable, account_restricted, search_limited, accounts_unavailable, search_unavailable, results_not_ready, follow_up_not_sent, store_unreachable, upstream_error, target_blocked, target_error, internal_error, tool_error. A platform may add its own; more may be added. Treat a code you do not recognise by its retryable flag."
+     },
+     "retryable": {
+      "type": "boolean",
+      "description": "Whether asking again can succeed."
+     },
+     "requestId": {
+      "type": "string",
+      "description": "This request’s id, the same as the X-Request-Id header every response carries. Quote it when reporting a problem."
+     },
+     "missing": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "With invalid_input when the request's parameters are refused before the request runs: the parameters that were missing. Always present on those errors, empty when nothing was missing."
+     }
+    },
+    "required": [
+     "error",
+     "code",
+     "retryable",
+     "requestId"
+    ]
+   }
+  }
+ }
+}
