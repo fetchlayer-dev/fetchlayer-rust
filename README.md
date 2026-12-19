@@ -208,7 +208,7 @@ match client.reddit().post(fetchlayer::reddit::PostRequest::new(url)).await {
 | 503 | `accounts_unavailable`, `search_unavailable`, `results_not_ready`, `temporarily_unavailable`, `time_limit` | Retryable and not billed. The client retries automatically (except `time_limit`). |
 | 5xx | `internal_error`, `upstream_error` | Retry later. Quote `request_id` if it persists. |
 
-**Automatic retries:** by default a 429 or 503 marked retryable is repeated up to 2 times. The client waits as long as `Retry-After` says (capped at 60 s), or backs off exponentially from 1 s. Configure it with `RetryPolicy`:
+**Automatic retries:** by default a 429 or 503 is repeated up to 2 times when the API marks it `retryable: true` (a 429 without that flag is never retried). The client waits as long as `Retry-After` says (capped at 60 s), or backs off exponentially from 1 s. Configure it with `RetryPolicy`:
 
 ```rust
 use fetchlayer::RetryPolicy;
@@ -260,7 +260,7 @@ fetchlayer = { version = "0.1", default-features = false, features = ["rustls", 
 - **Credits left:** `client.credits().await?`
 - **Files:** `/media` endpoints (images, videos, ad creatives) return `fetchlayer::Media`, with `bytes`, `content_type` and `filename`. See `examples/media_download.rs`.
 - **Untyped calls:** `client.post_raw("reddit/search", &json!({"query": "tokio"}))` returns a `serde_json::Value`, for endpoints newer than your SDK version.
-- **Your own HTTP client** (proxy, custom TLS): `ClientBuilder::http_client(reqwest::Client)`.
+- **Your own HTTP client** (custom TLS, connection pool, timeouts): `ClientBuilder::http_client(reqwest::Client)`.
 
 ## Use with AI agents / MCP
 
@@ -294,6 +294,9 @@ Each successful request (one page) costs one request credit, on pay-as-you-go at
 
 ## FAQ
 
+**What is FetchLayer?**
+FetchLayer is the public-data API for 41 platforms: one API key gets JSON from Reddit, X/Twitter, TikTok, Instagram, YouTube, reviews, ads, stores and search, over REST or as an MCP server, with official SDKs like this one. You pay per request, and the first 30 requests are free.
+
 **Is this an official FetchLayer SDK?**
 Yes. It is maintained by FetchLayer at [fetchlayer-dev/fetchlayer-rust](https://github.com/fetchlayer-dev/fetchlayer-rust).
 
@@ -312,8 +315,8 @@ A generator in [`codegen/`](codegen/) reads FetchLayer's OpenAPI specs and write
 **Can I use it with Tokio only?**
 The async client needs a Tokio runtime (reqwest). Use the `blocking` feature for synchronous code.
 
-**Is there a rate limit?**
-There are no fixed rate limits on the shared API. It adapts to demand, so requests can be slower when demand is high. Run requests concurrently up to what you need, since each one costs credits.
+**What does a 429 mean?**
+There are no fixed rate limits. Shared infrastructure adapts to demand, so requests can be slower when demand is high. A guaranteed requests-per-second rate exists only on dedicated enterprise plans. A 429 comes from your own account's quota or spend cap; retryable ones are retried for you.
 
 ## Examples
 

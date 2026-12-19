@@ -33,7 +33,8 @@ const TIMEOUT_MS_GRACE: Duration = Duration::from_secs(5);
 /// When and how often a failed call is repeated.
 ///
 /// The default repeats a call up to 2 times when the API answers **429** or
-/// **503** and does not mark the error `retryable: false`. It waits as long
+/// **503** with `retryable: true` (a 503 without a body also counts; a 429
+/// without the flag does not). It waits as long
 /// as the `Retry-After` header says. Without that header it backs off
 /// exponentially from 1 s. A 503 is never billed, so these retries cost
 /// nothing. Transport errors (connection reset, timeout) are not retried by
@@ -228,7 +229,7 @@ impl ClientBuilder {
         self
     }
 
-    /// Use your own `reqwest::Client` (proxies, custom TLS, connection pool).
+    /// Use your own `reqwest::Client` (custom TLS, connection pool).
     /// [`timeout`](Self::timeout) and [`connect_timeout`](Self::connect_timeout)
     /// then only apply per request; configure the rest on your client.
     pub fn http_client(mut self, client: reqwest::Client) -> Self {
@@ -658,7 +659,10 @@ pub(crate) fn build_api_error(
             _ => "unknown",
         })
     });
-    let default_retryable = matches!(status.as_u16(), 429 | 502 | 503 | 504);
+    // Without an explicit flag, only gateway-style 5xx count as retryable. A 429
+    // comes from the account's own quota or spend cap and is retried only when
+    // the API says `retryable: true`.
+    let default_retryable = matches!(status.as_u16(), 502 | 503 | 504);
     ApiError {
         status: status.as_u16(),
         message: s("error")
